@@ -1,0 +1,76 @@
+# The gateway in front of the data stack: one address (port 55321) that sends
+# /auth/v1, /rest/v1 and /storage/v1 to the three services, as the Supabase
+# client expects. Written by hand rather than taken from the Supabase CLI, whose
+# file also maps its public demo keys to the service role.
+#
+# Every container shares the VM's network, so the services are at 127.0.0.1.
+_format_version: "1.1"
+services:
+  - name: auth-v1-open
+    url: http://127.0.0.1:9999/verify
+    routes:
+      - name: auth-v1-open
+        strip_path: true
+        paths: [/auth/v1/verify]
+    plugins:
+      - name: cors
+  - name: auth-v1-open-callback
+    url: http://127.0.0.1:9999/callback
+    routes:
+      - name: auth-v1-open-callback
+        strip_path: true
+        paths: [/auth/v1/callback]
+    plugins:
+      - name: cors
+  - name: auth-v1-open-authorize
+    url: http://127.0.0.1:9999/authorize
+    routes:
+      - name: auth-v1-open-authorize
+        strip_path: true
+        paths: [/auth/v1/authorize]
+    plugins:
+      - name: cors
+  - name: auth-v1
+    url: http://127.0.0.1:9999/
+    routes:
+      - name: auth-v1-all
+        strip_path: true
+        paths: [/auth/v1/]
+    plugins:
+      - name: cors
+  - name: rest-v1
+    url: http://127.0.0.1:3000/
+    routes:
+      - name: rest-v1-all
+        strip_path: true
+        paths: [/rest/v1/]
+    plugins:
+      - name: cors
+      # A request that carries only the key gets it as its bearer token.
+      # `add` leaves a request that already has one alone.
+      - name: request-transformer
+        config:
+          add:
+            headers:
+              - "Authorization: Bearer $(headers.apikey)"
+  - name: storage-v1-s3
+    url: http://127.0.0.1:5000/s3
+    routes:
+      - name: storage-v1-s3-all
+        strip_path: true
+        paths: [/storage/v1/s3/]
+    plugins:
+      - name: cors
+  - name: storage-v1
+    url: http://127.0.0.1:5000/
+    routes:
+      - name: storage-v1-all
+        strip_path: true
+        paths: [/storage/v1/]
+    plugins:
+      - name: cors
+      - name: request-transformer
+        config:
+          add:
+            headers:
+              - "Authorization: Bearer $(headers.apikey)"

@@ -1,0 +1,114 @@
+/* Ordinary GFM tables keep their native markup and Streamdown controls.
+   Styling them here gives saved and streaming replies the figure treatment
+   without asking the model to emit a special fence. */
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) {
+  --table-frame: var(--border);
+  position: relative;
+  min-width: 0;
+  max-width: calc(100% - 8px);
+  margin: 24px 4px;
+  padding: 18px;
+  border: 1px dashed var(--table-frame);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  white-space: normal;
+}
+
+/* Four quiet corner marks, matching the figure frames. Decorative CSS keeps
+   them out of the table's accessible text and copied/downloaded data. */
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"])::before,
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"])::after {
+  content: "";
+  position: absolute;
+  inset-inline: -5px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--table-frame), var(--table-frame)) left center / 9px 1px no-repeat,
+    linear-gradient(var(--table-frame), var(--table-frame)) left 4px top / 1px 9px no-repeat,
+    linear-gradient(var(--table-frame), var(--table-frame)) right center / 9px 1px no-repeat,
+    linear-gradient(var(--table-frame), var(--table-frame)) right 4px top / 1px 9px no-repeat,
+    linear-gradient(var(--background), var(--background)) left center / 9px 9px no-repeat,
+    linear-gradient(var(--background), var(--background)) right center / 9px 9px no-repeat;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"])::before { top: -5px; }
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"])::after { bottom: -5px; }
+
+/* Keep the toolbar inside the frame, with its menus outside the scroller. */
+.agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"] > .flex {
+  margin: 0 0 10px;
+  line-height: 1;
+  font-family: var(--font-sans), sans-serif;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) > .overflow-x-auto {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) :is(thead, tbody, tr, th, td) {
+  background: transparent;
+  border: 0;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) :is(th, td) {
+  min-width: 7ch;
+  padding: 10px 12px;
+  color: inherit;
+  font: inherit;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) td[data-agent-os-numeric] {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) th {
+  padding-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--table-frame);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) :is(th + th, td + td) {
+  border-inline-start: 1px dashed var(--table-frame);
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) tbody tr + tr td {
+  border-top: 1px dashed var(--table-frame);
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) tbody tr:last-child td {
+  padding-bottom: 0;
+}
+:is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) tbody tr:hover {
+  background: color-mix(in srgb, var(--foreground) 3%, transparent);
+}
+
+@media (max-width: 480px) {
+  :is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) { padding: 14px 10px; }
+}
+@media print {
+  :is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) {
+    --table-frame: #c8c8cc;
+    --background: #fff;
+    --foreground: #202124;
+    print-color-adjust: exact;
+  }
+  .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"] > .flex { display: none; }
+  :is(.agent-os-markdown-table, .agent-os-copilot-assistant-body div[data-streamdown="table-wrapper"]) > .overflow-x-auto { overflow: visible; }
+}

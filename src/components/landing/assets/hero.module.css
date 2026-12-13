@@ -1,0 +1,385 @@
+.scene {
+  --duration: 7s;
+  --play-state: paused;
+  container-type: inline-size;
+  width: 100%;
+  color: #303735;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #e7eeeb;
+}
+.scene[data-visible="true"][data-paused="false"] { --play-state: running; }
+.scene *, .scene *::before, .scene *::after { box-sizing: border-box; }
+.capability:focus-visible, .motionControl:focus-visible, .osName:focus-visible { outline: 2px solid #268361; outline-offset: 3px; }
+.desktopBar { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; background: #25322f; color: #f0f5f2; }
+.desktopName { position: absolute; left: 50%; transform: translateX(-50%); max-width: calc(100% - 300px); color: #c4d2ca; font-size: 10px; text-align: center; text-wrap: balance; line-height: 1.3; }
+.systemIndicators { display: flex; gap: 10px; margin-left: auto; color: #c5d5cd; }
+.systemIndicators svg { width: 12px; height: 12px; }
+.osStatus { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; }
+.osStatus::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #82caa0; }
+.desktopSurface { position: relative; isolation: isolate; overflow: hidden; padding: 20px 20px 16px; background: radial-gradient(ellipse at 10% 0%, #d9e2ef, transparent 65%), radial-gradient(ellipse at 100% 100%, #bdd6cc, transparent 60%), #e7eeeb; }
+.desktopSurface::before { content: ""; position: absolute; z-index: -1; inset: 12% -40% -70% 25%; border: 1px solid #ffffff60; border-radius: 50%; background: #ffffff20; transform: rotate(-28deg); pointer-events: none; }
+.computerApps { position: relative; z-index: 1; }
+.focus { position: relative; z-index: 1; overflow: hidden; border: 1px solid #ffffffb3; border-radius: 10px; background: #fff; box-shadow: 0 12px 28px -12px #263c3833, 0 1px 4px #253c301a; }
+.appTitlebar { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 13px; border-bottom: 1px solid #e5eae7; background: #f9fbfa; }
+.appIdentity { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; }
+.appIdentity > svg { width: 14px; height: 14px; color: #60766a; }
+.appOperator { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: #62756a; font-size: 10px; }
+.appOperator > svg { width: 20px; height: 20px; }
+.windowControls { display: inline-flex; align-items: center; gap: 14px; margin-left: 10px; color: #65756d; }
+.windowControls svg { width: 10px; height: 10px; }
+.focusHeading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.focusHeading > div { min-width: 0; }
+.focusHeading h3 { margin: 0 0 5px; font-size: clamp(16px, 2.4cqw, 21px); font-weight: 600; letter-spacing: -.035em; line-height: 1.3; }
+.focusHeading p { margin: 0; color: #7d8580; font-size: 12px; text-wrap: pretty; }
+.agentMark { display: block; flex: 0 0 38px; width: 38px; height: 38px; }
+.agentMark svg { width: 100%; height: 100%; }
+.demonstration { perspective: 900px; }
+.window { height: 254px; overflow: hidden; background: #fff; }
+.browserChrome, .terminalChrome, .filesChrome { display: flex; align-items: center; gap: 10px; height: 37px; padding: 7px 13px; border-bottom: 1px solid #e5ebe6; background: #f7f9f7; }
+.browserChrome svg, .terminalChrome svg, .filesChrome svg { flex-shrink: 0; width: 13px; height: 13px; color: #8e9992; }
+.browserNavigation { display: flex; gap: 9px; }
+.address { display: flex; align-items: center; gap: 7px; width: min(360px, 72%); margin: 0 auto; padding: 4px 12px; border: 1px solid #e6ece7; border-radius: 5px; background: white; color: #7d8980; font-size: 10px; }
+.address svg { width: 10px; height: 10px; }
+.browserContent { position: relative; display: grid; height: calc(100% - 37px); padding: 14px 24px; }
+.browserSignIn, .contactForm { grid-area: 1 / 1; width: 100%; min-width: 0; margin-inline: auto; }
+.browserSignIn { max-width: 280px; opacity: 0; }
+.contactForm { max-width: 440px; }
+.serviceHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 25px; margin-bottom: 7px; }
+.serviceHeading strong { font-size: 14px; font-weight: 600; }
+.serviceHeading > span { color: #789082; font-size: 10px; }
+.serviceSignedIn, .contactSaved { display: inline-flex; align-items: center; gap: 4px; color: #387a54; }
+.serviceSignedIn svg, .contactSaved svg { width: 12px; height: 12px; flex-shrink: 0; }
+.serviceField { min-width: 0; color: #6e7e73; font-size: 9px; }
+.serviceField > div { height: 29px; margin-top: 3px; padding: 5px 8px; border: 1px solid #d8e2db; border-radius: 4px; background: #fcfdfc; color: #394f42; font-size: 11px; }
+.serviceField > div > span { display: block; white-space: nowrap; }
+.browserSignIn .serviceField + .serviceField { margin-top: 7px; }
+.browserSignInButton, .saveContact { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 12px; border-radius: 4px; background: #397d59; color: #fff; font-size: 10px; }
+.browserSignInButton { margin-top: 11px; }
+.browserSignInButton svg { width: 12px; height: 12px; }
+.contactFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; }
+.contactEmailField { grid-column: 1 / -1; }
+.contactFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.contactSaved { font-size: 10px; }
+.saveContact { margin-left: auto; background: #edf5ef; color: #4a775a; }
+.agentCursor { position: absolute; z-index: 2; left: calc(100% - 90px); top: 115px; display: flex; align-items: flex-start; color: #42856a; opacity: 0; }
+.agentCursor > svg { width: 20px; height: 20px; fill: #42856a; stroke: #fff; stroke-width: 1.5; }
+.agentCursor > span { margin: 16px 0 0 -1px; padding: 2px 6px; border-radius: 3px; background: #42856a; color: #fff; font-size: 9px; white-space: nowrap; }
+.terminalWindow { border-color: #293d34; background: #202e28; color: #dbe7df; }
+.terminalChrome { border-color: #35473e; background: #293a31; color: #b3c8ba; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 11px; }
+.terminalChrome svg { color: #9eb8a8; }
+.terminalShell { margin-left: auto; color: #799584; font-size: 10px; }
+.terminalContent { padding: 21px 25px; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 12px; line-height: 1.7; }
+.command { display: flex; align-items: baseline; gap: 10px; }
+.command > span { color: #7dba94; }
+.command code { font: inherit; overflow-wrap: anywhere; }
+.directoryOutput { display: flex; flex-wrap: wrap; gap: 5px 18px; margin: 3px 0 15px 20px; color: #86a691; font-size: 11px; }
+.scriptOutput { display: grid; gap: 2px; margin: 9px 0 6px 20px; font-size: 11px; color: #91a99a; }
+.commandSuccess { display: inline-flex; align-items: center; gap: 7px; color: #a8dab9; }
+.commandSuccess svg { width: 12px; height: 12px; }
+.nextPrompt { color: #7dba94; }
+.nextPrompt i { display: inline-block; width: 6px; height: 12px; vertical-align: middle; background: #b2cebb; }
+.filesChrome { color: #7b8981; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 11px; }
+.savedStatus { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-family: var(--font-geist-sans), sans-serif; font-size: 10px; color: #478967; }
+.savedStatus svg { color: #478967; }
+.fileSystem { display: grid; grid-template-columns: 185px minmax(0, 1fr); height: calc(100% - 37px); }
+.fileTree { display: flex; flex-direction: column; gap: 4px; padding: 17px 12px; border-right: 1px solid #e7ece8; background: #fafbf9; font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 10px; }
+.folderName, .fileName { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.folderName { padding-left: 4px; color: #7b8b80; }
+.fileTree svg { width: 12px; height: 12px; flex-shrink: 0; }
+.fileName { margin-top: 4px; padding: 4px 6px 4px 14px; border-radius: 4px; color: #61756a; overflow-wrap: anywhere; }
+.outputFile { background: #e5f0e8; color: #326147; }
+.filePreview { display: grid; min-width: 0; padding: 20px 24px; }
+.filePreview > div { grid-area: 1 / 1; min-width: 0; }
+.sourcePreview { opacity: 0; }
+.documentType { display: block; margin-bottom: 6px; color: #78a085; font-size: 10px; }
+.filePreview strong { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.filePreview p, .filePreview ol { margin: 0 0 12px; color: #697b70; font-size: 12px; }
+.filePreview ol { padding-left: 17px; }
+.filePreview li + li { margin-top: 5px; }
+.fileHint { display: block; color: #87988d; font-size: 10px; }
+.pythonPreview { margin: 0; padding: 12px; border: 1px solid #e0e8e2; border-radius: 5px; background: #f6f9f6; color: #527660; font-family: var(--font-geist-mono), monospace; font-size: 10px; line-height: 2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pythonPreview code { font: inherit; }
+.pythonPreview code > span { color: #8067a0; }
+.sheetPreview { width: 100%; margin-bottom: 9px; border-collapse: collapse; font-size: 10px; font-variant-numeric: tabular-nums; }
+.sheetPreview th, .sheetPreview td { padding: 4px 8px; border: 1px solid #dce7df; text-align: left; font-weight: 400; }
+.sheetPreview th { background: #f2f6f2; color: #819588; font-size: 9px; text-align: center; }
+.sheetPreview tbody tr:first-child td { background: #e8f2eb; color: #3b7250; }
+.sheetPreview td:last-child { text-align: right; }
+.progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #8bb99c; transform-origin: left; transform: scaleX(0); }
+.foundation { position: relative; z-index: 2; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 5px; border: 1px solid #ffffffb3; border-radius: 13px; background: #f6faf8b3; box-shadow: 0 5px 15px -8px #304e3940; backdrop-filter: blur(16px); }
+.osName { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.osMark { width: 19px; height: 19px; }
+.capabilities { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; width: min(620px, 100%); }
+.capability { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; min-width: 0; width: 70px; max-width: 100%; height: 66px; padding: 5px 3px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #60726a; font: inherit; text-align: center; cursor: pointer; transition: background-color 180ms ease, border-color 180ms ease; }
+.capability:hover { background: #ffffff85; }
+.capability[data-expanded="true"] { border-color: #ffffff; background: #ffffffc9; color: #2f5641; box-shadow: 0 2px 5px #304e3912; }
+.capability[data-expanded="true"]::after { content: ""; position: absolute; bottom: 2px; left: calc(50% - 6px); width: 12px; height: 2px; border-radius: 2px; background: #4b8a65; }
+.appIcon { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border: 1px solid #ffffff90; border-radius: 9px; background: #e2ebf7; color: #51749b; box-shadow: 0 2px 3px #253d3010; }
+.appIcon > svg { width: 18px; height: 18px; stroke-width: 1.7; }
+.capability[data-capability="team"] .appIcon { background: #dcece2; color: #467459; }
+.capability[data-capability="terminal"] .appIcon { background: #31473c; color: #e1f0e5; }
+.capability[data-capability="files"] .appIcon { background: #faedce; color: #9b7936; }
+.capability[data-capability="keychain"] .appIcon { background: #eee6f8; color: #8266a1; }
+.capability[data-capability="traces"] .appIcon { background: #f8e5df; color: #a46b56; }
+.capability[data-capability="cloud"] .appIcon { background: #def0f2; color: #4f8490; }
+.capability[data-capability="knowledge"] .appIcon { background: #e4eedf; color: #608052; }
+.capabilityCopy { display: block; width: 100%; font-size: 9px; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.motionControl { display: grid; place-items: center; flex-shrink: 0; width: 23px; height: 23px; padding: 0; border: 1px solid #7e978955; border-radius: 5px; background: #ffffff0d; color: #dce9e1; cursor: pointer; }
+.motionControl:hover { background: #ffffff20; }
+
+/* The supporting demos use the same fixed window and seven-second clock. */
+.explainedWindow { display: flex; flex-direction: column; }
+.sceneExplanation { flex-shrink: 0; margin: 0; padding: 16px 18px 0; color: #6b7f72; font-size: 10px; line-height: 1.4; }
+.detailStatus { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: #478967; font-size: 10px; }
+.detailStatus svg { flex-shrink: 0; width: 12px; height: 12px; }
+.keychainContent { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: center; gap: 12px; flex: 1; min-height: 0; width: min(100%, 620px); margin: 0 auto; padding: 14px 24px 18px; }
+.vaultCredential { display: grid; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #e2daed; border-radius: 9px; background: linear-gradient(140deg, #faf8fd, #f1edf7); box-shadow: 0 3px 8px #58427908; }
+.vaultHeading { display: flex; align-items: center; gap: 6px; color: #81659d; font-size: 10px; font-weight: 500; }
+.vaultHeading svg { width: 15px; height: 15px; }
+.vaultLogin strong, .vaultLogin > span, .vaultApiKey > span { display: block; }
+.vaultLogin strong, .vaultApiKey strong { font-size: 10px; font-weight: 500; }
+.vaultLogin > span { margin-top: 3px; color: #6d6678; font-size: 10px; overflow-wrap: anywhere; }
+.vaultApiKey { padding-top: 10px; border-top: 1px solid #e3dcec; }
+.vaultApiKey strong { display: flex; align-items: center; gap: 5px; }
+.vaultApiKey svg { width: 11px; height: 11px; }
+.vaultCredential .vaultPassword { margin-top: 4px; font-family: var(--font-geist-mono), monospace; font-size: 11px; letter-spacing: 1px; color: #8d7aa1; }
+.credentialFlow { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #d5dfd9; border-radius: 50%; background: #f5f8f6; color: #6f8c7c; }
+.loginForm { position: relative; display: grid; align-content: start; gap: 9px; min-width: 0; padding: 14px; border: 1px solid #e0e7e2; border-radius: 9px; background: #fff; box-shadow: 0 4px 14px #294c3708; }
+.credentialFlow svg { width: 15px; height: 15px; }
+.loginService { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; }
+.loginService > span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border: 1px solid #e0e8e4; border-radius: 7px; background: #f2f6f3; color: #72927f; }
+.loginService svg { width: 15px; height: 15px; }
+.loginService > div { min-width: 0; }
+.loginService strong { display: block; font-size: 12px; font-weight: 600; }
+.loginService small { display: block; color: #91a096; font-size: 8px; overflow-wrap: anywhere; }
+.signInAction svg { width: 12px; height: 12px; }
+.loginField { min-width: 0; height: 28px; padding: 5px 8px; border: 1px solid #e0e7e2; border-radius: 5px; background: #fafcfb; color: #627267; font-size: 10px; }
+.filledCredential { display: block; overflow: hidden; white-space: nowrap; }
+.signInAction { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px; border: 1px solid #2c6e4d; border-radius: 5px; background: #397e59; color: #fff; font-size: 10px; }
+.loginSuccess { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: inherit; background: #edf6ef; color: #356a4d; }
+.loginSuccess > svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #d7ebde; }
+.loginSuccess span { font-size: 10px; }
+.traceContent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 28px; flex: 1; min-height: 0; padding: 12px 28px; }
+.traceSteps { position: relative; display: grid; gap: 5px; }
+.traceSteps::before { content: ""; position: absolute; left: 16px; top: 22px; bottom: 22px; width: 1px; background: #c9ddd0; }
+.traceStep { position: relative; display: flex; align-items: center; gap: 10px; min-height: 45px; font-size: 11px; }
+.traceTime { display: block; margin-top: 1px; color: #82958a; font-family: var(--font-geist-mono), monospace; font-size: 9px; }
+.traceStepIcon { display: grid; place-items: center; flex: 0 0 33px; height: 33px; border: 1px solid #ccdfd2; border-radius: 50%; background: #f0f7f2; color: #417053; }
+.traceStepIcon svg { width: 15px; height: 15px; }
+.traceCheck { flex: 0 0 13px; width: 13px; height: 13px; margin-left: auto; color: #3d8b60; }
+.traceDetail { min-width: 0; padding: 12px; border: 1px solid #cddfd3; border-radius: 7px; background: #f7faf7; }
+.traceDetail > strong { display: block; font-size: 13px; }
+.traceDetail dl { margin: 12px 0 0; font-size: 10px; }
+.traceDetail dt { margin-top: 9px; color: #66796e; }
+.traceDetail dd { display: flex; align-items: center; gap: 4px; margin: 3px 0 0; }
+.traceDetail dd svg { width: 12px; height: 12px; color: #34734e; }
+.cloudContent { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; gap: 14px; flex: 1; min-height: 0; padding: 12px 18px; }
+.artifactPreview { overflow: hidden; min-width: 0; border: 1px solid #dce5df; border-radius: 7px; background: #fff; box-shadow: 0 3px 10px #294c3710; }
+.artifactHeader { display: flex; align-items: center; gap: 6px; height: 27px; padding: 5px 9px; border-bottom: 1px solid #e3ebe6; background: #f5f8f6; font-size: 10px; }
+.artifactHeader svg { flex-shrink: 0; width: 12px; height: 12px; color: #59826b; }
+.artifactHeader > span:last-child { margin-left: auto; color: #91a096; font-size: 8px; }
+.artifactPage { padding: 10px 14px; }
+.artifactPage > strong { display: block; font-size: 13px; }
+.artifactPage > span { display: block; margin-top: 2px; font-size: 9px; color: #7d9185; }
+.artifactChart { display: flex; align-items: flex-end; gap: 9%; height: 54px; margin-top: 7px; padding: 0 5% 0; border-bottom: 1px solid #e1ebe4; }
+.artifactChart i { width: 9%; height: 42%; border-radius: 3px 3px 0 0; background: #a0c6ae; transform-origin: bottom; }
+.artifactChart i:nth-child(2) { height: 55%; }
+.artifactChart i:nth-child(3) { height: 49%; }
+.artifactChart i:nth-child(4) { height: 72%; }
+.artifactChart i:nth-child(5) { height: 65%; }
+.artifactChart i:nth-child(6) { height: 95%; background: #548f6c; }
+.artifactPageLines { display: grid; gap: 4px; margin-top: 9px; }
+.artifactPageLines i { width: 85%; height: 3px; border-radius: 2px; background: #e5ece7; }
+.artifactPageLines i:last-child { width: 60%; }
+.artifactSharing { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 10px; border: 1px solid #d3e3d9; border-radius: 7px; background: #f8fbf9; }
+.artifactSharing .detailStatus { margin-top: 0; }
+.shareHeading { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.shareHeading svg { width: 12px; height: 12px; color: #568266; }
+.sharedArtifacts { display: grid; gap: 6px; }
+.sharedArtifact { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sharedArtifact > svg { flex-shrink: 0; width: 14px; height: 14px; color: #63967a; }
+.sharedArtifact > svg:last-child { width: 11px; height: 11px; margin-left: auto; }
+.sharedArtifact > div { min-width: 0; }
+.sharedArtifact strong, .sharedArtifact span { display: block; font-size: 10px; font-weight: 500; overflow-wrap: anywhere; }
+.sharedArtifact span { font-size: 9px; color: #879b8e; }
+.shareLink { display: grid; margin-top: auto; padding: 5px; border-radius: 4px; background: #e1efe6; color: #3e7553; font-size: 10px; }
+.shareLink > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.shareLink svg { flex-shrink: 0; width: 12px; height: 12px; }
+.linkReady { opacity: 0; }
+
+/* Every scene shares the progress animation's clock. The dock follows the
+   current scene; selecting a tool starts its animation from the beginning. */
+.scene[data-animated="true"] .progress { animation: progress var(--duration) linear forwards var(--play-state); }
+.scene[data-animated="true"] .capability[data-expanded="true"] .appIcon { animation: launchIcon var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .browserSignIn { animation: browserSignIn var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .browserEmail { animation: browserEmail var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .browserPassword { animation: browserPassword var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .browserSignInButton { animation: browserSignInButton var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .contactForm { animation: contactForm var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .contactName { animation: contactName var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .contactCompany { animation: contactCompany var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .contactEmail { animation: contactEmail var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .contactSaved { animation: contactSaved var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .saveContact { animation: saveContact var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .agentCursor { animation: browserCursor var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .directoryOutput { animation: revealEarly var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .scriptCommand { animation: typeCommand var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .scriptOutput { animation: revealLate var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .nextPrompt { animation: revealLast var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .sourcePreview { animation: sourcePreview var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .outputPreview { animation: outputPreview var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .sourceFile { animation: sourceSelected var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .outputFile { animation: outputSelected var(--duration) linear both var(--play-state); }
+.scene[data-animated="true"] .filledCredential { animation: fillCredential var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .credentialFlow { animation: credentialFlow var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .loginSuccess { animation: revealLate var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .traceStep[data-step="0"] { animation: revealEarly var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .traceStep[data-step="1"] { animation: revealMiddle var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .traceStep[data-step="2"], .scene[data-animated="true"] .traceDetail { animation: revealLate var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .traceComplete, .scene[data-animated="true"] .cloudShared { animation: revealLast var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .artifactChart i { animation: artifactChart var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .sharedArtifact { animation: revealMiddle var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .linkReady { animation: linkReady var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .linkCopied { animation: revealLast var(--duration) ease both var(--play-state); }
+.scene[data-animated="true"] .shareLink { animation: shareLink var(--duration) ease both var(--play-state); }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes launchIcon { 0%, 10%, 100% { transform: none; } 4% { transform: translateY(-4px); } }
+@keyframes browserSignIn { 0%, 30% { opacity: 1; transform: none; } 35%, 100% { opacity: 0; transform: translateY(-4px); } }
+@keyframes browserEmail { 0%, 7% { clip-path: inset(0 100% 0 0); } 14%, 100% { clip-path: inset(0); } }
+@keyframes browserPassword { 0%, 16% { clip-path: inset(0 100% 0 0); } 22%, 100% { clip-path: inset(0); } }
+@keyframes browserSignInButton { 0%, 25%, 31%, 100% { transform: none; } 28% { transform: scale(.97); background: #245e40; } }
+@keyframes contactForm { 0%, 33% { opacity: 0; transform: translateY(4px); } 38%, 100% { opacity: 1; transform: none; } }
+@keyframes contactName { 0%, 40% { clip-path: inset(0 100% 0 0); } 48%, 100% { clip-path: inset(0); } }
+@keyframes contactCompany { 0%, 50% { clip-path: inset(0 100% 0 0); } 58%, 100% { clip-path: inset(0); } }
+@keyframes contactEmail { 0%, 60% { clip-path: inset(0 100% 0 0); } 72%, 100% { clip-path: inset(0); } }
+@keyframes contactSaved { 0%, 82% { opacity: 0; } 87%, 100% { opacity: 1; } }
+@keyframes saveContact { 0%, 76%, 81% { background: #397d59; color: #fff; transform: none; } 79% { background: #245e40; color: #fff; transform: scale(.96); } 87%, 100% { background: #edf5ef; color: #4a775a; transform: none; } }
+@keyframes browserCursor {
+  0%, 5% { left: 60%; top: 70px; opacity: 0; }
+  8%, 14% { left: 44%; top: 73px; opacity: 1; }
+  17%, 22% { left: 44%; top: 122px; opacity: 1; }
+  27%, 30% { left: 50%; top: 171px; opacity: 1; }
+  35% { left: 50%; top: 171px; opacity: 0; }
+  41%, 48% { left: 29%; top: 73px; opacity: 1; }
+  51%, 58% { left: 62%; top: 73px; opacity: 1; }
+  61%, 72% { left: 40%; top: 123px; opacity: 1; }
+  77%, 81% { left: calc(75% - 20px); top: 171px; opacity: 1; }
+  90%, 100% { left: calc(75% - 20px); top: 177px; opacity: 0; }
+}
+@keyframes revealEarly { 0%, 12% { opacity: 0; } 18%, 100% { opacity: 1; } }
+@keyframes typeCommand { 0%, 26% { opacity: 0; clip-path: inset(0 100% 0 0); } 27% { opacity: 1; } 47%, 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes revealLate { 0%, 52% { opacity: 0; transform: translateY(3px); } 60%, 100% { opacity: 1; transform: none; } }
+@keyframes revealLast { 0%, 69% { opacity: 0; } 75%, 100% { opacity: 1; } }
+@keyframes sourcePreview { 0%, 47% { opacity: 1; transform: none; } 51%, 100% { opacity: 0; transform: translateY(-3px); } }
+@keyframes outputPreview { 0%, 47% { opacity: 0; transform: translateY(4px); } 54%, 100% { opacity: 1; transform: none; } }
+@keyframes sourceSelected { 0%, 48% { background: #e5f0e8; color: #326147; } 53%, 100% { background: transparent; color: #61756a; } }
+@keyframes outputSelected { 0%, 48% { background: transparent; } 53%, 100% { background: #e5f0e8; } }
+@keyframes fillCredential { 0%, 24% { clip-path: inset(0 100% 0 0); } 43%, 100% { clip-path: inset(0); } }
+@keyframes credentialFlow { 0%, 18% { opacity: .25; transform: translateX(-5px); } 35%, 100% { opacity: 1; transform: none; } }
+@keyframes revealMiddle { 0%, 31% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes artifactChart { 0%, 12% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+@keyframes linkReady { 0%, 65% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes shareLink { 0%, 60%, 68%, 100% { transform: none; } 64% { transform: scale(.97); background: #cce3d5; } }
+
+@media (min-width: 640px) and (max-width: 900px) {
+  .desktopName { display: none; }
+  .desktopSurface { padding: 14px 14px 12px; }
+  .keychainContent { gap: 8px; padding-inline: 15px; }
+  .capability { height: 63px; padding-inline: 1px; }
+  .capabilityCopy { font-size: 8px; }
+}
+
+/* The monitor switches to a compact app at this same breakpoint. */
+@media (max-width: 639px) {
+  .desktopBar { height: 34px; gap: 8px; padding-inline: 11px; }
+  .desktopName, .systemIndicators, .windowControls { display: none; }
+  .osStatus { margin-left: auto; }
+  .desktopSurface { padding: 10px 8px; }
+  .appTitlebar { gap: 8px; height: 34px; padding-inline: 9px; }
+  .appIdentity { font-size: 10px; gap: 5px; }
+  .appOperator { font-size: 8px; }
+  .appOperator > svg { width: 17px; height: 17px; }
+  .window { height: 248px; }
+  .browserNavigation { display: none; }
+  .address { width: 100%; padding-inline: 7px; }
+  .browserContent { padding: 12px 13px; }
+  .serviceHeading strong { font-size: 13px; }
+  .serviceHeading > span { font-size: 9px; }
+  .serviceField > div { font-size: 10px; }
+  .contactFields { column-gap: 7px; }
+  .terminalContent { padding: 17px 14px; font-size: 11px; }
+  .directoryOutput { gap: 3px 12px; font-size: 10px; margin-bottom: 19px; }
+  .scriptOutput { font-size: 10px; margin-left: 0; margin-top: 14px; }
+  .fileSystem { display: flex; flex-direction: column; }
+  .fileTree { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding: 7px; border-right: 0; border-bottom: 1px solid #e7ece8; font-size: 9px; }
+  .fileName { gap: 4px; margin: 0; padding: 2px 4px; font-size: 9px; }
+  .fileTree svg { width: 10px; height: 10px; }
+  .folderName { grid-column: 1 / -1; gap: 4px; padding-left: 1px; }
+  .filePreview { flex: 1; min-height: 0; padding: 8px 12px; }
+  .filePreview strong { margin-bottom: 5px; font-size: 12px; }
+  .filePreview p, .filePreview ol { font-size: 10px; margin-bottom: 9px; }
+  .filePreview li + li { margin-top: 3px; }
+  .documentType { font-size: 9px; margin-bottom: 3px; }
+  .pythonPreview { padding: 5px 8px; font-size: 9px; line-height: 1.7; }
+  .sheetPreview { margin: 0; font-size: 9px; }
+  .sheetPreview th, .sheetPreview td { padding: 1px 6px; }
+  .fileHint { display: none; }
+  .savedStatus { font-size: 9px; }
+  .foundation { margin-top: 10px; padding: 4px; border-radius: 10px; }
+  .capabilities { gap: 1px; }
+  .capability { width: 54px; height: 59px; padding: 4px 1px; gap: 5px; border-radius: 7px; }
+  .appIcon { flex-basis: 24px; width: 24px; height: 24px; border-radius: 7px; }
+  .appIcon > svg { width: 15px; height: 15px; }
+  .capabilityCopy { font-size: 8px; }
+  .sceneExplanation { padding: 12px 10px 0; font-size: 9px; }
+  .detailStatus { font-size: 9px; }
+  .keychainContent { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 9px; max-width: 330px; padding: 10px 12px; }
+  .vaultCredential { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 6px 8px; }
+  .vaultHeading, .credentialFlow, .vaultLogin > strong { display: none; }
+  .vaultApiKey { padding: 0 0 0 7px; border-top: 0; border-left: 1px solid #dce7df; }
+  .vaultLogin > span, .vaultApiKey strong { font-size: 8px; overflow-wrap: anywhere; }
+  .vaultCredential .vaultPassword { margin-top: 2px; font-size: 9px; letter-spacing: 0; }
+  .loginForm { gap: 6px; padding: 9px; }
+  .loginService { margin: 0; }
+  .loginService strong { font-size: 11px; }
+  .loginService > span { flex-basis: 24px; height: 24px; }
+  .loginField { height: 21px; padding-block: 2px; }
+  .signInAction { padding: 2px; }
+  .traceContent { gap: 10px; padding: 8px 10px; }
+  .traceSteps { gap: 4px; }
+  .traceSteps::before { left: 11px; }
+  .traceStep { gap: 6px; min-height: 42px; font-size: 10px; }
+  .traceTime { font-size: 8px; }
+  .traceStepIcon { flex-basis: 24px; height: 24px; }
+  .traceStepIcon svg { width: 12px; height: 12px; }
+  .traceCheck { display: none; }
+  .traceDetail { padding: 9px; }
+  .traceDetail > strong { font-size: 11px; }
+  .cloudContent { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; padding: 8px; }
+  .artifactHeader { gap: 4px; height: 23px; padding: 4px 6px; font-size: 9px; }
+  .artifactHeader > span:last-child { display: none; }
+  .artifactPage { padding: 8px; }
+  .artifactPage > strong { font-size: 11px; }
+  .artifactChart { gap: 9%; height: 44px; }
+  .artifactSharing { gap: 7px; padding: 7px; }
+  .sharedArtifact { gap: 4px; }
+  .sharedArtifact > svg { width: 11px; height: 11px; }
+  .sharedArtifact > svg:last-child { display: none; }
+  .sharedArtifact strong { font-size: 9px; }
+  .sharedArtifact span { font-size: 8px; }
+  .shareLink { padding: 4px 2px; font-size: 9px; }
+  .cloudShared { font-size: 8px; }
+}
+@media (pointer: coarse) { .capability { min-height: 44px; } .desktopBar { height: 44px; } .motionControl { width: 40px; height: 40px; } }
+@container (max-width: 280px) {
+  .agentMark { display: none; }
+  .terminalContent { padding: 14px 12px; font-size: 10px; line-height: 1.6; }
+  .directoryOutput { margin-bottom: 13px; }
+  .scriptOutput { margin-top: 11px; }
+  .appIcon { flex-basis: 22px; width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene *::after { animation: none !important; transition: none !important; }
+  .motionControl { display: none; }
+}

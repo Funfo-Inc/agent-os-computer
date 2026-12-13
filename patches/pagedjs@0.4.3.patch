@@ -1,0 +1,13 @@
+diff --git a/package.json b/package.json
+index 4ca70bc7b187ab97a93677ab4141471f7d3af4a9..3244fe7d59c40dcf1d7b7d59980f8e4dae633b66 100644
+--- a/package.json
++++ b/package.json
+@@ -9,7 +9,7 @@
+   "browser": "dist/paged.js",
+   "type": "module",
+   "exports": {
+-    "import": "./src/index.js",
++    "import": "./dist/paged.esm.js",
+     "require": "./lib/index.cjs",
+     "browser": "./dist/paged.js",
+     "polyfill": "./dist/paged.polyfill.js",

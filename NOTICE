@@ -1,0 +1,40 @@
+Agent OS
+Copyright 2026 Funfo Inc.
+
+Agent OS is licensed under the GNU Affero General Public License, version 3.
+See LICENSE.
+
+It includes material from other projects, which keeps its own licence:
+
+- apps/mastra-runtime/default-skills/freee-api-skill/
+  A copy of the freee-api-skill Agent Skill by freee K.K.,
+  https://github.com/freee/freee-mcp (skills/freee-api-skill).
+  Apache License 2.0; see licenses/Apache-2.0.txt and NOTICE.vendor.md in
+  that folder.
+
+- apps/mastra-runtime/default-skills/skill-creator/
+  Adapted from the skill-creator skill by Anthropic, PBC,
+  https://github.com/anthropics/skills (skills/skill-creator).
+  Apache License 2.0; see licenses/Apache-2.0.txt.
+
+- .agents/skills/mastra/
+  The Mastra skill, Copyright (c) 2026 Kepler Software, Inc.,
+  https://github.com/mastra-ai/skills.
+  Apache License 2.0; see licenses/Apache-2.0.txt.
+
+- apps/mastra-runtime/default-skills/archify/
+  Copyright (c) 2026 tt-a1i (Archify), Copyright (c) 2025 Cocoon AI.
+  MIT License; see LICENSE in that folder.
+
+- apps/mastra-runtime/default-skills/zengin/references/zengin-code/banks.csv
+  Bank codes from ZenginCode source data,
+  https://github.com/zengin-code/source-data, which is published under the
+  MIT License. Its source data comes from
+  http://ykaku.net/ginkokensaku/index.php.
+
+Packages installed from npm, PyPI and Debian keep their own licences. Each
+release of the Mac app lists all of them, with their licence texts, in the
+NOTICES.txt that comes with it (made by local/mac/notices.py).
+
+The names and logos of other companies in public/logo/ belong to their
+owners. See TRADEMARKS.md.

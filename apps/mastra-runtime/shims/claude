@@ -1,0 +1,67 @@
+#!/bin/sh
+# Agent OS front for the Claude Code CLI, first on agent commands' PATH
+# (/opt/agent-os/bin). The CLI itself is the copy Settings → CLI installed on
+# the volume; this front decides what it signs in with, per agent
+# (FUNFO_CLAUDE_HOME, set by the sandbox env):
+#
+#   - a message sent with API key turned on in the model picker beside Send:
+#     the Anthropic API key in Settings → Keychain, through the relay on this
+#     agent computer that puts the key on each request
+#     (src/claude-api-relay.ts). The agent computer gives that message's
+#     commands AGENT_OS_CLAUDE_AUTH=api-key and a relay key that stands in for
+#     the real key, which this shell never holds (src/claude-api-turn.ts);
+#     AGENT_OS_CLAUDE_API is the relay's address. Otherwise the Claude plan:
+#   - the token an owner pasted on the agent's Claude Code card
+#     (the claude_code_pull_token tool writes it to `token`), or
+#   - the sign-in a person made on this agent computer with Claude Code's own
+#     `claude auth login`, started from that same card (src/cli-signin.ts).
+#     Claude Code keeps it in its config dir and renews it itself.
+#
+# The key is never a fallback for a missing plan. With nothing to run on, the
+# agent gets a message it can act on instead of a login prompt nobody can
+# answer.
+set -eu
+# A chat that works in a folder on the person's Mac (the Agent OS app on a
+# Mac): the command is run from the stand-in directory the mac_folder_open
+# tool made, and Claude Code runs on the Mac, in the person's folder, with the
+# Mac's own Claude Code and its sign-in there (mac-folder-relay.mjs). Nothing
+# below applies to that run.
+if [ -f ./.agent-os-mac-folder.json ]; then
+  exec node "${AGENT_OS_SHIM_LIB:-/opt/agent-os/lib}/mac-folder-relay.mjs" claude "$@"
+fi
+real="${MASTRA_ROOT:-/home/mastra}/opt/claude-code/node_modules/.bin/claude"
+if [ ! -x "$real" ]; then
+  echo "claude: command not found (Claude Code isn't installed on this agent computer; an owner or admin installs it under Settings → CLI)" >&2
+  exit 127
+fi
+if [ -n "${FUNFO_CLAUDE_HOME:-}" ]; then
+  export CLAUDE_CONFIG_DIR="$FUNFO_CLAUDE_HOME/config"
+  if [ "${AGENT_OS_CLAUDE_AUTH:-}" = "api-key" ]; then
+    if [ -z "${AGENT_OS_CLAUDE_KEY:-}" ] || [ -z "${AGENT_OS_CLAUDE_API:-}" ]; then
+      echo "claude: API key is turned on, but this command was not given the agent computer's key. Only a command started for a message sent with API key on in the model picker gets it: ask the user to send the message again with API key on." >&2
+      exit 1
+    fi
+    ANTHROPIC_API_KEY="$AGENT_OS_CLAUDE_KEY"
+    ANTHROPIC_BASE_URL="$AGENT_OS_CLAUDE_API"
+    export ANTHROPIC_API_KEY ANTHROPIC_BASE_URL
+    # These would outrank the key, or send the run somewhere else
+    # (Claude Code's own order).
+    unset ANTHROPIC_AUTH_TOKEN CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CODE_USE_FOUNDRY
+  elif [ -f "$FUNFO_CLAUDE_HOME/token" ]; then
+    CLAUDE_CODE_OAUTH_TOKEN="$(cat "$FUNFO_CLAUDE_HOME/token")"
+    export CLAUDE_CODE_OAUTH_TOKEN
+  elif [ -f "$CLAUDE_CONFIG_DIR/.credentials.json" ]; then
+    :
+  else
+    echo "claude: Claude Code is not connected for this agent. Call the claude_code_pull_token tool first; if it reports no connection, the user connects a Claude plan from the Claude Code card on this agent's page, or sends the message again with API key turned on in the model picker beside Send to run on the Anthropic API key in Settings → Keychain." >&2
+    exit 1
+  fi
+fi
+export DISABLE_AUTOUPDATER=1
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+# A print run (`claude -p`) waits for its background work (a workflow such as
+# /deep-research, background agents) only 10 minutes after its own turn ends,
+# then stops it and exits 0 with nothing to show. Agents start long runs in the
+# background and are woken when the process ends, so let that work go on for 3 hours.
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS="${CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS:-10800000}"
+exec "$real" "$@"

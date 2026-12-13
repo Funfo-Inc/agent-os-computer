@@ -1,0 +1,42 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+import { canReadAgentConfigBySlug } from "@/lib/agents/read-access";
+import { currentTenant } from "@/lib/api/current-tenant";
+import { loadRuntimeAgentVersion } from "@/lib/api/runtime-agents";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const runtime = "nodejs";
+
+const NO_STORE = { "Cache-Control": "no-store" } as const;
+
+type Params = { params: Promise<{ agentId: string; versionId: string }> };
+
+export async function GET(_request: NextRequest, { params }: Params) {
+  const tenant = await currentTenant();
+  if (!tenant.ok) {
+    return NextResponse.json(
+      { error: tenant.error },
+      { status: tenant.status, headers: NO_STORE },
+    );
+  }
+
+  const { agentId, versionId } = await params;
+  if (!(await canReadAgentConfigBySlug({ tenantId: tenant.tenantId, agentSlug: agentId, userId: tenant.userId, role: tenant.role }))) {
+    return NextResponse.json({ error: "agent not found" }, { status: 404, headers: NO_STORE });
+  }
+  const result = await loadRuntimeAgentVersion(tenant.tenantId, agentId, versionId);
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: result.error },
+      { status: result.status, headers: NO_STORE },
+    );
+  }
+  return NextResponse.json(
+    {
+      version: result.version,
+      capabilities: result.capabilities,
+    },
+    { headers: NO_STORE },
+  );
+}

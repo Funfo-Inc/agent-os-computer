@@ -1,0 +1,24 @@
+#!/bin/sh
+# Agent OS front for the Codex CLI, first on agent commands' PATH
+# (/opt/agent-os/bin). The CLI itself is $MASTRA_ROOT/bin/codex when Settings →
+# CLI installed or updated it on the volume, otherwise the copy built into the
+# image; either one signs in from the agent's own Codex home (FUNFO_CODEX_HOME).
+#
+# This front only decides where the command runs. A chat that works in a
+# folder on the person's Mac (the Agent OS app on a Mac) runs the command from
+# the stand-in directory the mac_folder_open tool made, and Codex then runs on
+# the Mac, in the person's folder, with the Mac's own Codex and its sign-in
+# there (mac-folder-relay.mjs). Anything else runs here, unchanged.
+set -eu
+if [ -f ./.agent-os-mac-folder.json ]; then
+  exec node "${AGENT_OS_SHIM_LIB:-/opt/agent-os/lib}/mac-folder-relay.mjs" codex "$@"
+fi
+real="${MASTRA_ROOT:-/home/mastra}/bin/codex"
+if [ ! -x "$real" ]; then
+  real="${AGENT_OS_BUILTIN_CLI_BIN:-/opt/agent-os/cli/bin}/codex"
+fi
+if [ ! -x "$real" ]; then
+  echo "codex: command not found (Codex isn't installed on this agent computer)" >&2
+  exit 127
+fi
+exec "$real" "$@"

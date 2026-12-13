@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- Abstract clay spark for the Claude Code lane (not a trademarked mark). -->
+  <g fill="#D97757">
+    <rect x="10.75" y="2.5" width="2.5" height="19" rx="1.25"/>
+    <rect x="10.75" y="2.5" width="2.5" height="19" rx="1.25" transform="rotate(60 12 12)"/>
+    <rect x="10.75" y="2.5" width="2.5" height="19" rx="1.25" transform="rotate(120 12 12)"/>
+  </g>
+</svg>

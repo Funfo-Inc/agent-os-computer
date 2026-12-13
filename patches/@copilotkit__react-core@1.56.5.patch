@@ -1,0 +1,84 @@
+diff --git a/dist/copilotkit-DMFu29Kx.cjs b/dist/copilotkit-DMFu29Kx.cjs
+index 6b718726ce577dc6ba6edf27b074a940c8c2490a..df5d585c89f9980c2816bca0056563592518d7bb 100644
+--- a/dist/copilotkit-DMFu29Kx.cjs
++++ b/dist/copilotkit-DMFu29Kx.cjs
+@@ -5699,7 +5699,10 @@ const MemoizedAssistantMessage = react.default.memo(function MemoizedAssistantMe
+ 		if (prevToolResults.length !== nextToolResults.length) return false;
+ 		for (let i = 0; i < prevToolResults.length; i++) if (prevToolResults[i].content !== nextToolResults[i].content) return false;
+ 	}
+-	if (nextProps.messages[nextProps.messages.length - 1]?.id === nextProps.message.id && prevProps.isRunning !== nextProps.isRunning) return false;
++	const prevIsLatest = prevProps.messages[prevProps.messages.length - 1]?.id === prevProps.message.id;
++	const nextIsLatest = nextProps.messages[nextProps.messages.length - 1]?.id === nextProps.message.id;
++	if (prevIsLatest !== nextIsLatest) return false;
++	if (nextIsLatest && prevProps.isRunning !== nextProps.isRunning) return false;
+ 	if (prevProps.AssistantMessageComponent !== nextProps.AssistantMessageComponent) return false;
+ 	if (prevProps.slotProps !== nextProps.slotProps) return false;
+ 	return true;
+@@ -5794,7 +5797,7 @@ function deduplicateMessages(messages) {
+ 	}
+ 	return [...acc.values()];
+ }
+-const VIRTUALIZE_THRESHOLD = 50;
++const VIRTUALIZE_THRESHOLD = 150;
+ function CopilotChatMessageView({ messages = [], assistantMessage, userMessage, reasoningMessage, cursor, isRunning = false, children, className, ...props }) {
+ 	const renderCustomMessage = useRenderCustomMessages();
+ 	const { renderActivityMessage } = useRenderActivityMessage();
+diff --git a/dist/copilotkit-OmIUrWym.mjs b/dist/copilotkit-OmIUrWym.mjs
+index a8b4287b0d3bb8c8883f6342eaa1423034e468d2..5d05de39cd668808d769b0afa19cc3bb6ac15c48 100644
+--- a/dist/copilotkit-OmIUrWym.mjs
++++ b/dist/copilotkit-OmIUrWym.mjs
+@@ -5669,7 +5669,10 @@ const MemoizedAssistantMessage = React.memo(function MemoizedAssistantMessage({
+ 		if (prevToolResults.length !== nextToolResults.length) return false;
+ 		for (let i = 0; i < prevToolResults.length; i++) if (prevToolResults[i].content !== nextToolResults[i].content) return false;
+ 	}
+-	if (nextProps.messages[nextProps.messages.length - 1]?.id === nextProps.message.id && prevProps.isRunning !== nextProps.isRunning) return false;
++	const prevIsLatest = prevProps.messages[prevProps.messages.length - 1]?.id === prevProps.message.id;
++	const nextIsLatest = nextProps.messages[nextProps.messages.length - 1]?.id === nextProps.message.id;
++	if (prevIsLatest !== nextIsLatest) return false;
++	if (nextIsLatest && prevProps.isRunning !== nextProps.isRunning) return false;
+ 	if (prevProps.AssistantMessageComponent !== nextProps.AssistantMessageComponent) return false;
+ 	if (prevProps.slotProps !== nextProps.slotProps) return false;
+ 	return true;
+@@ -5764,7 +5767,7 @@ function deduplicateMessages(messages) {
+ 	}
+ 	return [...acc.values()];
+ }
+-const VIRTUALIZE_THRESHOLD = 50;
++const VIRTUALIZE_THRESHOLD = 150;
+ function CopilotChatMessageView({ messages = [], assistantMessage, userMessage, reasoningMessage, cursor, isRunning = false, children, className, ...props }) {
+ 	const renderCustomMessage = useRenderCustomMessages();
+ 	const { renderActivityMessage } = useRenderActivityMessage();
+diff --git a/dist/v2/index.umd.js b/dist/v2/index.umd.js
+index ba73cc52c2dd252b53ebcf0045f73ba727439b3b..41e7e1212545ad8e74db4ba7a5c262613bc2fdf1 100644
+--- a/dist/v2/index.umd.js
++++ b/dist/v2/index.umd.js
+@@ -5779,7 +5779,7 @@ window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/sandbox-proxy-
+ 			...slotProps
+ 		});
+ 	}, (prevProps, nextProps) => {
+-		var _nextProps$messages;
++		var _prevProps$messages, _nextProps$messages;
+ 		if (prevProps.message.id !== nextProps.message.id) return false;
+ 		if (prevProps.message.content !== nextProps.message.content) return false;
+ 		const prevToolCalls = prevProps.message.toolCalls;
+@@ -5798,7 +5798,10 @@ window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/sandbox-proxy-
+ 			if (prevToolResults.length !== nextToolResults.length) return false;
+ 			for (let i = 0; i < prevToolResults.length; i++) if (prevToolResults[i].content !== nextToolResults[i].content) return false;
+ 		}
+-		if (((_nextProps$messages = nextProps.messages[nextProps.messages.length - 1]) === null || _nextProps$messages === void 0 ? void 0 : _nextProps$messages.id) === nextProps.message.id && prevProps.isRunning !== nextProps.isRunning) return false;
++		const prevIsLatest = ((_prevProps$messages = prevProps.messages[prevProps.messages.length - 1]) === null || _prevProps$messages === void 0 ? void 0 : _prevProps$messages.id) === prevProps.message.id;
++		const nextIsLatest = ((_nextProps$messages = nextProps.messages[nextProps.messages.length - 1]) === null || _nextProps$messages === void 0 ? void 0 : _nextProps$messages.id) === nextProps.message.id;
++		if (prevIsLatest !== nextIsLatest) return false;
++		if (nextIsLatest && prevProps.isRunning !== nextProps.isRunning) return false;
+ 		if (prevProps.AssistantMessageComponent !== nextProps.AssistantMessageComponent) return false;
+ 		if (prevProps.slotProps !== nextProps.slotProps) return false;
+ 		return true;
+@@ -5895,7 +5898,7 @@ window.parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/sandbox-proxy-
+ 		}
+ 		return [...acc.values()];
+ 	}
+-	const VIRTUALIZE_THRESHOLD = 50;
++	const VIRTUALIZE_THRESHOLD = 150;
+ 	function CopilotChatMessageView({ messages = [], assistantMessage, userMessage, reasoningMessage, cursor, isRunning = false, children, className, ...props }) {
+ 		var _deduplicatedMessages;
+ 		const renderCustomMessage = useRenderCustomMessages();

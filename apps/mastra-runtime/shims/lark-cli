@@ -1,0 +1,61 @@
+#!/bin/sh
+# Agent OS front for lark-cli, first on agent commands' PATH (/opt/agent-os/bin).
+# The CLI itself is $MASTRA_ROOT/bin/lark-cli when Settings → CLI installed or
+# updated it on the volume, otherwise the copy built into the image.
+#
+# lark-cli mints a new bot token for every command, and the token endpoint
+# rate-limits the outbound IP all agent computers share. For a command that
+# says `--as bot`, hand it the bot token the agent computer keeps for this
+# agent (src/lark-bot-token.ts writes it beside the CLI's config) through the
+# CLI's own LARKSUITE_CLI_TENANT_ACCESS_TOKEN, so it doesn't mint one. Anything
+# else runs unchanged: a token in the environment makes the whole command act
+# as the bot.
+real="${MASTRA_ROOT:-/home/mastra}/bin/lark-cli"
+if [ ! -x "$real" ]; then
+  real="${AGENT_OS_BUILTIN_CLI_BIN:-/opt/agent-os/cli/bin}/lark-cli"
+fi
+if [ ! -x "$real" ]; then
+  echo "lark-cli: command not found (the Lark CLI isn't installed on this agent computer)" >&2
+  exit 127
+fi
+
+as=""
+prev=""
+for arg in "$@"; do
+  case "$prev" in
+    --as) as="$arg" ;;
+  esac
+  case "$arg" in
+    --as=*) as="${arg#--as=}" ;;
+    --profile | --profile=*) as="profile" ;;
+  esac
+  prev="$arg"
+done
+
+dir="${LARKSUITE_CLI_CONFIG_DIR:-}"
+file="$dir/agent-os-bot-token"
+if [ "$as" = bot ] && [ -n "$dir" ] && [ -r "$file" ] \
+  && [ -z "${LARKSUITE_CLI_APP_ID:-}${LARKSUITE_CLI_APP_SECRET:-}${LARKSUITE_CLI_TENANT_ACCESS_TOKEN:-}" ]; then
+  app_id=""
+  brand=""
+  token=""
+  expires_at=0
+  while IFS='=' read -r key value; do
+    case "$key" in
+      APP_ID) app_id="$value" ;;
+      BRAND) brand="$value" ;;
+      TOKEN) token="$value" ;;
+      EXPIRES_AT) expires_at="$value" ;;
+    esac
+  done <"$file"
+  now="$(date +%s)"
+  # Only while it has two minutes left and lark-cli is still set up for that app.
+  if [ -n "$app_id" ] && [ -n "$token" ] && [ "$expires_at" -gt $((now + 120)) ] 2>/dev/null \
+    && grep -q "\"appId\": *\"$app_id\"" "$dir/config.json" 2>/dev/null; then
+    LARKSUITE_CLI_APP_ID="$app_id"
+    LARKSUITE_CLI_TENANT_ACCESS_TOKEN="$token"
+    LARKSUITE_CLI_BRAND="$brand"
+    export LARKSUITE_CLI_APP_ID LARKSUITE_CLI_TENANT_ACCESS_TOKEN LARKSUITE_CLI_BRAND
+  fi
+fi
+exec "$real" "$@"

@@ -1,0 +1,10 @@
+-- Agent OS — no synthetic seed.
+--
+-- Once magic-link auth landed (feat/auth-and-provisioning) the Settings
+-- page itself became the seeding surface: sign in with your email, then
+-- click "Create your runtime". A synthetic user/tenant would only
+-- get in the way of the real auth flow.
+--
+-- This file is kept (empty of data) so Supabase tooling that reads
+-- supabase/seed.sql doesn't error, and as a place to drop reference
+-- snippets for the auth.users shape if we ever need them again.

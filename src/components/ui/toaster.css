@@ -1,0 +1,103 @@
+.agent-os-toast {
+  --toast-ink: var(--muted-foreground);
+  --toast-enter-y: -6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-inline-size: min(25rem, 100%);
+  padding: 6px 16px 6px 6px;
+  border: 1px solid color-mix(in srgb, var(--toast-ink) 10%, var(--border));
+  border-radius: 22px;
+  color: var(--popover-foreground);
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--toast-ink) 5%, transparent), transparent 65%),
+    var(--popover);
+  box-shadow: 0 2px 4px -2px rgb(0 0 0 / 12%), 0 7px 20px -7px rgb(0 0 0 / 20%);
+}
+
+.agent-os-toast[data-kind="success"] { --toast-ink: var(--color-emerald-700); }
+.dark .agent-os-toast[data-kind="success"] { --toast-ink: var(--color-emerald-300); }
+
+.agent-os-toast[data-kind="error"] {
+  --toast-ink: var(--destructive);
+  align-items: flex-start;
+  max-inline-size: min(23rem, 100%);
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.agent-os-toast-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--toast-ink);
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.agent-os-toast[data-kind="error"] .agent-os-toast-mark { border-radius: 9px; }
+
+.agent-os-toast-message {
+  min-width: 0;
+  margin-block: auto;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.agent-os-toast-title { display: block; font-weight: 600; }
+.agent-os-toast-detail {
+  display: block;
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--popover-foreground) 25%, var(--muted-foreground));
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.agent-os-toast-dismiss {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.agent-os-toast-dismiss:hover, .agent-os-toast-dismiss:focus-visible { color: var(--popover-foreground); background: var(--muted); }
+.agent-os-toast-dismiss:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+
+/* A notice with a button of its own (a saved download's "Show in Finder"). */
+.agent-os-toast:has(.agent-os-toast-action) { padding-right: 8px; }
+.agent-os-toast-row { display: flex; align-items: center; gap: 12px; }
+.agent-os-toast-row > :first-child { min-width: 0; }
+.agent-os-toast-action {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--popover-foreground);
+  background: var(--muted);
+  font-size: .8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.agent-os-toast-action:hover { background: var(--accent); }
+.agent-os-toast-action:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+
+.agent-os-toast[data-edge="bottom"] { --toast-enter-y: 6px; }
+.agent-os-toast[data-visible="false"] { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-os-toast[data-visible="true"] { animation: agent-os-toast-appear 160ms ease-out; }
+  .agent-os-toast[data-visible="false"] { animation: agent-os-toast-appear 120ms ease-in reverse; }
+  @keyframes agent-os-toast-appear {
+    from { opacity: 0; transform: translateY(var(--toast-enter-y)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

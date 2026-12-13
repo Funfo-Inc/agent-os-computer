@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>French DELF B2 · Progress</title>
+<style>
+main{margin:0;padding:0}
+
+/* Agent OS logo palette (BRAND_QUAD): orange, emerald, gold, azure.
+   Text and surfaces use contrast-adjusted derivatives of those four colors. */
+:root{color-scheme:light;--brand-orange:#f0862f;--brand-green:#1f8055;--brand-gold:#f2b63b;--brand-blue:#3a8fe0;--bg:#fff;--fg:#202124;--muted:#696e75;--line:#e7e8e5;--surface:#f6f7f5;--accent:#1f8055;--soft:#edf6ef;--track:#e9efea;--warm:#92501c;--warm-soft:#fff3e6;--sun-soft:#fff5d9;--sun-ink:#533e13;--chart:#2978bf;--chart-soft:#edf5fc;--ok:#1f8055;--warn:#92501c}
+html.dark{color-scheme:dark;--bg:#1c1c1f;--fg:#f4f4f6;--muted:#b0b2ac;--line:#383b36;--surface:#272a26;--accent:#8ac9a3;--soft:#25362c;--track:#343e37;--warm:#f5b67f;--warm-soft:#352b21;--sun-soft:#3b321f;--sun-ink:#533e13;--chart:#8cbef0;--chart-soft:#233342;--ok:#8ac9a3;--warn:#edc476}
+@media(prefers-color-scheme:dark){html:not(.light){color-scheme:dark;--bg:#1c1c1f;--fg:#f4f4f6;--muted:#b0b2ac;--line:#383b36;--surface:#272a26;--accent:#8ac9a3;--soft:#25362c;--track:#343e37;--warm:#f5b67f;--warm-soft:#352b21;--sun-soft:#3b321f;--sun-ink:#533e13;--chart:#8cbef0;--chart-soft:#233342;--ok:#8ac9a3;--warn:#edc476}}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent;color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3,p{margin:0}h2{font-size:16px;font-weight:650;letter-spacing:-.3px}button,summary{font:inherit}.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:650;color:var(--muted)}.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}.trend{min-width:0;margin-top:24px}.trend-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.trend-head span{font-size:11px;color:var(--muted)}.trend-head strong{font-size:12px;font-weight:600;color:var(--chart)}.trend svg{display:block;width:100%;height:95px;overflow:visible}.trend-foot{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.trend-empty{height:95px;display:flex;align-items:center;color:var(--muted);font-size:12px;border-bottom:1px dashed var(--line);margin-bottom:8px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 22px;border-bottom:1px solid var(--line)}.metric{padding:0 22px;border-left:1px solid var(--line)}.metric:first-child{padding-left:0;border:0}.metric:last-child{padding-right:0}.metric-label{font-size:11px;color:var(--muted)}.metric-value{display:flex;align-items:baseline;gap:7px;margin:3px 0;line-height:1.2;white-space:nowrap}.metric-value b{font-size:32px;letter-spacing:-1px;font-weight:550}.metric-value .unit{font-size:14px;color:var(--muted)}.metric-note{font-size:11px;color:var(--muted)}
+.middle{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:34px;padding:28px 0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.section-heading .hint{font-size:10px;color:var(--muted);white-space:nowrap}.skills-caption{font-size:11px;color:var(--muted);margin-bottom:22px}.skill{display:grid;grid-template-columns:76px minmax(0,1fr) 33px;align-items:center;gap:13px;margin:16px 0;font-size:12px}.skill-score{text-align:right;font-weight:550}.bar{height:6px;background:var(--track);border-radius:9px;position:relative}.bar:after{content:"";height:14px;width:1px;position:absolute;top:-4px;left:var(--target);background:var(--muted);opacity:.55}.fill{height:100%;width:0;border-radius:9px;background:var(--accent);transition:width .65s cubic-bezier(.2,.8,.2,1)}.skill.unscored .bar{background:var(--surface)}.skill.unscored .skill-score{color:var(--muted)}.skill-foot{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);margin-top:18px}.target-tick{display:inline-block;height:10px;width:1px;background:var(--muted)}
+.next{background:var(--warm-soft);border-radius:14px;padding:22px 23px;align-self:start;min-width:0}.next .eyebrow{color:var(--warm)}.next h3{font-size:22px;font-weight:550;line-height:1.2;letter-spacing:-.65px;margin:11px 0 12px;overflow-wrap:anywhere}.next p{font-size:12px;line-height:1.65;color:var(--muted)}.next-meta{display:flex;align-items:center;gap:7px;border-top:1px solid color-mix(in srgb,var(--brand-orange) 25%,transparent);padding-top:14px;margin-top:20px;color:var(--warm);font-size:11px}.next-meta svg{width:14px;height:14px;flex-shrink:0}.latest{padding:19px 0 0}.latest .eyebrow{font-size:9px;letter-spacing:1.4px}.latest p{font-size:12px;margin:7px 0 3px;overflow-wrap:anywhere}.latest time{font-size:10px;color:var(--muted)}
+.roadmap{border-top:1px solid var(--line);padding-top:24px}.roadmap .section-heading{margin-bottom:22px}.roadmap ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;list-style:none}.step{position:relative;padding-right:12px;min-width:0}.step:before{content:"";position:absolute;left:21px;right:0;top:10px;height:1px;background:var(--line)}.step:last-child:before{display:none}.step-num{position:relative;z-index:1;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:9px;background:var(--surface);color:var(--muted);border:1px solid var(--line);margin-bottom:12px}.step.active .step-num{background:var(--brand-gold);border-color:var(--brand-gold);color:var(--sun-ink);box-shadow:0 0 0 4px var(--sun-soft)}.step.active .step-name{color:var(--accent)}.step-name{overflow-wrap:anywhere;font-size:12px;font-weight:550;max-width:150px;line-height:1.5}.step-date{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}.step-state{font-size:9px;color:var(--accent);margin-top:3px}.notice{padding:12px 15px;border:1px solid var(--line);border-radius:10px;color:var(--muted);margin-bottom:12px;font-size:12px}[hidden]{display:none!important}
+@media(max-width:650px){.trend-head{display:block}.trend-head span{display:block}.trend-head strong{display:block;margin-top:5px}.trend svg{height:78px}.metrics{padding:0 0 18px}.metric{padding:0 15px}.metric-value b{font-size:29px}.metric-value .unit{font-size:12px}.middle{gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.next{padding:18px}.next h3{font-size:20px}.skill{grid-template-columns:67px minmax(0,1fr) 28px;gap:8px;font-size:11px}.step-name{font-size:10px}}
+@media(max-width:480px){.metrics{gap:0}.metric{padding:0 10px}.metric-label{font-size:10px}.metric-value{gap:4px}.metric-value b{font-size:28px}.metric-value .unit{font-size:10px}.metric-note{font-size:10px}.middle{grid-template-columns:1fr;gap:20px;padding:23px 0}.skills-caption{margin-bottom:18px}.skill{grid-template-columns:80px minmax(0,1fr) 32px;font-size:12px;margin:17px 0}.next{padding:20px}.next h3{font-size:23px}.latest{padding-top:17px}.roadmap{padding-top:21px}.roadmap ol{grid-template-columns:1fr;gap:0}.step{display:grid;grid-template-columns:22px 1fr;column-gap:13px;padding:0 0 20px}.step-num{grid-row:1/4;margin-bottom:0}.step:before{left:10px;top:21px;bottom:0;height:auto;width:1px}.step:last-child{padding-bottom:0}.step-name{max-width:none;font-size:12px}.step-date{font-size:10px;margin:2px 0 0}.step-state{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p id="notice" class="notice" role="status">Waiting for your progress Table…</p>
+  <section class="metrics" aria-label="Progress at a glance">
+    <div class="metric"><div class="metric-label">Sessions completed</div><div class="metric-value num"><b id="sessions">—</b><span class="unit" id="session-unit"></span></div><div class="metric-note" id="sessions-note">Waiting for your Table</div></div>
+    <div class="metric"><div class="metric-label">Latest timed score</div><div class="metric-value num"><b id="timed">—</b><span class="unit" id="timed-unit"></span></div><div class="metric-note" id="timed-note">No timed practice logged</div></div>
+    <div class="metric"><div class="metric-label" id="time-label">Time remaining</div><div class="metric-value num"><b id="days">—</b><span class="unit" id="days-unit">days</span></div><div class="metric-note" id="days-note">Until your target date</div></div>
+  </section>
+  <div class="middle">
+    <section aria-labelledby="skills-heading"><div class="section-heading"><h2 id="skills-heading">Skill scores</h2><span class="hint" id="skill-summary">Awaiting evidence</span></div><p class="skills-caption" id="skills-caption">Latest completed evidence for each skill.</p><div id="skills"></div><div class="skill-foot"><span class="target-tick"></span><span id="target-label">Practice target · 60%</span><span>— means unscored</span></div><div class="trend"><div class="trend-head"><span>Average skill score</span><strong id="trend-delta">No scored sessions yet</strong></div><div id="trend-chart" class="trend-empty">Your progress will take shape here.</div><div class="trend-foot"><span id="trend-start"></span><span id="trend-end"></span></div></div></section>
+    <aside><section class="next" aria-labelledby="next-title"><div class="eyebrow" id="next-label">Up next</div><h3 id="next-title">Start with a baseline.</h3><p id="next-body">Complete your first session, then record the result in your progress Table.</p><div class="next-meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="next-meta">Your first step</span></div></section><section class="latest"><div class="eyebrow">Latest completed session</div><p id="latest-result">Your first result will appear here.</p><time id="latest-date"></time></section></aside>
+  </div>
+  <section class="roadmap" aria-labelledby="roadmap-heading"><div class="section-heading"><h2 id="roadmap-heading">Plan phases</h2><span class="hint" id="roadmap-note">5 phases</span></div><ol id="phases"></ol></section>
+</main>
+<script>
+// Adapt this configuration and the copy above to the approved goal and reader's language.
+// This starter contains a plan, never fabricated results. Only parent Table messages supply evidence.
+const config = {
+  tableId:'french-delf-b2-progress', title:'French DELF B2',
+  timeZone:'Asia/Tokyo', locale:'en-GB', target:60, deadline:'2027-04-30', roadmapTitle:'Plan phases',
+  fields:{date:'Date',status:'Status',type:'Entry Type',focus:'Focus',result:'Result',evidence:'Readiness Evidence',next:'Next Action',timed:'Overall Timed %'},
+  completed:['Completed','Done'], sessionTypes:['Session','Sectional Mock','Full Mock'],
+  phases:[
+    {name:'A2 foundations',start:'2026-10-26',end:'2026-11-22'},
+    {name:'Bridge to B1',start:'2026-11-23',end:'2027-01-17'},
+    {name:'B1 → B2 production',start:'2027-01-18',end:'2027-03-14'},
+    {name:'Exam practice',start:'2027-03-15',end:'2027-04-18'},
+    {name:'Simulate & refine',start:'2027-04-19',end:'2027-04-30'}
+  ],
+  skills:['Listening','Reading','Writing','Speaking','Grammar','Vocabulary'].map(name=>({name,field:name+' %'}))
+};
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Empty cells are unknown, never zero; invalid scores must not become reassuring chart values.
+function score(value){if((typeof value!=='number'&&typeof value!=='string')||String(value).trim()==='')return null;const n=Number(value);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+function dateKey(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;const d=new Date(value+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===value?value:null}
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:config.timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function dateLabel(date,year=true){return new Intl.DateTimeFormat(config.locale,{day:'numeric',month:'short',...(year?{year:'numeric'}:{}),timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
+function average(values){const known=values.filter(n=>n!==null);return known.length?known.reduce((a,b)=>a+b,0)/known.length:null}
+function model(table,asOf=today()){
+  const f=config.fields;
+  const rows=(Array.isArray(table?.rows)?table.rows:[]).filter(r=>r&&r.cells&&dateKey(r.cells[f.date])).slice().sort((a,b)=>a.cells[f.date].localeCompare(b.cells[f.date])||String(a.id).localeCompare(String(b.id)));
+  const past=rows.filter(r=>r.cells[f.date]<=asOf);
+  const completed=past.filter(r=>config.completed.includes(r.cells[f.status]));
+  const isSession=r=>config.sessionTypes.includes(r.cells[f.type]);
+  const sessions=completed.filter(isSession);
+  const logged=past.filter(r=>isSession(r)&&(config.completed.includes(r.cells[f.status])||r.cells[f.status]==='Skipped'));
+  const latestFor=field=>completed.filter(r=>score(r.cells[field])!==null).at(-1);
+  const skills=config.skills.map(s=>({...s,value:score(latestFor(s.field)?.cells[s.field]),date:latestFor(s.field)?.cells[f.date]}));
+  // Only comparable complete skill sets are used for the trend; a changing denominator is misleading.
+  const trend=sessions.filter(r=>config.skills.every(s=>score(r.cells[s.field])!==null)).map(r=>({date:r.cells[f.date],value:average(config.skills.map(s=>score(r.cells[s.field])))}));
+  let phase=config.phases.findIndex(p=>asOf>=p.start&&asOf<=p.end);
+  if(phase<0)phase=asOf<config.phases[0].start?0:config.phases.length-1;
+  const next=rows.find(r=>r.cells[f.date]>=asOf&&!config.completed.includes(r.cells[f.status])&&r.cells[f.status]!=='Skipped');
+  return {rows,completed,sessions,logged,skills,trend,phase,next,latest:sessions.at(-1),timed:latestFor(f.timed),asOf,days:Math.ceil((Date.parse(config.deadline+'T00:00:00Z')-Date.parse(asOf+'T00:00:00Z'))/86400000)};
+}
+function set(id,value){$(id).textContent=value}
+let drawn=false;
+function drawTrend(points){
+  const box=$('trend-chart');
+  if(!points.length){box.className='trend-empty';box.textContent='Your progress will take shape here.';set('trend-delta','No scored sessions yet');set('trend-start','');set('trend-end','');return}
+  const first=points[0],last=points.at(-1),delta=Math.round(last.value-first.value);
+  set('trend-delta',points.length>1?(delta>0?'+':'')+delta+' pts since first session':Math.round(last.value)+'% · first recorded score');
+  const start=Date.parse(first.date),span=Math.max(86400000,Date.parse(last.date)-start);
+  const coords=points.map(p=>[8+(Date.parse(p.date)-start)/span*284,87-p.value*.73]);
+  const path=coords.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
+  const [lx,ly]=coords.at(-1),targetY=87-config.target*.73;
+  box.className='';box.innerHTML=`<svg viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="${esc(points.map(p=>dateLabel(p.date)+': '+Math.round(p.value)+'%').join('; '))}"><path d="${path} L${lx},91 L8,91 Z" fill="var(--chart-soft)"/><path d="M8 ${targetY}H292" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/><text x="8" y="${targetY-7}" fill="var(--muted)" font-size="8">${config.target}% target</text><path d="${path}" fill="none" stroke="var(--chart)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="3.5" fill="var(--chart)"/>${points.map((p,i)=>`<circle cx="${coords[i][0]}" cy="${coords[i][1]}" r="5" fill="transparent"><title>${esc(dateLabel(p.date))}: ${Math.round(p.value)}%</title></circle>`).join('')}</svg>`;
+  set('trend-start',dateLabel(first.date));set('trend-end',dateLabel(last.date));
+}
+function render(table){
+  const available=Boolean(table?.title),m=model(available?table:undefined),f=config.fields;
+  $('notice').hidden=available;set('notice','Progress data unavailable. Check the Table linked to this dashboard.');
+  set('sessions',available?m.sessions.length:'—');set('session-unit',m.logged.length?'/ '+m.logged.length:'');set('sessions-note',!available?'Waiting for progress data':m.logged.length?'of recorded sessions':'Your first session is ahead');
+  const timed=score(m.timed?.cells[f.timed]);set('timed',timed===null?'—':timed);set('timed-unit',timed===null?'':'%');set('timed-note',timed===null?'No timed practice logged':config.target+'% practice target · '+(timed<config.target?Math.round(config.target-timed)+' pts to go':'target reached'));
+  set('days',Math.abs(m.days));set('time-label',m.days<0?'Since target date':'Time remaining');set('days-unit',Math.abs(m.days)===1?'day':'days');set('days-note',m.days===0?'Your target date is today':m.days<0?'Ready for your final review':'Until '+dateLabel(config.deadline));
+  const known=m.skills.filter(s=>s.value!==null);set('skill-summary',known.length?known.filter(s=>s.value>=config.target).length+' / '+config.skills.length+' at target':'Awaiting evidence');
+  set('skills-caption',known.length>1?'Latest completed scores · '+Math.round(average(m.skills.map(s=>s.value)))+'% average across '+known.length+' skills':known.length===1?'1 of '+config.skills.length+' skills scored · add more evidence as you practice':'Log your first scores to see where to focus.');
+  for(const [i,s] of m.skills.entries()){$('skill-'+i).classList.toggle('unscored',s.value===null);set('score-'+i,s.value===null?'—':s.value+'%');$('fill-'+i).style.transition=drawn?'':'none';$('fill-'+i).style.width=(s.value??0)+'%';$('skill-'+i).title=s.date?'Recorded '+dateLabel(s.date):'No scored evidence yet'}
+  drawTrend(m.trend);
+  const action=m.latest?.cells[f.next],weak=known.slice().sort((a,b)=>a.value-b.value)[0];
+  if(!available){set('next-label','Reconnect your progress');set('next-title','Bring your data back.');set('next-body','Check that the progress Table still exists and is linked to this dashboard.');set('next-meta','Waiting for your Table')}
+  else if(action){set('next-label','Your next move');set('next-title',m.next?.cells[f.focus]||'Keep your momentum.');set('next-body',action);set('next-meta','From your latest completed session')}
+  else if(known.length>1&&weak&&weak.value<config.target&&m.days>=0&&(!m.next||!config.sessionTypes.includes(m.next.cells[f.type]))){set('next-label','Suggested next focus');set('next-title','A little more '+weak.name.toLocaleLowerCase(config.locale)+'.');set('next-body','At '+weak.value+'%, '+weak.name.toLocaleLowerCase(config.locale)+' is your lowest recorded skill. Bring it into your next practice session.');set('next-meta',m.next?'Next checkpoint · '+dateLabel(m.next.cells[f.date]):'Based on your latest scores')}
+  else if(m.next){set('next-label',config.sessionTypes.includes(m.next.cells[f.type])?'Next session':'Next checkpoint');set('next-title',m.next.cells[f.focus]||'Your next step');set('next-body',m.next.cells[f.next]||'Complete this step, then record what you learned in your progress Table.');set('next-meta',dateLabel(m.next.cells[f.date]))}
+  else{set('next-label','Your next move');set('next-title',m.days<0?'Reflect on your progress.':'Record your next session.');set('next-body','Tell your agent how the latest session went, or update the progress Table.');set('next-meta',m.latest?'Based on completed evidence':'Your first result starts the story')}
+  set('latest-result',m.latest?(m.latest.cells[f.result]||m.latest.cells[f.evidence]||m.latest.cells[f.focus]||'Session completed.'):'Your first result will appear here.');set('latest-date',m.latest?dateLabel(m.latest.cells[f.date]):'');$('latest-date').dateTime=m.latest?.cells[f.date]||'';
+  $('phases').innerHTML=config.phases.map((p,i)=>`<li class="step ${i===m.phase?'active':''}" ${i===m.phase?'aria-current="step"':''}><span class="step-num">${i+1}</span><div class="step-name">${esc(p.name)}</div><div class="step-date">${esc(dateLabel(p.start,false))} – ${esc(dateLabel(p.end))}</div>${i===m.phase?'<div class="step-state">'+(m.asOf<p.start?'Starts here':'Current phase')+'</div>':''}</li>`).join('');
+  drawn=true;
+}
+document.title=config.title;set('roadmap-heading',config.roadmapTitle);set('roadmap-note',config.phases.length+' phases');set('target-label','Practice target · '+config.target+'%');
+$('skills').innerHTML=config.skills.map((s,i)=>`<div class="skill unscored" id="skill-${i}"><span>${esc(s.name)}</span><div class="bar" style="--target:${config.target}%"><div class="fill" id="fill-${i}"></div></div><span class="skill-score num" id="score-${i}">—</span></div>`).join('');
+addEventListener('message',event=>{if(event.source!==parent||event.data?.type!=='funfo:embed-data'||!Array.isArray(event.data.tables))return;render(event.data.tables.find(t=>t?.id===config.tableId))});
+parent.postMessage({type:'funfo:embed-ready'},'*');
+</script>
+</body>
+</html>

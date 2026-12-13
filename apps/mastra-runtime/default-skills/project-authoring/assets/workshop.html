@@ -1,0 +1,50 @@
+<section class="pui" data-sheet="workshop" data-orientation="landscape" aria-label="Creative workshop" lang="en">
+  <header><strong>Creative workshop</strong><span>Fieldwork Studio</span></header>
+  <div class="pair">
+    <article class="card stack" data-budget>
+      <div class="between"><h2>Budget planner</h2><span class="badge">Forecast</span></div>
+      <div class="between"><label>Ad spend</label><div class="stepper"><button aria-label="Reduce spend">−</button><strong>$30,000</strong><button aria-label="Increase spend">+</button></div></div>
+      <input aria-label="Ad spend in USD" type="range" min="5000" max="60000" step="1000" value="30000">
+      <label class="between">Return on spend <select class="field"><option value="3">3×</option><option selected value="4.28">4.28×</option><option value="5">5×</option></select></label>
+      <div class="between note">Estimated revenue <output>$128,400</output></div>
+    </article>
+    <article class="card stack" data-creative>
+      <h2>Ad copy</h2>
+      <label class="stack">Headline<input class="field" maxlength="36" value="Switch off the city."></label>
+      <div class="row"><label><input type="radio" name="cta" value="Shop now" checked> Shop now</label><label><input type="radio" name="cta" value="Learn more"> Learn more</label></div>
+      <div class="stack note"><strong>Switch off the city.</strong><div class="between">Sora One <span class="badge outline">Shop now</span></div></div>
+    </article>
+  </div>
+  <div class="pair">
+    <article class="card stack" data-timer="900"><h2>Review timer</h2></article>
+    <article class="card stack" data-tabs>
+      <div class="seg"><button data-tab="brief">Brief</button><button data-tab="notes">Feedback</button></div>
+      <p data-panel="brief">Lead with the noise cancellation benefit.</p>
+      <p data-panel="notes" hidden class="sub">No review notes yet.</p>
+    </article>
+  </div>
+  <footer>Local preview only. Reloading resets all changes.</footer>
+</section>
+<script>
+(() => {
+  const sheet=document.querySelector('[data-sheet="workshop"]');
+  const budget=sheet.querySelector("[data-budget]");
+  const spend=budget.querySelector("input");
+  const [minus,plus]=budget.querySelectorAll("button");
+  const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+  function forecast() {
+    budget.querySelector("strong").textContent=usd(spend.value);
+    budget.querySelector("output").textContent=usd(spend.value*budget.querySelector("select").value);
+    minus.disabled=spend.value===spend.min;
+    plus.disabled=spend.value===spend.max;
+  }
+  budget.oninput=forecast;
+  minus.onclick=()=>{ spend.stepDown(); forecast() };
+  plus.onclick=()=>{ spend.stepUp(); forecast() };
+  const ad=sheet.querySelector("[data-creative]");
+  ad.oninput=()=>{
+    ad.querySelector("strong").textContent=ad.querySelector("input").value;
+    ad.querySelector("span").textContent=ad.querySelector(":checked").value;
+  };
+})();
+</script>

@@ -1,0 +1,144 @@
+/* Keep each Japanese headline phrase on one line inside the desktop column. */
+.title {
+  max-width: 100%;
+  font-size: clamp(42px, 5.2vw, 64px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.title > span {
+  display: block;
+}
+
+.lede {
+  white-space: pre-line;
+}
+
+/* Room for the Japanese paragraph's first line; phones can wrap further. */
+:global(.lp[data-locale="ja"]) .lede {
+  max-width: 38em;
+}
+
+@media (max-width: 639px) {
+  .title {
+    font-size: clamp(36px, 10.3vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+
+  /* Leave room for Japanese headline phrases to wrap naturally on phones. */
+  :global(.lp[data-locale="ja"]) .title {
+    font-size: clamp(30px, 8.4vw, 40px);
+  }
+}
+
+/* ---------- the agent computer the loop plays on ----------
+   A monitor: a dark bezel, an Agent OS menu bar across the top of the screen,
+   and an aluminium stand around the desktop and its app windows. */
+.computer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stage:global(.lp-hero-stage) {
+  padding: clamp(16px, 2.4vw, 32px) clamp(8px, 1.4vw, 18px);
+}
+
+.stage > :global(.lp-hero-panel) {
+  opacity: .72;
+}
+
+.bezel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 9px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2c2d31, #17181b);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 48px 80px -52px rgb(0 0 0 / 0.6),
+    0 2px 10px rgb(0 0 0 / 0.08);
+}
+
+/* The camera. */
+.bezel::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: #45474d;
+}
+
+.screen {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  color: oklch(0.145 0 0);
+}
+
+.desk {
+  padding: 0;
+}
+
+/* The support continues behind the bezel. Its curved face, the base's top
+   plane and its thin machined edge share one scalable metal illustration. */
+.stand {
+  position: relative;
+  z-index: 1;
+  width: clamp(150px, 38%, 320px);
+  aspect-ratio: 18 / 7;
+  margin-top: -12px;
+  background: url("/images/agent-computer-stand.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  /* On phones, show the OS as an app window instead of a tall monitor. */
+  .stage:global(.lp-hero-stage) {
+    padding: 6px 0;
+  }
+
+  .stage > :global(.lp-hero-panel) {
+    display: none;
+  }
+
+  .stand {
+    display: none;
+  }
+
+  .bezel {
+    padding: 0;
+    border: 1px solid #dce5df;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 32px -16px rgb(37 70 49 / .25);
+  }
+
+  .bezel::before {
+    display: none;
+  }
+
+  .screen {
+    border-radius: inherit;
+  }
+
+
+
+}
+
+@media (forced-colors: active) {
+  .emphasis {
+    color: CanvasText;
+  }
+}

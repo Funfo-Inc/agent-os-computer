@@ -1,0 +1,6 @@
+<!-- ElevenLabs mark (the two upright bars), drawn as a plain glyph for the Keychain badge. -->
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="14" fill="#000000"/>
+<rect x="21" y="15" width="7" height="34" fill="#FFFFFF"/>
+<rect x="36" y="15" width="7" height="34" fill="#FFFFFF"/>
+</svg>

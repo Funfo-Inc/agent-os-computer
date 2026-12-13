@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A little space for the whole story — design sample</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f3;
+      --ink: #252722;
+      --muted: #66685f;
+      --rule: #d6d4ca;
+      --accent: #9c4d32;
+      --wash: #f0ece2;
+      --serif: Georgia, "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "Noto Serif CJK SC", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    html.dark {
+      color-scheme: dark;
+      --paper: #20211e; --ink: #eeeae0; --muted: #b4b5a9;
+      --rule: #45473e; --accent: #e7a187; --wash: #2b2d27;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not(.light) {
+        color-scheme: dark;
+        --paper: #20211e; --ink: #eeeae0; --muted: #b4b5a9;
+        --rule: #45473e; --accent: #e7a187; --wash: #2b2d27;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.75 var(--sans); }
+    article { max-width: 1040px; margin: 0 auto; padding: 48px 48px 56px; }
+    .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 2px solid var(--ink); padding-top: 14px; }
+    .eyebrow { margin: 0; color: var(--accent); font: 600 12px/1.6 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+    .sample, .meta { margin: 0; color: var(--muted); font: 13px/1.6 var(--sans); }
+    .hero { padding: 48px 0 36px; border-bottom: 1px solid var(--rule); }
+    h1 { max-width: 16ch; margin: 0 0 24px; font: 400 clamp(38px, 6.5vw, 64px)/1.06 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    h1 em { color: var(--accent); font-weight: 400; }
+    .lead { max-width: 54ch; margin: 0 0 22px; font-size: 21px; line-height: 1.6; }
+    .reading { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 56px; margin-top: 40px; align-items: start; }
+    .story { min-width: 0; max-width: 68ch; }
+    .story section + section { margin-top: 44px; }
+    .section-label { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+    h2 { margin: 0 0 16px; font: 400 30px/1.22 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+    p { margin: 0 0 20px; }
+    .margin-note { border-top: 1px solid var(--accent); padding-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .margin-note h2 { color: var(--ink); font: 600 13px/1.5 var(--sans); letter-spacing: 0; margin-bottom: 12px; }
+    .margin-note p { margin-bottom: 16px; }
+    .pullquote { border-block: 1px solid var(--rule); padding: 24px 0; margin: 32px 0; color: var(--accent); font: 400 29px/1.4 var(--serif); }
+    .pullquote p { margin: 0; }
+    .closing { padding: 22px 24px; background: var(--wash); margin-top: 32px; }
+    .closing p:last-child { margin-bottom: 0; }
+    footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer p { margin: 0; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, p, li, a { overflow-wrap: anywhere; }
+    img, svg { max-width: 100%; height: auto; }
+    .table-scroll { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { padding: 12px; text-align: start; border-bottom: 1px solid var(--rule); }
+    :lang(ja) h1, :lang(zh) h1 { max-width: 16em; line-height: 1.3; letter-spacing: normal; }
+    :lang(ja) .story, :lang(zh) .story { max-width: 36em; }
+    :lang(ja) .eyebrow, :lang(ja) .section-label, :lang(ja) h2,
+    :lang(zh) .eyebrow, :lang(zh) .section-label, :lang(zh) h2 { letter-spacing: normal; text-transform: none; }
+    @media (max-width: 680px) {
+      article { padding: 24px 20px 36px; }
+      .hero { padding: 32px 0 28px; }
+      h1 { font-size: 38px; }
+      .lead { font-size: 19px; }
+      .reading { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 32px; }
+      h2 { font-size: 28px; }
+      .pullquote { font-size: 26px; }
+      .closing { padding: 20px; }
+    }
+    @media print {
+      :root, html.dark, html.light, html:not(.light) {
+        color-scheme: light;
+        --paper: #fff; --ink: #111; --muted: #444; --rule: #bbb; --accent: #333; --wash: #fff;
+      }
+      @page { margin: 18mm; }
+      article { max-width: none; padding: 0; }
+      body { font-size: 11pt; }
+      h1 { font-size: 32pt; }
+      .lead { font-size: 13pt; }
+      .hero { padding: 24px 0; }
+      .reading { display: block; }
+      .story { max-width: none; }
+      .margin-note { margin-top: 24px; }
+      h1, h2, .section-label { break-after: avoid; }
+      p { orphans: 3; widows: 3; }
+      .pullquote, .closing { break-inside: avoid; }
+      .table-scroll { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Adapt this design sample to the real answer; retain only useful sections. -->
+  <article aria-labelledby="headline">
+    <header class="masthead">
+      <p class="eyebrow">The channel brief</p>
+      <p class="sample">Design sample · Illustrative copy</p>
+    </header>
+    <header class="hero">
+      <h1 id="headline">A little space for <em>the whole story.</em></h1>
+      <p class="lead">Keep the update in the channel. Put the reasoning on the page. A good briefing gives the reader a clear answer, then room to explore it.</p>
+      <p class="meta">An editorial layout for longer answers</p>
+    </header>
+    <div class="reading">
+      <div class="story">
+        <section aria-labelledby="finding">
+          <p class="section-label">01 / The point</p>
+          <h2 id="finding">Start where the reader needs you.</h2>
+          <p>The opening should answer the question that brought someone here. Give the recommendation, explain what changed, or name the decision ahead. The detail can follow once the reader knows why it matters.</p>
+          <p>A headline and a short lead do that work together. One draws attention to the subject; the other offers enough substance to make the next paragraph worth reading.</p>
+        </section>
+        <blockquote class="pullquote"><p>Keep the update in the channel. Put the reasoning on the page.</p></blockquote>
+        <section aria-labelledby="evidence">
+          <p class="section-label">02 / The detail</p>
+          <h2 id="evidence">Give each idea its own space.</h2>
+          <p>Open sections, a measured line length and quiet dividers let a long answer unfold naturally. A figure belongs where it explains the evidence. A comparison belongs in a table when the reader needs to weigh the options.</p>
+          <p>Keep sources close to the claims they support. Make uncertainty visible. The layout should help someone understand the material, without making the conclusion sound stronger than the evidence.</p>
+        </section>
+        <section class="closing" aria-labelledby="next">
+          <p class="section-label">The next step</p>
+          <h2 id="next">Leave a useful thought.</h2>
+          <p>Close with the action, decision or open question that follows from the answer. Keep it concrete enough for the reader to pick up the conversation.</p>
+        </section>
+      </div>
+      <aside class="margin-note" aria-label="About this sample">
+        <h2>A note in the margin</h2>
+        <p>This is sample copy showing a reading layout, not a factual report.</p>
+        <p>A real page can use this space for a relevant caveat, a definition or a source note.</p>
+      </aside>
+    </div>
+    <footer><p>Design sample · Replace the copy with the reader's answer and supporting sources.</p></footer>
+  </article>
+</body>
+</html>

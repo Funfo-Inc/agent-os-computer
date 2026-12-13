@@ -1,0 +1,73 @@
+.knowledge { display: grid; grid-template-columns: 198px minmax(0, 1fr); height: 100%; }
+
+.tree { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid #e3ebe6; background: #fff; }
+.search { display: flex; align-items: center; gap: 6px; height: 26px; margin: 8px; padding: 0 8px; border: 1px solid #e3e8e5; border-radius: 6px; color: #7d8a82; font-size: 10px; }
+.search svg { flex-shrink: 0; width: 11px; height: 11px; }
+.search span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rows { display: grid; gap: 1px; padding: 0 6px; }
+.row { display: flex; align-items: center; gap: 4px; min-width: 0; height: 24px; padding-right: 6px; overflow: hidden; border-radius: 5px; font-size: 11px; }
+.row > i, .row > svg:first-child { flex: 0 0 12px; width: 12px; height: 12px; color: #84918a; }
+.row > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row small { flex-shrink: 0; color: #7d8a82; font-size: 10px; font-variant-numeric: tabular-nums; }
+.glyph { flex: 0 0 12px; width: 12px; height: 12px; color: #84918a; }
+.rowPin { flex: 0 0 11px; width: 11px; height: 11px; color: #84918a; }
+.addedRow { background: #e7f2ea; color: #2f6647; }
+.tableRow { display: grid; line-height: 1.25; }
+.tableRow > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tableRow > small { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.row:has(.tableRow) { height: 32px; }
+.saved { display: flex; align-items: center; gap: 4px; margin: auto 14px 12px; color: #478967; font-size: 10px; }
+.saved svg { flex-shrink: 0; width: 12px; height: 12px; }
+
+.surface { position: relative; min-width: 0; overflow: hidden; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.details { display: none; position: absolute; top: 10px; right: 10px; width: 170px; padding: 10px; border: 1px solid #e3e8e5; border-radius: 9px; background: #fff; box-shadow: 0 4px 14px -6px #2a3f3333; font-size: 10px; }
+.detailsHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+.detailsHead strong { min-width: 0; font-size: 11px; font-weight: 600; line-height: 1.35; }
+.detailsHead span { display: flex; flex-shrink: 0; align-items: center; gap: 3px; color: #7d8a82; font-size: 9px; }
+.details dl { margin: 8px 0 0; }
+.details dt { margin-top: 7px; color: #7d8a82; font-size: 9px; }
+.details dd { margin: 3px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The last frame is the resting state, which is also what reduced motion shows: the
+   new Page selected, its links drawn, everything else dimmed as in the app. */
+.spokes { opacity: .35; }
+.addedSpoke { opacity: .35; }
+.dimmed { opacity: .22; }
+.added { transform-box: fill-box; transform-origin: center; }
+
+:global([data-animated="true"]) .addedRow { animation: addRow var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .added { animation: addNode var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .addedSpoke { animation: addSpoke var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .selection, :global([data-animated="true"]) .details { animation: select var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .spokes { animation: dimSpokes var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .dimmed { animation: dimNodes var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .linkToDecisions { animation: firstLink var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .linkToDirectory { animation: secondLink var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .linkFromNotes { animation: thirdLink var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .drawFirst { animation: drawFirst var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .drawSecond { animation: drawSecond var(--duration) ease both var(--play-state); }
+:global([data-animated="true"]) .saved { animation: saved var(--duration) ease both var(--play-state); }
+
+@keyframes addRow { 0%, 14% { height: 0; opacity: 0; } 22%, 100% { height: 24px; opacity: 1; } }
+@keyframes addNode { 0%, 14% { opacity: 0; transform: scale(.7); } 22%, 100% { opacity: 1; transform: none; } }
+@keyframes addSpoke { 0%, 14% { opacity: 0; } 22%, 30% { opacity: 1; } 38%, 100% { opacity: .35; } }
+@keyframes select { 0%, 30% { opacity: 0; } 38%, 100% { opacity: 1; } }
+@keyframes dimSpokes { 0%, 30% { opacity: 1; } 38%, 100% { opacity: .35; } }
+@keyframes dimNodes { 0%, 30% { opacity: 1; } 38%, 100% { opacity: .22; } }
+@keyframes firstLink { 0%, 38% { opacity: 0; } 44%, 100% { opacity: 1; } }
+@keyframes secondLink { 0%, 46% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes thirdLink { 0%, 54% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes drawFirst { 0%, 38% { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; } 39% { opacity: 1; stroke-dashoffset: 1; } 46%, 100% { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes drawSecond { 0%, 46% { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; } 47% { opacity: 1; stroke-dashoffset: 1; } 54%, 100% { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes saved { 0%, 69% { opacity: 0; } 75%, 100% { opacity: 1; } }
+
+/* Room for the details card beside the graph, or for the list and the graph alone. */
+@container (min-width: 780px) {
+  .details { display: block; }
+  .canvas { width: calc(100% - 180px); }
+}
+@container (max-width: 600px) {
+  .knowledge { grid-template-columns: minmax(0, 1fr); }
+  .tree { display: none; }
+}

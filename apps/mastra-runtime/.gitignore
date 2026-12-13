@@ -1,0 +1,10 @@
+node_modules
+dist
+.package/
+mastra-runtime-*.tar.gz
+.env
+.env.*
+*.log
+data/
+local-data/
+.mastra/

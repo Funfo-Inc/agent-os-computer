@@ -1,0 +1,297 @@
+/*
+  Landing page — the marketing surface "/" serves to signed-out visitors
+  (src/components/landing). Layout and type are Tailwind in the components;
+  this sheet holds what utilities express badly: the brand accents, the blob
+  silhouettes the mark language is built on, the hero wash, the asset stage,
+  and the five motion assets themselves.
+
+  Neutrals come from the app tokens (src/app/globals.css). The four accents are
+  the brand mark's quad paint (BRAND_QUAD in src/components/agent-art/blob.ts),
+  laid out the way the mark paints them — warm pair left, cool pair right.
+  Everything is scoped under `.lp` or prefixed `lp-` / `fa-`, so nothing here
+  reaches the signed-in app.
+*/
+.lp {
+  /* Geist by name: the app's `font-sans` chain resolves through a theme
+     variable nothing defines (globals.css), which computes to the browser's
+     serif default — the landing page names the next/font family directly. */
+  --lp-cjk: ui-sans-serif;
+  font-family: var(--font-geist-sans), var(--lp-cjk), ui-sans-serif, system-ui, sans-serif;
+  --orange: #f0862f;
+  --yellow: #f2b63b;
+  --emerald: #1f8055;
+  --azure: #3a8fe0;
+  --violet: #7b5bd6;
+  --rose: #dd5a8c;
+  --tone: var(--emerald);
+  color-scheme: light;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Geist carries the Latin; the locale's Noto family (page.tsx) carries the
+   CJK glyphs behind it, so Japanese and Chinese set the same on every OS. */
+.lp[data-locale="ja"] {
+  --lp-cjk: var(--font-jp);
+}
+.lp[data-locale="zh-CN"] {
+  --lp-cjk: var(--font-sc);
+}
+.lp-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 40px);
+}
+/* An anchored section lands below the sticky bar, not under it. */
+.lp section[id] {
+  scroll-margin-top: 104px;
+}
+
+/* ---------- the mark language at small sizes ---------- */
+/* A blob, not a dot: the roster's silhouette at 10–12px, painted in the
+   section's tone. Three shapes so a row of them never reads as a stamp. */
+.lp-eyebrow::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+  background: linear-gradient(135deg, var(--tone), color-mix(in oklab, var(--tone) 55%, #fff));
+}
+.lp-blob {
+  border-radius: 54% 46% 43% 57% / 49% 52% 48% 51%;
+  background: linear-gradient(140deg, color-mix(in oklab, var(--tone) 88%, #fff), var(--tone));
+}
+.lp-cmark {
+  border-radius: 56% 44% 48% 52% / 47% 54% 46% 53%;
+  background: linear-gradient(140deg, color-mix(in oklab, var(--tone) 78%, #fff), var(--tone));
+}
+
+/* ---------- Japanese line breaking ---------- */
+/* Japanese has no spaces, so a browser may break a line between any two
+   characters — and `text-wrap: balance` on a two-line heading then splits a
+   word down the middle (「同じ」 became 「同」 / 「じ」 in the hero H1).
+   `auto-phrase` breaks at phrase boundaries instead. Chrome and Edge honour it;
+   everywhere else it falls back to the default these headings already get, so
+   it is an improvement with no regression. Headings only — body text at 15px
+   wraps often enough that phrase breaking costs more in ragged lines than it
+   buys in legibility. */
+.lp[data-locale="ja"] h1,
+.lp[data-locale="ja"] h2,
+.lp[data-locale="ja"] h3 {
+  word-break: auto-phrase;
+}
+
+/* ---------- hero panel (hero.tsx) ---------- */
+/* The agent computer sits on a large masked panel of colour — the shadcnblocks
+   `hero213` treatment, with the mask on the panel BEHIND the screenshot rather
+   than on it. An organic crop is free over a photograph, which is what hero213
+   masks; the same shape over a product screenshot slices a window's chrome in
+   half. So the shape carries the paint and the computer sits whole on top of it.
+
+   It is an SVG mask, not a border-radius: the four corners are deliberately
+   unequal AND large (~15% of the width), which is why the panel is outset past
+   the computer on every side — at inset 0 the corner curve would eat the
+   monitor's own corners. */
+.lp-hero-stage {
+  position: relative;
+  padding: clamp(22px, 3.6vw, 52px) clamp(18px, 3.2vw, 46px);
+}
+.lp-hero-panel {
+  position: absolute;
+  inset: -1.5% -3%;
+  z-index: 0;
+  background:
+    radial-gradient(42% 60% at 12% 24%, color-mix(in oklab, var(--orange) 64%, transparent), transparent 70%),
+    radial-gradient(38% 54% at 30% 86%, color-mix(in oklab, var(--yellow) 60%, transparent), transparent 70%),
+    radial-gradient(40% 58% at 60% 12%, color-mix(in oklab, var(--violet) 56%, transparent), transparent 70%),
+    radial-gradient(44% 62% at 90% 38%, color-mix(in oklab, var(--azure) 62%, transparent), transparent 70%),
+    radial-gradient(36% 52% at 76% 90%, color-mix(in oklab, var(--rose) 56%, transparent), transparent 70%),
+    radial-gradient(34% 50% at 46% 54%, color-mix(in oklab, var(--emerald) 38%, transparent), transparent 70%),
+    #fff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 560' preserveAspectRatio='none'%3E%3Cpath d='M118 0h902c99 0 180 74 180 166v212c0 102-89 182-198 182H166C57 560 0 486 0 392V150C0 62 46 0 118 0Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 560' preserveAspectRatio='none'%3E%3Cpath d='M118 0h902c99 0 180 74 180 166v212c0 102-89 182-198 182H166C57 560 0 486 0 392V150C0 62 46 0 118 0Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- hero wash ---------- */
+/* The mark's own paint, softened and blurred behind the headline. */
+.lp-wash::before,
+.lp-page-wash::before {
+  content: "";
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: -18%;
+  height: 720px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46% 52% at 16% 26%, color-mix(in oklab, var(--orange) 26%, transparent), transparent 72%),
+    radial-gradient(44% 50% at 21% 76%, color-mix(in oklab, var(--yellow) 24%, transparent), transparent 72%),
+    radial-gradient(46% 52% at 84% 24%, color-mix(in oklab, var(--emerald) 22%, transparent), transparent 72%),
+    radial-gradient(44% 50% at 79% 74%, color-mix(in oklab, var(--azure) 24%, transparent), transparent 72%),
+    radial-gradient(40% 46% at 52% 12%, color-mix(in oklab, var(--violet) 20%, transparent), transparent 72%),
+    radial-gradient(40% 46% at 48% 88%, color-mix(in oklab, var(--rose) 20%, transparent), transparent 72%);
+  filter: blur(26px);
+  opacity: 0.72;
+}
+.lp-wash-soft::before {
+  opacity: 0.38;
+}
+/* One wash behind the header and hero avoids a seam below the glass bar. */
+.lp-page-wash {
+  position: relative;
+  isolation: isolate;
+}
+.lp-page-wash::before {
+  top: -64px;
+  z-index: -1;
+}
+
+/* ---------- nav ---------- */
+/* The section pill slides between links; it follows the section on screen and
+   the pointer while hovering. */
+.lp-pill {
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
+    width 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 0.15s ease;
+}
+
+/* ---------- asset stage ---------- */
+/* The motion assets are fixed compositions that scale rather than reflow (see
+   asset-frame.tsx). The frame is their stage; a narrow screen swipes once the
+   scale hits its legibility floor. */
+.lp-shot {
+  position: relative;
+  overflow: hidden;
+}
+.lp-shot .fa-fit {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.lp-shot .fa-fit::-webkit-scrollbar {
+  display: none;
+}
+.lp-swipe {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-pill {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   MOTION ASSETS — lifted whole from docs/marketing/landing-animations.html.
+   Shared system first, then one block per asset. Fonts resolve through the
+   next/font variables the page sets (--font-geist-sans / --font-geist-mono /
+   --font-hand); otherwise the CSS is the library's, verbatim.
+   ===================================================================== */
+  /* ---------- SHARED asset animation system (lift with any asset) ---------- */
+  .fa, .fa *, .fa *::before, .fa *::after { box-sizing: border-box; }
+  .fa { font-family: var(--font-geist-sans), var(--lp-cjk, ui-sans-serif), ui-sans-serif, system-ui, sans-serif; color: oklch(0.145 0 0); }
+  .fa .mono { font-family: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace; }
+  .fa [data-a] { opacity: 0; }
+  .fa [data-a="fadeout"] { opacity: 1; }
+  .fa [data-a="dim"] { opacity: 1; }
+  .fa [data-a="bar"] { opacity: 1; transform: scaleY(0); transform-origin: bottom; }
+  .fa.play [data-a="rise"]    { animation: fa-rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+  .fa.play [data-a="pop"]     { animation: fa-pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) forwards; }
+  .fa.play [data-a="flash"]   { animation: fa-flash 1.4s ease-out forwards; }
+  .fa.play [data-a="blink"]   { animation: fa-window var(--d, 2s) ease forwards; }
+  .fa.play [data-a="fadeout"] { animation: fa-out 0.4s ease forwards; }
+  .fa.play [data-a="dim"]     { animation: fa-dim 0.4s ease forwards; }
+  .fa.play [data-a="bar"]     { animation: fa-bar 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+  .fa.play .fa-pulse   { animation: fa-pulse 1.6s ease-in-out infinite; }
+  @keyframes fa-rise   { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes fa-pop    { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+  @keyframes fa-flash  { 0% { opacity: 0; transform: translateY(6px); background: var(--flash, #f0f9f4); }
+                         22% { opacity: 1; transform: none; background: var(--flash, #f0f9f4); }
+                         100% { opacity: 1; background: transparent; } }
+  @keyframes fa-window { 0% { opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes fa-out    { to { opacity: 0; } }
+  @keyframes fa-dim    { to { opacity: 0.35; } }
+  @keyframes fa-bar    { to { transform: scaleY(1); } }
+  @keyframes fa-pulse  { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  /* Static final frame: reduced motion, or .done on the asset root. */
+  .fa.done [data-a], .fa.still [data-a] { opacity: 1; animation: none; }
+  .fa.done [data-a="blink"], .fa.still [data-a="blink"] { opacity: 0; }
+  .fa.done [data-a="fadeout"], .fa.still [data-a="fadeout"] { opacity: 0; }
+  .fa.done [data-a="dim"], .fa.still [data-a="dim"] { opacity: 0.35; }
+  .fa.done [data-a="bar"], .fa.still [data-a="bar"] { transform: scaleY(1); }
+
+  /* ---------- FIT (lift with any asset) ----------
+     Every asset is a fixed-size composition — its cards are sketched SVG paths
+     and its layout is absolute, so it cannot reflow. Below its natural width it
+     must SCALE, not squeeze. Wrap one in .fa-fit and the script scales it to the
+     available width and reserves the scaled height. Without JS the asset scrolls
+     sideways instead of being crushed, which is the same bug the old
+     flex-shrinking stage had. */
+  /* align-items must not be `stretch`: the box gets an explicit height once
+     fitted, and an asset with no height of its own would be stretched
+     to it, then re-measured at that height — the scale collapses a little
+     further on every pass. */
+  .fa-fit { flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; justify-content: safe center; overflow-x: auto; }
+  .fa-fit > .fa { flex: 0 0 auto; transform-origin: top left; }
+
+  /* ---------- shared UI idioms (match production chrome) ---------- */
+  .fa .win { border: 1px solid oklch(0.9 0 0); border-radius: 14px; background: oklch(1 0 0); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.05); overflow: hidden; }
+  .fa .win-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid oklch(0.93 0 0); background: oklch(0.985 0 0); }
+  .fa .win-title { font-size: 12.5px; font-weight: 600; color: oklch(0.37 0 0); }
+  .fa .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid oklch(0.9 0 0); background: oklch(0.985 0 0); font-size: 12px; font-weight: 500; color: oklch(0.44 0 0); }
+  .fa .chip-green { border-color: #bfe0cf; background: #f0f9f4; color: #1f8055; }
+  .fa .chip-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .fa .avatar { flex: 0 0 auto; width: 24px; height: 24px; }
+  .fa .avatar > svg { display: block; width: 100%; height: 100%; }
+  .fa .msg-user { align-self: flex-end; max-width: 88%; background: oklch(0.97 0 0); border: 1px solid oklch(0.93 0 0); border-radius: 13px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45; color: oklch(0.2 0 0); }
+  .fa .msg-agent { display: flex; align-items: flex-start; gap: 8px; }
+  .fa .bubble { border: 1px solid oklch(0.93 0 0); border-radius: 13px; padding: 8px 11px; font-size: 12.5px; line-height: 1.45; color: oklch(0.2 0 0); background: oklch(1 0 0); }
+  /* Compact tool-call rows — the production .agent-os-tool-row idiom: a ~22px
+     line per call, joined by a continuous left rail. */
+  .fa .rows { position: relative; display: flex; flex-direction: column; gap: 5px; padding-left: 12px; margin-left: 30px; }
+  .fa .rows::before { content: ""; position: absolute; left: 3px; top: 2px; bottom: 2px; width: 1.5px; border-radius: 2px; background: oklch(0.556 0 0 / 0.28); }
+  .fa .trow { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.4; color: oklch(0.5 0 0); white-space: nowrap; }
+  .fa .trow svg { flex: 0 0 auto; }
+  .fa .trow .tname { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 10.5px; font-weight: 500; color: oklch(0.3 0 0); }
+  .fa .trow .tsum { overflow: hidden; text-overflow: ellipsis; }
+  .fa .typing { display: inline-flex; gap: 4px; padding: 10px 12px; }
+  .fa .typing i { width: 5px; height: 5px; border-radius: 999px; background: oklch(0.6 0 0); }
+  .fa.play .typing i { animation: fa-bounce 0.9s ease-in-out infinite; }
+  .fa.play .typing i:nth-child(2) { animation-delay: 0.15s; }
+  .fa.play .typing i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes fa-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
+  .fa .reply-zone { position: relative; }
+  .fa .reply-zone .msg-agent { position: absolute; left: 0; right: 0; top: 0; }
+
+  /* ---------- LOCALE (lift with any asset) ----------
+     Latin stays in Geist; CJK falls through to the platform's UI face, ordered
+     so a ja page prefers the Japanese cut of a shared glyph and a zh page the
+     Simplified one. The CJK face is the locale's Noto family (page.tsx),
+     served sliced by unicode-range, so only the glyphs on screen are fetched;
+     the system stacks behind it are the fallback while a slice loads. */
+  .fa { font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif; }
+  .lp[data-locale="ja"] .fa {
+    font-family: var(--font-geist-sans), var(--font-jp), ui-sans-serif, system-ui, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+      'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', IPAGothic, sans-serif;
+  }
+  .lp[data-locale="zh-CN"] .fa {
+    font-family: var(--font-geist-sans), var(--font-sc), ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB',
+      'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'WenQuanYi Zen Hei', sans-serif;
+  }
+  /* CJK has no spaces to break on, so long runs need explicit permission to
+     wrap inside the fixed-width cards. */
+  .lp[data-locale="ja"] .fa, .lp[data-locale="zh-CN"] .fa {
+    line-break: strict; overflow-wrap: anywhere;
+    /* CJK breaks between any two characters, so a wrapped line can strand a
+       single glyph. `pretty` pulls it back up; harmless where it isn't supported. */
+    text-wrap: pretty;
+  }

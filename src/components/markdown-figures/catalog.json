@@ -1,0 +1,526 @@
+[
+  {
+    "kind": "callout",
+    "category": "content",
+    "description": "An aside between paragraphs: a caveat, a tip or a warning. The body is regular Markdown. For something another person said, use Quote.",
+    "options": {
+      "type": "\"note\" | \"tip\" | \"warning\" | \"danger\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "quote",
+    "category": "content",
+    "description": "A sentence someone else said, with their name underneath. For your own caveat, use Callout.",
+    "options": {
+      "by": "string",
+      "source": "string",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "steps",
+    "category": "content",
+    "description": "A numbered procedure. Write an ordered list, bold the current step and italicize the next one. For dated events use Timeline, and for a to-do list use Check.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "terminal",
+    "category": "content",
+    "description": "A shell session. Lines starting with `$` are commands, `#` marks a comment and `✓` a passing check. Source code stays in a normal code block, and a file tree is Tree.",
+    "options": {
+      "prompt": "string",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "changelog",
+    "category": "content",
+    "description": "One release, written as a Markdown list of `added:`, `changed:`, `fixed:` and `removed:` items. For numeric before-and-after changes, use Diff.",
+    "options": {
+      "version": "string",
+      "date": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "annotate",
+    "category": "content",
+    "description": "Code with numbered notes. End a line in the code block with `// (1)`, then explain it in an ordered list underneath. Marked lines stay bright and the rest fade. For a shell session, use Terminal.",
+    "options": {
+      "code": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "decision",
+    "category": "content",
+    "description": "One decision with the options that were on the table. Bold the chosen option, italicize the rejected ones, and add `— why` after each. Paragraphs after the list describe what happens next. For a feature grid, use Compare.",
+    "options": {
+      "status": "string",
+      "date": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "chat",
+    "category": "content",
+    "description": "A conversation. Write `- you: …` and `- agent: …` lines. Your turns get a prompt glyph, italic turns are asides, and back-to-back lines from one speaker share a label. For a single remark, use Quote.",
+    "options": {
+      "you": "string",
+      "prompt": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "env",
+    "category": "content",
+    "description": "Environment variables. Paste a `.env` code block: a comment above a key describes it, and a comment that says required marks it as required. For label and value rows that aren't variables, use Spec.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "endpoint",
+    "category": "content",
+    "description": "One API route. Start with a line like `POST /v1/graphs`, then a sentence, a parameter table (a bold name means required), and request and response code blocks. To list many routes in one table, use Sheet.",
+    "options": {
+      "method": "string",
+      "path": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "keys",
+    "category": "content",
+    "description": "Keyboard shortcuts drawn as keycaps. Write `- ⌘K: search`, `- Ctrl+Shift+P: palette` or `- g then d: docs`. Bold the one worth learning first.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "faq",
+    "category": "content",
+    "description": "Questions and answers. Each `### heading` is a question and the Markdown under it is the answer. Bold the question people should read first. For a procedure, use Steps.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "flow",
+    "category": "diagrams",
+    "description": "A process drawn along dashed arrows. Write one line per path with the steps separated by →, and bold the step you're on. For a dated list use Timeline, and for a schedule use Gantt.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "timeline",
+    "category": "diagrams",
+    "description": "A dated list. Write `- Mar 18: Docs`, bold the current row and italicize the next. A `— note` or an indented paragraph appears under its row. For a to-do list use Check, and for work with start and end dates use Gantt.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "tree",
+    "category": "diagrams",
+    "description": "A nested list drawn with branch lines, good for file structures or an org chart. Bold a node to highlight it.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "gantt",
+    "category": "diagrams",
+    "description": "Overlapping work on a shared calendar. Write `- build: 0.2 0.75 0.55` for start, end and progress. For a dated log, use Timeline.",
+    "options": {
+      "columns": "number",
+      "stage": "string",
+      "progress": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "board",
+    "category": "diagrams",
+    "description": "Columns of work, like a kanban board. Each `### heading` is a column with a list underneath. Bold marks what's in progress, italics what's next, and `— note` adds a line under an item. For a to-do list use Check, and for dates use Timeline.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "stat",
+    "category": "data",
+    "description": "Two to four big numbers. Write `- 12,400 docs` and bold the one that matters most. For a single number with a trend, use KPI.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "spec",
+    "category": "data",
+    "description": "Aligned label and value rows. Write `- Family: Geist Mono`. Inline code and links work, and an indented paragraph appears under its value. For headline numbers use Stat, and for a table with headers use Table.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "check",
+    "category": "data",
+    "description": "A to-do list. Write `- [x] freeze tokens`. Text after an em dash becomes a note under the item, and a nested list becomes sub-tasks. For dated steps use Timeline, and for columns of work use Board.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "diff",
+    "category": "data",
+    "description": "What was added, removed or kept. Write `- app: +31 kb` and bold the total. `- ~~old~~ new` draws one removed line and one added line. For numbers before and after, use Slope.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "kpi",
+    "category": "data",
+    "description": "One big number with a sparkline underneath. Write `12,400 this week — +18%`, then a line of numbers.",
+    "options": {
+      "value": "string",
+      "label": "string",
+      "hint": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "table",
+    "category": "data",
+    "description": "A framed table. Write a regular Markdown table inside the tag. For grouped sections use Sheet, and for label and value rows use Spec.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "sheet",
+    "category": "data",
+    "description": "A table split into titled sections, like an API reference or an RFC. Write `### Scope` followed by a Markdown table. For a flat table, use Table.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "compare",
+    "category": "data",
+    "description": "Options side by side. Write a Markdown table where `yes` and `no` become ✓ and –. For exact numbers on both axes, use Matrix.",
+    "options": {
+      "accent": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "matrix",
+    "category": "data",
+    "description": "A grid of exact numbers with labels on both axes. Write a Markdown table. For shaded intensities use Heatmap, and for yes/no features use Compare.",
+    "options": {
+      "accent": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "invoice",
+    "category": "data",
+    "description": "An invoice with sender, recipient, line items and totals. Write the line items as a Markdown table and the sender and recipient as text. For a general table, use Table.",
+    "options": {
+      "from": "InvoiceParty | string",
+      "to": "InvoiceParty | string",
+      "note": "string",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "rank",
+    "category": "charts",
+    "description": "Labels ranked by a number. Write `- 12,400 /docs`. To compare two histograms side by side, use Bars.",
+    "options": {
+      "max": "number",
+      "ticks": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "funnel",
+    "category": "charts",
+    "description": "Steps that narrow as people drop off. Write `- 12,400 docs`. For a plain ranking use Rank, and for a process use Flow.",
+    "options": {
+      "ticks": "number",
+      "stage": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "slope",
+    "category": "charts",
+    "description": "Two values per row with an arrow between them. Increases use the accent and decreases fade.",
+    "options": {
+      "fromLabel": "string",
+      "toLabel": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "bullet",
+    "category": "charts",
+    "description": "An actual value against a target on one bar. The marker shows the target.",
+    "options": {
+      "ticks": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "score",
+    "category": "charts",
+    "description": "Ratings drawn as dots. Write `- Docs: 4/5`; halves draw a half dot. Bold the row that matters and the rest fade. For actual versus target, use Bullet.",
+    "options": {
+      "max": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "waterfall",
+    "category": "charts",
+    "description": "A running total drawn as floating bars. The first row is the starting value, the last is the result, and the signed values in between move it up or down.",
+    "options": {
+      "ticks": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "stack",
+    "category": "charts",
+    "description": "Parts of a whole on one bar. Write `- marketing: 48 js, 22 css, 30 images`. For a share shown as cells, use Waffle.",
+    "options": {
+      "accent": "string",
+      "ticks": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "spark",
+    "category": "charts",
+    "description": "A sparkline made of block characters, scaled to the highest value. Write `2 3 5 8 — caption` inside the tag.",
+    "options": {
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "plot",
+    "category": "charts",
+    "description": "A line or area chart built from columns of block characters. Write a list of numbers, or `- Mon: 4` rows to keep the labels.",
+    "options": {
+      "height": "number",
+      "variant": "\"line\" | \"area\"",
+      "progress": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "meter",
+    "category": "charts",
+    "description": "A progress bar drawn with `=` characters, with dashes for the empty part. Write `67% — of the disk` inside the tag.",
+    "options": {
+      "ticks": "number",
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "waffle",
+    "category": "charts",
+    "description": "A grid of 100 cells, filled to the value. Write `73% — tests green` inside the tag.",
+    "options": {
+      "cells": "number",
+      "columns": "number",
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "cells",
+    "category": "charts",
+    "description": "A small grid of filled and empty cells. Write `- fragments: 1 0 1 0 0 / 0 1 0 1 0`. To show a share out of 100, use Waffle.",
+    "options": {
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "bars",
+    "category": "charts",
+    "description": "Two small histograms, before and after. Write `- before: 2 4 3 5 2`. For labels ranked by value, use Rank.",
+    "options": {
+      "processor": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "heatmap",
+    "category": "charts",
+    "description": "A labeled grid shaded by intensity. Write a Markdown table. For exact numbers use Matrix, and for a contribution calendar use Activity.",
+    "options": {
+      "max": "number",
+      "legend": "boolean",
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "activity",
+    "category": "charts",
+    "description": "A GitHub-style contribution grid. Pass dated counts, or write `- 2026-03-02: 0 1 4 2 0*3` and the counts fill in day by day from that date.",
+    "options": {
+      "weekStartsOn": "0 | 1",
+      "max": "number",
+      "legend": "boolean",
+      "caption": "string | false",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "uptime",
+    "category": "time",
+    "description": "One glyph per day for ok, degraded, down or no data, wrapping every 30 days. Shorthand keeps long runs short: `ok*40 down*2 ok*48`.",
+    "options": {
+      "from": "string",
+      "to": "string",
+      "columns": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "calendar",
+    "category": "time",
+    "description": "One month as a seven-column grid. Write `- 12: launch` to mark a day; marked days use the accent and their labels are listed under the month. Today is shown in brackets, and a bold item sets it.",
+    "options": {
+      "year": "number",
+      "month": "number",
+      "weekStartsOn": "0 | 1",
+      "today": "number",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "timer",
+    "category": "time",
+    "description": "Time since a moment, how long ago it was, or the current time, updated every second. Write the start inside the tag: `2026-09-01T09:00Z — since deploy`.",
+    "options": {
+      "kind": "\"elapsed\" | \"ago\" | \"clock\"",
+      "at": "Date | number | string",
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "countdown",
+    "category": "time",
+    "description": "Time remaining until a timestamp with an explicit timezone, such as 2026-12-01T09:00:00+09:00. Once it passes, shows the done label.",
+    "options": {
+      "to": "Date | number | string",
+      "done": "string",
+      "caption": "string",
+      "palette": "\"mono\" | \"duo\" | \"multi\"",
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  },
+  {
+    "kind": "frame",
+    "category": "primitives",
+    "description": "A general frame for ordinary Markdown. Use the frame option for a box, corners, rules, or no border.",
+    "options": {
+      "corner": "string",
+      "frame": "\"box\" | \"corners\" | \"rule\" | \"none\""
+    }
+  }
+]

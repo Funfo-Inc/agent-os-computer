@@ -1,0 +1,42 @@
+/* Fixed canvas for all three directions. A deck never reflows on a phone. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1216;color-scheme:dark}
+body{font-family:Manrope,Arial,sans-serif}
+.deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;visibility:hidden;opacity:0;transition:opacity .2s ease}
+.slide.active{visibility:visible;opacity:1}
+.slide .notes{display:none}
+.show-notes .slide.active .notes{display:block;position:absolute;inset:auto 0 0;padding:36px 96px;background:#101e26f5;color:#f3f1e8;font:28px/1.5 Manrope,var(--cjk-sans,Arial),sans-serif;z-index:10}
+.sample-label{position:absolute;right:5%;bottom:3%;font-size:24px!important}
+.editorial.cover.no-image h1{width:90%}
+.editorial.cover.no-image .photo-label{display:none}
+/* Locale-specific glyphs and a real serif/sans pairing for CJK. */
+:lang(ja) .slide{--cjk-sans:"Noto Sans CJK JP";--cjk-serif:"Noto Serif CJK JP"}
+:lang(zh) .slide{--cjk-sans:"Noto Sans CJK SC";--cjk-serif:"Noto Serif CJK SC"}
+:is(:lang(zh-Hant),:lang(zh-TW),:lang(zh-HK),:lang(zh-MO)) .slide{--cjk-sans:"Noto Sans CJK TC";--cjk-serif:"Noto Serif CJK TC"}
+:lang(zh-Hans) .slide{--cjk-sans:"Noto Sans CJK SC";--cjk-serif:"Noto Serif CJK SC"}
+.editorial{--latin-display:"Instrument Serif";--cjk-display:var(--cjk-serif)}
+.signal{--latin-display:"Barlow Condensed";--cjk-display:var(--cjk-sans)}
+.documentary{--latin-display:Manrope;--cjk-display:var(--cjk-sans)}
+.slide:is(:lang(ja),:lang(zh)){font-family:Manrope,var(--cjk-sans),sans-serif;line-break:strict;word-break:normal}
+.slide:is(:lang(ja),:lang(zh)) :is(h1,h2,h3){font-family:var(--latin-display),var(--cjk-display),sans-serif;letter-spacing:normal}
+.slide:is(:lang(ja),:lang(zh)) em{font-style:normal}
+.editorial.cover:is(:lang(ja),:lang(zh)) h1{font-size:7.7cqw;line-height:1.15}
+.signal.cover:is(:lang(ja),:lang(zh)) h1{font-size:11cqw;line-height:1.1}
+.signal.cover:is(:lang(ja),:lang(zh)) .year{display:none}
+.documentary.cover:is(:lang(ja),:lang(zh)) h1{font-size:7cqw;line-height:1.2}
+.documentary:is(:lang(ja),:lang(zh)) :is(h1,h2,h3){font-weight:400}
+.hud{position:fixed;right:16px;bottom:12px;display:flex;align-items:center;gap:8px;font:12px Manrope,Arial,sans-serif;color:#f3f1e8;z-index:20;background:#101e26e8;border-radius:8px;padding:6px}
+.hud button{font:inherit;color:inherit;border:1px solid #748e98;background:#101e26;border-radius:5px;min-width:36px;min-height:36px;padding:6px 10px;cursor:pointer}
+.hud button:focus-visible{outline:3px solid #a9d9d3;outline-offset:3px}
+.hud button:disabled{opacity:.4;cursor:default}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{height:auto;overflow:visible;background:none}
+ .deck{position:static;transform:none!important;width:auto;height:auto}
+ .slide{position:relative;inset:auto;visibility:visible;opacity:1;transition:none;break-after:page}
+ .slide:last-child{break-after:auto}
+ .hud,.notes{display:none!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+}

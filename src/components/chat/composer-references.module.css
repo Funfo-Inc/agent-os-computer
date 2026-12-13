@@ -1,0 +1,215 @@
+/* Imported with the editor and labels so their markup and styles load together. */
+.menu {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  max-height: min(20rem, 45vh);
+  overflow: hidden;
+  padding: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 12px 30px -10px color-mix(in oklch, var(--foreground) 20%, transparent);
+}
+
+.menuList {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.25rem 0.25rem 0.625rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.search {
+  display: flex;
+  flex: 1 1 9rem;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  color: var(--muted-foreground);
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  height: 2rem;
+  background: transparent;
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  outline: none;
+}
+
+.sourceFilter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  height: 2.125rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.sourceFilter:hover,
+.sourceFilter[data-popup-open] {
+  background: var(--muted);
+}
+
+.search:focus-within,
+.sourceFilter:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.empty {
+  padding: 1rem 0.625rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+  .search input { font-size: 1rem; }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 0.875rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.375rem;
+  color: var(--popover-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.row:hover,
+.row[data-active="true"] {
+  background: var(--muted);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+.icon {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: 0 0 auto;
+}
+
+.row > .icon { color: var(--muted-foreground); }
+
+.rowText {
+  display: grid;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.rowName,
+.description,
+.referenceName {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rowName { font-weight: 500; }
+
+/* What a command takes after its name: `/code-review [target]`. */
+.hint {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.kind {
+  max-width: 6rem;
+  overflow: hidden;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 0.25rem;
+  background: color-mix(in oklch, var(--muted-foreground) 8%, transparent);
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pendingAgent,
+.pendingSkill,
+.reference {
+  --reference-color: oklch(0.48 0.15 290);
+  color: var(--reference-color);
+  font-weight: 500;
+}
+
+.pendingAgent,
+.reference[data-kind="agent"] { --reference-color: oklch(0.46 0.14 250); }
+.reference[data-kind="command"] { --reference-color: oklch(0.46 0.08 55); }
+:global(.dark) .pendingSkill,
+:global(.dark) .reference { --reference-color: oklch(0.82 0.10 300); }
+:global(.dark) .pendingAgent,
+:global(.dark) .reference[data-kind="agent"] { --reference-color: oklch(0.80 0.10 245); }
+:global(.dark) .reference[data-kind="command"] { --reference-color: oklch(0.82 0.10 70); }
+
+.node { display: inline; vertical-align: baseline; }
+
+.reference {
+  display: inline-flex;
+  max-width: min(16rem, 100%);
+  align-items: center;
+  vertical-align: baseline;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.125rem;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.reference:hover,
+.reference[data-popup-open] {
+  background: color-mix(in oklch, var(--reference-color) 8%, transparent);
+}
+
+.reference:hover .referenceName { text-decoration: underline; text-underline-offset: 3px; }
+.reference:focus-visible,
+:global(.node-composerReference.ProseMirror-selectednode) .reference { outline: 2px solid var(--ring); outline-offset: 1px; }

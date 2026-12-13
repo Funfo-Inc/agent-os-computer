@@ -1,0 +1,57 @@
+/* Group feed and reply thread only; shared project discussions keep their sizing. */
+.conversation [data-discussion-message-content] {
+  max-width: 900px;
+}
+
+.conversation [data-discussion-message-text],
+.conversation [data-discussion-message-text] :is(p, ul, ol, li, blockquote),
+.conversation [data-discussion-message-editor],
+.conversation :global(.agent-os-composer-editor) {
+  font-size: 1rem;
+  line-height: 1.625rem;
+  overflow-wrap: anywhere;
+}
+
+.conversation [data-discussion-message-text] h1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.conversation [data-discussion-message-text] h2 {
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+}
+
+.conversation [data-discussion-message-text] :is(h3, h4) {
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+.conversation [data-discussion-message-text] pre {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.conversation [data-discussion-message-text] table {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.conversation [data-discussion-mention],
+.conversation :global(.agent-os-composer-editor) [data-mention-kind] {
+  font-size: inherit;
+}
+
+.conversation [data-discussion-author] {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.conversation [data-discussion-meta] {
+  font-size: 0.75rem;
+}
+
+.conversation [data-discussion-attachment] {
+  max-width: min(16rem, 100%);
+  font-size: 0.8125rem;
+}

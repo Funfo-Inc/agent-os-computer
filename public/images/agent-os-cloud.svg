@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Agent OS Cloud">
+  <defs>
+    <linearGradient id="sky" x1="21" y1="11" x2="47" y2="53" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#168272"/>
+      <stop offset=".52" stop-color="#249aad"/>
+      <stop offset="1" stop-color="#317cdb"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="translate(7 40) rotate(-21) scale(32 38)" gradientUnits="userSpaceOnUse">
+      <stop offset=".1" stop-color="#f4ba4a"/>
+      <stop offset=".43" stop-color="#f1974b"/>
+      <stop offset="1" stop-color="#f1974b" stop-opacity="0"/>
+    </radialGradient>
+    <path id="cloud" d="M18 51.5C9.1 51.5 3 46.1 3 38.3c0-6.3 4.1-11.1 10.1-12.7C15.2 17 22.2 11 31.3 11c8.2 0 14.7 4.5 18 11.6C56.5 23.6 61 29 61 36.1c0 9.1-7.4 15.4-17.1 15.4H18Z"/>
+  </defs>
+  <use href="#cloud" fill="url(#sky)"/>
+  <use href="#cloud" fill="url(#sun)"/>
+  <g fill="#fff" transform="rotate(-4 32 33)">
+    <rect x="23" y="28" width="5.5" height="9.5" rx="2.75"/>
+    <rect x="35.5" y="28" width="5.5" height="9.5" rx="2.75"/>
+  </g>
+</svg>

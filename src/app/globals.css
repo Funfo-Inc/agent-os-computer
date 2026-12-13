@@ -1,0 +1,2336 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../components/markdown-figures/markdown-figures.css";
+@import "../components/markdown-figures/mdxcn.css";
+@import "../components/markdown-figures/markdown-tables.css";
+
+@plugin "../../scripts/font-size-utilities.mjs";
+
+@custom-variant dark (&:is(.dark *));
+/* Inside the Mac app, whose window has no title bar (src/components/shell/mac-window.tsx). */
+@custom-variant mac-app (&:is(html[data-mac-app] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Geist, as next/font registers it in layout.tsx. (This used to point at
+     itself — a variable nothing defined — so every `font-sans` surface fell
+     through to the browser's serif default.) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-pixel: var(--font-pixel);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-unread: var(--unread);
+  --color-unread-foreground: var(--unread-foreground);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Runtime-provisioning loading panel: a halo breathing behind the Agent OS mark,
+     plus an indeterminate progress bar sweeping left-to-right while we wait out
+     the multi-minute provision. The halo cycle is deliberately not a multiple of
+     the mark's bob (2.4s) — the two drift in and out of phase, so the pair never
+     settles into the lockstep that reads as a spinner. */
+  --animate-agent-os-mark-halo: agent-os-mark-halo 3.7s ease-in-out infinite;
+  --animate-progress-sweep: progress-sweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  /* Uploading attachment badges breathe from 30% → 100% opacity while their
+     file is in flight, so a whole batch of dropped files reads as "loading"
+     at a glance (we have no per-file byte progress to show). */
+  --animate-agent-os-upload-pulse: agent-os-upload-pulse 1.4s ease-in-out infinite;
+  /* Gentle idle bob shared with the agent-team map markers. (The Leader's
+     goggle-eye "looking around" uses SVG <animateTransform>, not a CSS
+     animation — CSS transform on an SVG sub-element is unreliable.) */
+  --animate-agent-os-agent-bob: agent-os-agent-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes agent-os-mark-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+@keyframes agent-os-upload-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes agent-os-typing-reveal {
+  0%,
+  12% {
+    max-width: 0;
+  }
+  68%,
+  100% {
+    max-width: 31ch;
+  }
+}
+
+@keyframes agent-os-typing-caret {
+  0%,
+  45% {
+    border-color: currentColor;
+  }
+  46%,
+  100% {
+    border-color: transparent;
+  }
+}
+
+/* "Thinking…" label shimmer: a bright band sweeping left-to-right across the
+   text while the model reasons (gradient painted into the glyphs via
+   background-clip). Same-color gradient ends keep the repeat seamless. */
+@keyframes agent-os-reasoning-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Agent-team map (chat entry point): the little pixel characters bob gently in
+   place while they stroll between the free cells of their room (the walk itself
+   is a JS-driven CSS transition on the marker's left/top — see chat-map-page). */
+@keyframes agent-os-agent-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* The Mac app's welcome, last screen: the specialists greet in turn, the same
+   hop the landing page's line-up does (talent-lineup.module.css). Each mark
+   sets its own delay and tilt; the shadow under it shrinks while it is up. */
+@keyframes agent-os-greeting {
+  0%,
+  36%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  8% {
+    transform: translateY(2px) rotate(0) scale(1.06, 0.93);
+  }
+  15% {
+    transform: translateY(-11px) rotate(var(--greeting-tilt, 7deg)) scale(0.97, 1.04);
+  }
+  22% {
+    transform: translateY(1px) rotate(0) scale(1.04, 0.96);
+  }
+  28% {
+    transform: translateY(-5px) rotate(calc(-1 * var(--greeting-tilt, 7deg))) scale(1);
+  }
+}
+
+@keyframes agent-os-greeting-shadow {
+  0%,
+  8%,
+  22%,
+  36%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  15% {
+    transform: scaleX(0.65);
+    opacity: 0.45;
+  }
+  28% {
+    transform: scaleX(0.82);
+    opacity: 0.7;
+  }
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  /* A restrained blend of the logo's cool tones for shared primary actions. */
+  --button-primary-start: #459fa5;
+  --button-primary-end: #4a94da;
+  --button-primary-background: linear-gradient(115deg, var(--button-primary-start), var(--button-primary-end));
+  --button-primary-foreground: #fff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  /* Composer focus color (see the focus indicator far below) — the one
+     place the chat UI states "this field is live". A quiet grey, well
+     darker than the resting border — the thicker line carries the focus
+     signal, the colour stays neutral. (Brand yellow, the logo gradient and
+     the logo violet were each tried here; every colour read as louder than
+     the chat itself.) */
+  --focus-pixel: oklch(0.55 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  /* A touch cooler than the page: with no line between them, the tint marks
+     where the sidebar ends. */
+  --sidebar: oklch(0.974 0.003 255);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.942 0.004 255);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Unread replies and messages (the sidebar's count badges and dots): the
+     brand mark's amber corner (`BRAND_QUAD.bl` in agent-art/blob.ts), so a
+     new reply reads as the product calling, not as one more black label.
+     White digits fail on amber; the ink stays dark in both themes. */
+  --unread: #f2b63b;
+  --unread-foreground: oklch(0.205 0 0);
+  /* The project graph: the brand mark's four corners, the primary button's teal
+     and a violet to make six, each stepped to stay legible on this ground. Checked as
+     a categorical set with the dataviz palette validator, in this order, for
+     both themes; re-run it if a value changes. Links reuse two of them with a
+     second cue (solid or dashed), so color alone never carries the meaning. */
+  --graph-branch-1: #3a8fe0;
+  --graph-branch-2: #d9701c;
+  --graph-branch-3: #0f9aa6;
+  --graph-branch-4: #b98a10;
+  --graph-branch-5: #1f8055;
+  --graph-branch-6: #7a6be0;
+  --graph-neutral: oklch(0.708 0 0);
+  --graph-link-out: #1f8055;
+  --graph-link-in: #d9701c;
+  --graph-parent: #3a8fe0;
+}
+
+/* The Tailwind `font-sans` token in @theme resolves through this variable. Geist
+   (registered as `--font-geist-sans` in app/layout.tsx) covers Latin only, so the
+   page language picks a CJK family with a full weight range. Without these the
+   variable was a self-reference, the root font fell back to the browser default
+   for the viewer's locale, and `font-medium` never rendered under Japanese
+   (Hiragino Kaku Gothic ProN ships only W3 and W6). */
+:root {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+:root:lang(ja) {
+  --font-sans:
+    var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI",
+    Meiryo, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Noto Color Emoji";
+}
+
+:root:lang(zh) {
+  --font-sans:
+    var(--font-geist-sans), "PingFang SC", "Noto Sans SC", "Microsoft YaHei",
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji";
+}
+
+/* A slim chat scrollbar with room to grab it on either side of its visible
+   thumb. Only where the thumb can be drawn (Safari, Chrome, the Mac app):
+   Firefox keeps CopilotKit's thin native one. The thumb shows only while
+   `data-scrollbar-active` is set: while the area scrolls, and while the
+   pointer is at the bar (src/components/chat/chat-scrollbar.ts). */
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    /* CopilotKit sets both properties on every transcript descendant
+       ([data-copilotkit] *). WebKit and Chrome use their native thumb while
+       either property has a non-auto value. `:root` outranks that selector. */
+    :root .chat-scrollbar {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    /* Set on the scroller itself, not only on its thumb, so the scroller's own
+       style changes with the attribute: WebKit redraws a styled scrollbar only
+       when its element's style changes. */
+    :root .chat-scrollbar[data-scrollbar-active] {
+      --chat-scrollbar-thumb: color-mix(in srgb, var(--foreground) 46%, transparent);
+    }
+
+    :root .chat-scrollbar::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    :root .chat-scrollbar::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 999px;
+      background-color: var(--chat-scrollbar-thumb, transparent);
+      background-clip: padding-box;
+    }
+  }
+
+  /* Firefox: its own thin bar, hidden the same way. */
+  @supports not selector(::-webkit-scrollbar) {
+    :root .chat-scrollbar:not([data-scrollbar-active]) {
+      scrollbar-color: transparent transparent;
+    }
+  }
+}
+
+/* The message index scrolls independently. Its ticks already show position.
+   Keep these rules unlayered to override CopilotKit's descendant scrollbar styles. */
+:root .agent-os-thread-position {
+  scrollbar-width: none;
+}
+
+:root .agent-os-thread-position::-webkit-scrollbar {
+  display: none;
+}
+
+/* The desktop sidebar: the icon rail, with the Mac app's update button and
+   the account under it, beside the list, which scrolls to the bottom. */
+@media (min-width: 48rem) {
+  .shell-sidebar-body {
+    display: grid;
+    grid-template-columns: var(--sidebar-width-icon) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "rail list"
+      "update list"
+      "account list";
+
+    .hq-directory-tabs {
+      display: flex;
+      height: 1.75rem;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 0;
+      background: transparent;
+    }
+
+    .hq-directory-tabs [role="tab"] {
+      min-width: 2rem;
+      gap: 0.3125rem;
+    }
+
+    .hq-directory-tabs [aria-selected="true"] {
+      min-width: 0;
+      background: color-mix(in srgb, var(--sidebar-accent) 70%, transparent);
+    }
+
+    .hq-directory-tabs [aria-selected="true"]:has([data-unread]) {
+      padding-inline-end: 1rem;
+    }
+
+    .hq-agent-row > [data-sidebar="menu-button"] {
+      min-height: 2.25rem;
+      gap: 0.3125rem;
+      padding-inline: 0.4375rem 0.25rem;
+      font-size: 0.8125rem;
+      transition-property: background-color, color;
+    }
+
+    .hq-agent-row:has(> [data-sidebar="menu-action"]):is(:hover, :focus-within) > [data-sidebar="menu-button"] {
+      padding-inline-end: 1.75rem;
+    }
+  }
+
+  /* The line between the rail and the list, inset from both ends. */
+  [data-slot="sidebar"][data-state="expanded"] .shell-sidebar-body::after {
+    content: "";
+    grid-area: list;
+    justify-self: start;
+    margin-block: 0.5rem;
+    border-inline-start: 1px solid var(--sidebar-border);
+    pointer-events: none;
+  }
+}
+
+/* Dark is a deep slate blue, not black: the page is #17212b and the sidebar
+   #202f3d, and every surface between them is a step on the same hue (248).
+   Text stays neutral white; secondary text takes a little of the blue.
+
+   The chat library's stylesheet redefines these tokens as neutral black on
+   every `[data-copilotkit]` element under `.dark` (selector weight 0,2,0), so
+   without the second selector a chat would sit on #0a0a0a. `:root.dark` (0,3,0)
+   wins whatever order the two stylesheets load in. Light needs no such rule:
+   the library's light tokens match ours on every surface. */
+.dark,
+:root.dark [data-copilotkit] {
+  --background: oklch(0.243 0.024 248.8);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.28 0.029 248);
+  --card-foreground: oklch(0.985 0 0);
+  /* Lighter than the sidebar, so a menu opened over it still stands out. */
+  --popover: oklch(0.32 0.033 248);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.243 0.024 248.8);
+  --secondary: oklch(0.33 0.033 248);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.33 0.033 248);
+  /* Light enough that the sidebar lists (agents, the Inbox, Talent's
+     categories), which rest in this colour, read as secondary, not dimmed. */
+  --muted-foreground: oklch(0.77 0.02 248);
+  --accent: oklch(0.36 0.035 248);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  /* Lighter on the dark ground, where a mid grey would sink. */
+  --focus-pixel: oklch(0.75 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.34 0 0);
+  --sidebar: oklch(0.298 0.033 247.2);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.36 0.035 248);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --unread: #f2b63b;
+  --unread-foreground: oklch(0.205 0 0);
+  --graph-branch-1: #4597e3;
+  --graph-branch-2: #dc7424;
+  --graph-branch-3: #1fa8b3;
+  --graph-branch-4: #bb8a1e;
+  --graph-branch-5: #2f9c6e;
+  --graph-branch-6: #8a7cf0;
+  --graph-neutral: oklch(0.556 0 0);
+  --graph-link-out: #2f9c6e;
+  --graph-link-in: #dc7424;
+  --graph-parent: #4597e3;
+}
+
+/* Inside a chat the library paints each element of its own with
+   `--background`, and expects that to be the chat's surface: its own tokens
+   make `--background` and `--card` the same colour, as ours are in light. So
+   in dark a chat's background is our card, the colour of the panels beside
+   it, and its replies don't sit on darker blocks. */
+:root.dark [data-copilotkit] {
+  --background: var(--card);
+}
+
+@utility agent-os-primary-button {
+  background: var(--button-primary-background);
+  color: var(--button-primary-foreground);
+  transition: filter 150ms ease;
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    filter: brightness(1.04);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+/* The project graph's ground: a faint dot grid, so empty space reads as a canvas
+   that can be panned, rather than as a blank page. */
+@utility project-graph-surface {
+  background-color: var(--background);
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility agent-os-progress-fill {
+  background: var(--button-primary-background);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-size: calc(100% * var(--agent-os-font-scale, 1));
+  }
+
+  /* iOS Safari zooms the whole page into any text field whose font-size is
+   * under 16px when it takes focus, and stays zoomed after the keyboard
+   * closes. Touch screens get at least 16px form text everywhere; mouse-driven
+   * screens keep the denser sizes. `!important` in this (first) layer beats
+   * the `!important` sizes in components and utilities. Contenteditable
+   * fields opt in one by one (see the discussion composer). Not
+   * `maximum-scale=1` on the viewport: Android would lose pinch-zoom. */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]),
+    textarea,
+    select {
+      font-size: max(16px, 1rem) !important;
+    }
+  }
+}
+
+@layer components {
+  .agent-os-switch-checked {
+    /* Keep the primary action gradient, with a slightly darker track. */
+    background: linear-gradient(rgb(0 0 0 / 10%), rgb(0 0 0 / 10%)), var(--button-primary-background);
+  }
+
+  .agent-os-copilot-chat {
+    background: var(--card);
+    color: var(--card-foreground);
+    height: 100%;
+    min-height: 0;
+    font-size: 0.875rem;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .agent-os-copilot-scroll-view {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scroll-behavior: auto;
+  }
+
+  .agent-os-thread-position {
+    position: absolute;
+    z-index: 20;
+    left: 0.125rem;
+    top: 50%;
+    transform: translateY(-50%);
+    max-height: 90%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+  }
+
+  /* Keep the rail's hit area clear of prose even on narrow phone layouts. */
+  .agent-os-thread-scroll [data-testid="copilot-scroll-content"] > div {
+    padding-inline-start: 1.75rem !important;
+  }
+
+  .agent-os-thread-position button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1rem;
+    cursor: pointer;
+  }
+
+  .agent-os-thread-position button span {
+    height: 2px;
+    width: 7px;
+    border-radius: 2px;
+    background: var(--muted-foreground);
+    opacity: 0.35;
+    transition: width 140ms ease, opacity 140ms ease;
+  }
+
+  .agent-os-thread-position button:is(:hover, :focus-visible) span {
+    width: 12px;
+    opacity: 0.75;
+  }
+
+  .agent-os-thread-position button[aria-current="location"] span {
+    width: 15px;
+    opacity: 1;
+    background: var(--foreground);
+  }
+
+  .agent-os-thread-position button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-os-thread-position button span { transition: none; }
+  }
+
+  @media (pointer: coarse) {
+    .agent-os-thread-position button { height: 1.5rem; }
+  }
+
+  /* In stacked layout (see the `copilot-input-overlay` rule below) the
+   * scroll container's bottom edge sits directly above the input pill
+   * instead of being overlaid by it. The scroll content only needs a
+   * small breathing-room buffer between the last message and the pill;
+   * the previous `4.5rem` was sized to clear the absolute-positioned
+   * pill from underneath, which is no longer the case. */
+  .agent-os-copilot-chat [data-testid="copilot-scroll-content"] {
+    padding-bottom: 1rem !important;
+  }
+
+  /* Switch the input + attachments + suggestions overlay from CopilotKit's
+   * default `position: absolute; bottom: 0` to a normal flex item that
+   * sits beneath the scroll view. CopilotKit's overlay layout means the
+   * pill's solid background paints over the bottom of the scroll container
+   * — and over the bottom slice of its scrollbar. With our 2-row input
+   * the pill is tall enough that this clipping is very noticeable.
+   * Making the overlay relative lets the scroll view's `flex: 1` shrink
+   * to the remaining vertical space, so the scrollbar ends right above
+   * the pill and is fully visible.
+   *
+   * The wrapper keeps `pointer-events: none`; only the inner pill /
+   * attachments queue / suggestions opt back in via their own
+   * `pointer-events: auto`. In stacked layout there's nothing visible
+   * behind the wrapper anyway, so clicks landing in its padding still
+   * do the right (no-op) thing. */
+  .agent-os-copilot-chat > div[data-testid="copilot-input-overlay"] {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .agent-os-copilot-chat [data-testid="copilot-scroll-content"] > div {
+    width: 100%;
+    max-width: none;
+    padding-inline: 1.25rem;
+  }
+
+  /* Attachment queue: keep a batch of pending files on ONE horizontally-
+   * scrollable row instead of CopilotKit's `flex-wrap` grid, which stacked
+   * dozens of tiles into a tall block that overran the message area. Tiles
+   * keep their intrinsic size and never shrink. */
+  .agent-os-composer-scope [data-testid="copilot-attachment-queue"] {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+
+  .agent-os-composer-scope [data-testid="copilot-attachment-queue"] > * {
+    flex: 0 0 auto;
+  }
+
+  /* Phones: the thread runs edge to edge (chat-page.tsx drops the card frame
+   * below md), so the column keeps only a small gutter. */
+  @media (max-width: 672px) {
+    .agent-os-copilot-chat [data-testid="copilot-scroll-content"] > div {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .agent-os-copilot-message-list {
+    gap: 0.375rem;
+    padding: 1rem 1.5rem 0 !important;
+  }
+
+  /* Find-in-thread (see components/chat/thread-search.tsx). The match paint
+     itself is NOT here: matches are painted with the CSS Custom Highlight
+     API, and Lightning CSS — the parser Next runs this file through —
+     rejects `::highlight()` as an unknown pseudo-element and fails the whole
+     stylesheet. Those four rules are injected at runtime by
+     `ensureHighlightStyles()` instead. What stays here is everything that
+     styles ordinary elements. */
+
+  /* The bubble the find bar is parked on. The ring is what locates the hit
+     when the match itself can't be painted — a term split across markdown
+     elements, or a browser without the Highlight API. */
+  [data-agent-os-search-hit="active"] {
+    border-radius: 0.75rem;
+    outline: 2px solid color-mix(in oklch, var(--primary) 55%, transparent);
+    outline-offset: 4px;
+  }
+
+  /* Keep search hits readable in long user messages, whose inline max-height
+     normally clips them. Turn activity opens through revealMessage. */
+  [data-agent-os-search-hit="active"] .agent-os-copilot-assistant-body {
+    -webkit-line-clamp: unset !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  [data-agent-os-search-hit="active"] .agent-os-user-bubble-content {
+    max-height: none !important;
+    overflow: visible !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  /* Compact tool-call rows. A successful tool call renders as a single
+   * ~24px line instead of a full bordered card, so a chain of, say, a
+   * dozen Brave searches reads as a tight list of log entries. */
+  .agent-os-tool-row {
+    padding-left: 0.75rem;
+    margin: 0;
+    position: relative;
+  }
+  .agent-os-tool-row::before {
+    content: "";
+    position: absolute;
+    left: 0.3rem;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
+    border-radius: 1px;
+  }
+  /* Denied approvals keep the rail (so the step still anchors into the
+   * surrounding tool-row chain) but tint it rose to signal the run was
+   * stopped here rather than proceeding. */
+  .agent-os-tool-row.agent-os-tool-row--denied::before {
+    background: color-mix(in oklab, var(--color-rose-500) 28%, transparent);
+  }
+  /* Join adjacent rows visually: when two rows sit back-to-back, drop the
+   * gap and let their left rails merge into one continuous gutter. The
+   * predecessor's rail also extends down so there's no break between them. */
+  .agent-os-tool-row + .agent-os-tool-row {
+    margin-top: -1px;
+  }
+  .agent-os-tool-row:has(+ .agent-os-tool-row)::before {
+    bottom: -2px;
+  }
+  /* Top/bottom caps round the rail when the run starts/ends. */
+  .agent-os-tool-row:not(:has(+ .agent-os-tool-row))::before {
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+  .agent-os-tool-row + .agent-os-tool-row::before {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  /* When the same tool runs back-to-back, dim the repeated name so the
+   * eye groups them as one cluster (e.g. "12 Brave searches") rather than
+   * twelve independent calls. The query/summary stays full-opacity because
+   * that's the differentiator. CSS can't compare sibling attribute values
+   * generically, so we enumerate the tools that commonly fire in chains. */
+  .agent-os-tool-row[data-tool-name="brave_web_search"]
+    + .agent-os-tool-row[data-tool-name="brave_web_search"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="execute_command"]
+    + .agent-os-tool-row[data-tool-name="execute_command"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="read_file"]
+    + .agent-os-tool-row[data-tool-name="read_file"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="write_file"]
+    + .agent-os-tool-row[data-tool-name="write_file"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="list_dir"]
+    + .agent-os-tool-row[data-tool-name="list_dir"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="grep"]
+    + .agent-os-tool-row[data-tool-name="grep"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="codebase_search"]
+    + .agent-os-tool-row[data-tool-name="codebase_search"]
+    .agent-os-tool-row-name,
+  .agent-os-tool-row[data-tool-name="gpt_ocr"]
+    + .agent-os-tool-row[data-tool-name="gpt_ocr"]
+    .agent-os-tool-row-name {
+    opacity: 0.5;
+  }
+
+  /* Dead-end searches (0 results) fade so productive rows stand out. */
+  .agent-os-tool-row--zero-results,
+  .agent-os-tool-row[data-result-count="0"] {
+    opacity: 0.42;
+  }
+  .agent-os-tool-row--zero-results .agent-os-tool-row-name,
+  .agent-os-tool-row--zero-results .agent-os-tool-row-trigger > span:nth-child(4) {
+    color: color-mix(in oklab, var(--muted-foreground) 88%, transparent);
+  }
+  .agent-os-tool-row--zero-results:hover {
+    opacity: 0.58;
+  }
+
+  .agent-os-copilot-assistant-message {
+    max-width: min(100%, 44rem);
+    color: var(--foreground);
+    min-width: 0;
+  }
+
+  .agent-os-run-stopped-notice {
+    max-width: min(100%, 28rem);
+  }
+
+  .agent-os-copilot-assistant-message:has(.agent-os-run-stopped-notice) {
+    max-width: none;
+  }
+
+  .agent-os-copilot-assistant-message:has(.agent-os-run-stopped-notice) .agent-os-copilot-message-toolbar,
+  .agent-os-copilot-assistant-message:has(.agent-os-inline-error-card) .agent-os-copilot-message-toolbar {
+    display: none;
+  }
+
+  /* Resolved approvals: card-only surface (no duplicate "Approval approved." prose). */
+  .agent-os-copilot-assistant-message--approval-tool-only .agent-os-copilot-assistant-body,
+  .agent-os-copilot-assistant-message--approval-tool-only .agent-os-copilot-message-toolbar {
+    display: none;
+  }
+
+  /* Mid-turn progress notes (text between tool calls) — no copy toolbar. */
+  .agent-os-copilot-assistant-message--progress .agent-os-copilot-assistant-body {
+    color: color-mix(in oklab, var(--foreground) 78%, var(--muted-foreground));
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* Final delivery of a turn — the agent's concluding answer. A full accent
+     border and faint tint lift it out of the dimmed progress notes and
+     compact tool rows above it. */
+  .agent-os-copilot-assistant-message--final .agent-os-copilot-assistant-body {
+    margin-block: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .agent-os-copilot-assistant-body {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .agent-os-copilot-assistant-body:has(> p:only-child):has(> p:first-child:last-child) {
+    min-height: 0;
+  }
+
+  .agent-os-copilot-assistant-body > p:only-child {
+    margin-block: 0.25rem;
+  }
+
+  .agent-os-copilot-assistant-body :where(p, ul, ol) {
+    margin-block: 0.4rem;
+  }
+
+  .agent-os-copilot-assistant-body :where(ul, ol) {
+    padding-left: 1.15rem;
+  }
+
+  .agent-os-copilot-assistant-body :where(li) {
+    margin-block: 0.2rem;
+    padding-left: 0.15rem;
+  }
+
+  /* Live "Thinking…" label: shimmer swept across the glyphs. Falls back to a
+     static muted label (plus the icon's pulse) under reduced motion. */
+  .agent-os-reasoning__label--active {
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--muted-foreground) 72%, transparent) 0%,
+      var(--foreground) 50%,
+      color-mix(in oklab, var(--muted-foreground) 72%, transparent) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: agent-os-reasoning-shimmer 2s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-os-reasoning__label--active {
+      animation: none;
+      background: none;
+      color: inherit;
+    }
+  }
+
+  /* Markdown rendered inside the reasoning ("Thinking…") disclosure. Keep it
+     compact: inherit the muted, text-xs styling of the surrounding box and
+     tighten block spacing so headings/lists/code don't blow up the small
+     thinking panel. */
+  .agent-os-reasoning__markdown {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .agent-os-reasoning__markdown :where(p, ul, ol, pre, blockquote) {
+    margin-block: 0.35rem;
+  }
+
+  .agent-os-reasoning__markdown :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  .agent-os-reasoning__markdown :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .agent-os-reasoning__markdown :where(ul, ol) {
+    padding-left: 1.1rem;
+  }
+
+  .agent-os-reasoning__markdown :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: 600;
+    margin-block: 0.4rem;
+  }
+
+  /* Agent-to-agent dispatch (`agent_run` family, agent-dispatch-card.tsx):
+     the exchange renders as chat bubbles — an outgoing brief and the
+     teammate's reply — not as a tool card. The reply body is markdown in a
+     small bubble, so block spacing is tightened the same way the reasoning
+     panel's is. */
+  .agent-os-dispatch-markdown {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .agent-os-dispatch-markdown :where(p, ul, ol, pre, blockquote) {
+    margin-block: 0.35rem;
+  }
+
+  .agent-os-dispatch-markdown :where(:first-child) {
+    margin-block-start: 0;
+  }
+
+  .agent-os-dispatch-markdown :where(:last-child) {
+    margin-block-end: 0;
+  }
+
+  .agent-os-dispatch-markdown :where(ul, ol) {
+    padding-left: 1.1rem;
+  }
+
+  .agent-os-dispatch-markdown :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: 600;
+    margin-block: 0.4rem;
+  }
+
+  .agent-os-dispatch-markdown :where(pre) {
+    overflow-x: auto;
+  }
+
+  /* Breathing room above each user turn: with the list's tight 0.375rem
+   * gap (kept small so tool-call chains stay compact), back-to-back user
+   * bubbles and agent→user transitions read cramped without it. */
+  .agent-os-copilot-user-message {
+    padding-top: 0.5rem !important;
+  }
+
+  .agent-os-copilot-user-bubble {
+    max-width: min(78%, 34rem) !important;
+    min-width: 0;
+    border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+    background: color-mix(in oklch, var(--muted) 78%, var(--background));
+    color: var(--foreground);
+    border-radius: 1.125rem;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.03);
+  }
+
+  .agent-os-user-bubble-content {
+    min-width: 0;
+  }
+
+  /* The text a person wrote, as Markdown (UserMessageMarkdown). The bubble is
+     pre-wrap for its command chips; inside the Markdown every typed new line
+     is already a <br>, so pre-wrap would add the newlines between blocks as
+     blank lines. Code blocks set their own `pre`. */
+  .agent-os-user-markdown {
+    white-space: normal;
+  }
+
+  /* Long messages clamp to a fixed height and fade the bottom edge into the
+     bubble (instead of a hard cut) until the "Show more" toggle expands them. */
+  .agent-os-copilot-user-bubble--collapsed .agent-os-user-bubble-content {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
+  .agent-os-user-bubble-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.375rem;
+    padding: 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: color-mix(in oklch, var(--foreground) 62%, transparent);
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+
+  .agent-os-user-bubble-toggle:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .agent-os-user-bubble-toggle:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  .agent-os-copilot-message-toolbar {
+    opacity: 0.65;
+  }
+
+  .agent-os-copilot-chat [data-testid="copilot-user-toolbar"] {
+    display: none !important;
+  }
+
+  .agent-os-copilot-chat [data-testid="copilot-assistant-toolbar"] {
+    margin-top: 0.125rem !important;
+    min-height: 1rem;
+  }
+
+  /* The live cue and completed footer share one footprint, so completion
+     doesn't shorten the transcript and pull the last line down. */
+  .agent-os-reply-status {
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    margin-top: 0.375rem;
+  }
+
+  .agent-os-reply-status .agent-os-reply-footer {
+    margin-top: 0;
+  }
+
+  /* Copy + time under a turn's final reply (AgentOsReplyFooter). Its row is
+     always reserved so hovering never shifts the transcript; on hover-capable
+     pointers it fades in with the reply, on touch screens it stays shown. */
+  .agent-os-reply-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.125rem;
+    margin-left: -0.375rem;
+    min-height: 1.75rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .agent-os-reply-footer__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .agent-os-reply-footer__button:hover {
+    color: var(--foreground);
+    background-color: color-mix(in oklab, var(--muted) 80%, transparent);
+  }
+
+  .agent-os-reply-footer__button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  /* Fork, while a fork is being made: it stays in place and does nothing. */
+  .agent-os-reply-footer__button:disabled {
+    cursor: default;
+    color: var(--muted-foreground);
+    background-color: transparent;
+  }
+
+  .agent-os-reply-footer__time {
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    .agent-os-reply-footer {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .agent-os-reply-with-footer:hover .agent-os-reply-footer,
+    .agent-os-reply-footer:focus-within {
+      opacity: 1;
+    }
+  }
+
+  /* Copy + "Add as test" icon buttons under a user message (their names show
+     as tooltips on hover). They stay hidden until wanted: with a mouse while
+     the message is hovered, on touch screens after a long press on the
+     message (useLongPressReveal sets data-actions-revealed), and for keyboard
+     users while one has focus. Opacity only, so the row stays reserved and
+     showing it never shifts the transcript; pointer-events off so a tap
+     can't hit a hidden button. */
+  .agent-os-user-message-actions {
+    display: flex;
+    align-items: center;
+    align-self: flex-end;
+    gap: 0.125rem;
+    margin-top: 0.125rem;
+    min-height: 1.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  /* When the message was sent, before its buttons (MessageTime); the full
+     date is its tooltip. Styled like the time in an agent reply's footer. */
+  .agent-os-user-message-actions__time {
+    padding-inline: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+  }
+
+  .agent-os-copilot-user-message[data-actions-revealed] .agent-os-user-message-actions,
+  .agent-os-user-message-actions:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (hover: hover) {
+    .agent-os-copilot-user-message:hover .agent-os-user-message-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* "Agent is working" indicator: rendered entirely by AgentOsWorkingCursor
+     (the hopping pixel Agent OS Leader) — no CSS here. Its class is
+     `agent-os-working-cursor`, deliberately NOT the old `agent-os-copilot-cursor`,
+     whose removed ::before rules may live on in cached CSS builds. */
+
+  .agent-os-copilot-input-wrap {
+    padding-inline: 1.5rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .agent-os-chat-composer-wrap { padding: 0 1.5rem 1rem; }
+  .agent-os-chat-composer { min-width: 0; }
+  .agent-os-composer-editor {
+    min-height: 3.5rem;
+    max-height: 18rem;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    padding: 0.875rem 0.75rem;
+    outline: none;
+    font-size: 0.875rem;
+    line-height: 1.8;
+  }
+  .agent-os-composer-editor p { margin: 0; }
+  .agent-os-composer-editor[contenteditable="false"] { opacity: 0.6; }
+  .agent-os-composer-editor:has(> p:only-child > br.ProseMirror-trailingBreak:only-child)::before {
+    content: attr(data-placeholder);
+    color: var(--muted-foreground);
+    pointer-events: none;
+    position: absolute;
+  }
+  .agent-os-attachment-node { display: inline; vertical-align: baseline; }
+  .agent-os-attachment-chip {
+    display: inline-flex;
+    max-width: min(22rem, 100%);
+    align-items: center;
+    vertical-align: middle;
+    gap: 0.125rem;
+    padding: 0.125rem 0.25rem;
+    margin: 0.0625rem 0;
+    border: 1px solid var(--border);
+    border-radius: 0.4375rem;
+    background: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .agent-os-attachment-chip[data-status="failed"],
+  .agent-os-attachment-chip[data-status="missing"] { border-color: var(--destructive); }
+  .agent-os-attachment-chip__preview { display: inline-flex; align-items: center; gap: 0.3125rem; min-width: 0; text-align: left; cursor: pointer; }
+  .agent-os-attachment-chip__preview svg { flex-shrink: 0; }
+  .agent-os-attachment-chip__thumb { width: 1rem; height: 1rem; flex-shrink: 0; border-radius: 0.1875rem; object-fit: cover; }
+  .agent-os-attachment-chip__action { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.125rem; height: 1.125rem; border-radius: 0.25rem; color: var(--muted-foreground); cursor: pointer; }
+  .agent-os-attachment-chip__action:hover { background: var(--background); color: var(--foreground); }
+  .agent-os-attachment-chip button:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .node-composerAttachment.ProseMirror-selectednode .agent-os-attachment-chip { outline: 2px solid var(--ring); }
+  @media (max-width: 640px) {
+    .agent-os-chat-composer-wrap { padding: 0 0.75rem 0.75rem; }
+    .agent-os-composer-editor { font-size: 1rem; }
+  }
+  @media (pointer: coarse) {
+    .agent-os-composer-editor { font-size: max(16px, 1rem); }
+  }
+
+  /* A compact queue above the composer, with matching gutters and a clear gap.
+   * Keep the two surfaces separate: the composer owns its focus border. */
+  .agent-os-composer-queue {
+    padding-inline: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .agent-os-copilot-chat
+    > div[class*="cpk:absolute"][class*="cpk:bottom-0"]
+    > div:has([data-testid="copilot-attachment-queue"]),
+  .agent-os-copilot-chat
+    > div[class*="cpk:absolute"][class*="cpk:bottom-0"]
+    > div:has(.copilotKitInput) {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .agent-os-copilot-chat
+    > div[class*="cpk:absolute"][class*="cpk:bottom-0"]
+    > div:has([data-testid="copilot-attachment-queue"]) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .agent-os-composer-scope [data-testid="copilot-attachment-queue"] {
+    max-width: none !important;
+    width: calc(100% - 3rem) !important;
+    margin: 0 1.5rem 0 !important;
+    padding: 0.5rem 0 0.25rem !important;
+    gap: 0.5rem !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .agent-os-copilot-chat
+    .agent-os-copilot-user-message
+    > div:has(+ .agent-os-copilot-user-bubble)
+    > div[class*="cpk:bg-muted"][class*="cpk:border"] {
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .agent-os-copilot-chat
+    .agent-os-copilot-user-message
+    > div:has(+ .agent-os-copilot-user-bubble)
+    > div[class*="cpk:bg-muted"][class*="cpk:border"]:hover {
+    border-color: var(--ring);
+    background: color-mix(in oklch, var(--background) 92%, var(--muted));
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  }
+
+  .agent-os-copilot-input-wrap > div {
+    max-width: none !important;
+    padding-inline: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  @media (max-width: 672px) {
+    .agent-os-copilot-message-list,
+    .agent-os-copilot-input-wrap {
+      padding-inline: 0.75rem !important;
+    }
+
+    .agent-os-composer-queue {
+      padding-inline: 0.75rem;
+    }
+
+    .agent-os-composer-scope [data-testid="copilot-attachment-queue"] {
+      width: calc(100% - 1.5rem) !important;
+      margin-inline: 0.75rem !important;
+    }
+
+    .agent-os-copilot-input-wrap > div {
+      padding-inline: 0 !important;
+      padding-bottom: 0 !important;
+    }
+  }
+
+  .agent-os-composer-scope .copilotKitInput {
+    border: 1px solid var(--border);
+    background: color-mix(in oklch, var(--background) 94%, var(--muted));
+    min-height: 2.75rem !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+    /* Positioning context for composer overlays (slash menu, attachment
+     * popovers) that anchor to the field. */
+    position: relative;
+    transition:
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  /* Focus indicator: the composer's own border carries the brand mark's
+   * spectral sweep (`BRAND_STOPS` in blob.ts — keep the two in step), with a
+   * soft bloom — the logo lighting up the line, same idea as Claude Code's
+   * accent composer border.
+   *
+   * Deliberately JUST the border. Earlier iterations drew a separate pixel
+   * frame outside the field; against a rounded box that always reads as a
+   * second edge, and suppressing the inner one (border, both shadow
+   * layers, even the fill tint) never fully resolved it. One line, one
+   * shape.
+   *
+   * A border can't take a gradient directly, so the line is painted as the
+   * border-box layer of the background behind a transparent border-color —
+   * the standard radius-aware gradient border. The padding-box layer repeats
+   * the resting fill so nothing else changes. */
+  .agent-os-composer-scope .copilotKitInput:focus-within {
+    border-color: var(--focus-pixel);
+    /* 2px, not the resting 1px — the thickening IS the focus signal. The
+     * extra pixel comes out of the padding (border-box); nothing shifts. */
+    border-width: 2px;
+    /* Blurred bloom only — no spread ring. A hard-edged ring reads as a
+     * second border (the whole reason the separate pixel frame was
+     * dropped); a pure blur just makes the line feel lit. The resting lift
+     * shadows are repeated so the composer keeps its depth. */
+    box-shadow:
+      0 0 12px color-mix(in oklch, var(--focus-pixel) 34%, transparent),
+      0 6px 18px rgb(0 0 0 / 0.06),
+      0 1px 2px rgb(0 0 0 / 0.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-os-composer-scope .copilotKitInput {
+      transition: none;
+    }
+  }
+
+  .agent-os-composer-scope .copilotKitInput[data-layout="compact"] > div {
+    gap: 0.5rem !important;
+    padding: 0.375rem 0.5rem !important;
+  }
+
+  .agent-os-composer-scope .copilotKitInput[data-layout="compact"] > div > div:nth-child(2) {
+    min-height: 2rem !important;
+  }
+
+  /* Force the two-row visual layout (textarea on top, +/send row
+   * below) regardless of CopilotKit's runtime decision. CopilotKit
+   * computes `data-layout="compact"` whenever the textarea's empty
+   * `scrollHeight` matches the cached `singleLineHeight` baseline —
+   * which, after a clean page load, it always does for a one-line
+   * input. We re-place the three grid cells so the textarea spans
+   * all three columns on row 1 and the +/send buttons drop to row 2.
+   * The moment CopilotKit decides to switch to `expanded` (multi-line
+   * content, explicit `\n`, or content wider than `compactWidth`),
+   * these `[data-layout="compact"]` selectors stop matching and
+   * CopilotKit's native expanded classes take over with no conflict. */
+  .agent-os-composer-scope .copilotKitInput[data-layout="compact"] > div {
+    grid-template-rows: auto auto !important;
+    align-items: initial !important;
+    row-gap: 0 !important;
+  }
+
+  .agent-os-composer-scope
+    .copilotKitInput[data-layout="compact"]
+    > div
+    > div:nth-child(2) {
+    grid-row: 1 !important;
+    grid-column: 1 / -1 !important;
+  }
+
+  .agent-os-composer-scope
+    .copilotKitInput[data-layout="compact"]
+    > div
+    > div:nth-child(1) {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+  }
+
+  .agent-os-composer-scope
+    .copilotKitInput[data-layout="compact"]
+    > div
+    > div:nth-child(3) {
+    grid-row: 2 !important;
+    grid-column: 3 !important;
+  }
+
+  /* In expanded layout (textarea row on top, +/send row below)
+   * CopilotKit's grid uses `cpk:gap-y-3` (12px) between rows. Combined
+   * with the textarea's own `padding-bottom: 0.5rem`, that produces ~20px
+   * of empty space between the last typed line and the +/send buttons.
+   * Tighten the row-gap to 0 so the buttons sit close to the text;
+   * the textarea's own bottom padding still keeps a comfortable
+   * 8px buffer. */
+  .agent-os-composer-scope [data-layout="expanded"] {
+    row-gap: 0 !important;
+  }
+
+  .agent-os-composer-scope .copilotKitInput div:has(> [data-testid="copilot-send-button"]) {
+    margin-right: 0.25rem !important;
+  }
+
+  /* A composer rendered on its own (the agent hub's new-chat page) instead of
+   * under a transcript. `CopilotChatView`'s DropOverlay isn't there to signal
+   * a file drag, so the pill itself takes the highlight. */
+  .agent-os-composer-standalone--drop .copilotKitInput {
+    border-color: color-mix(in oklch, var(--sidebar-primary) 60%, transparent) !important;
+    background: color-mix(in oklch, var(--sidebar-primary) 6%, var(--background)) !important;
+  }
+
+  .agent-os-copilot-textarea {
+    /* min-height is below the textarea's natural padded height so the
+     * browser never stretches the box past `padding + line-height` —
+     * stretching would top-align the content within the empty extra
+     * space. Naturally-sized textarea = line box framed by exactly
+     * `padding-block` on each side. */
+    min-height: 1.5rem !important;
+    /* Generous vertical padding so the chip's `padding-block` has room
+     * to render symmetrically on top and bottom of the line and the
+     * placeholder/text/chip read as centered against the +/send
+     * buttons in the row. The user accepted that this pushes the input
+     * into CopilotKit's `data-layout="expanded"` on hot-reload (cached
+     * `singleLineHeight` is stale after the bump); after a page reload
+     * `singleLineHeight` re-measures and the layout will stabilize. */
+    padding-block: 0.5rem !important;
+    padding-inline: 0.5rem !important;
+    color: var(--foreground) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .agent-os-copilot-textarea::placeholder {
+    color: var(--muted-foreground) !important;
+  }
+
+  /* Caret menu for slash commands, thread files, and agent mentions. */
+  .agent-os-composer-slash-menu {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    /* Tall enough that a roster of a dozen agents reads as a list rather
+     * than a peephole, short enough to stay clear of the transcript on a
+     * phone; past that it scrolls, and the header's count says how far. */
+    max-height: min(22rem, 45vh);
+    overflow-y: auto;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    /* No top padding: the sticky header carries it instead, so nothing
+     * scrolls past in a strip above the header. */
+    padding: 0 0.25rem 0.25rem;
+    box-shadow:
+      0 18px 40px -12px color-mix(in oklch, var(--foreground) 24%, transparent),
+      0 2px 6px -2px color-mix(in oklch, var(--foreground) 10%, transparent);
+  }
+
+  .agent-os-composer-slash-menu__header {
+    /* Pinned while the list scrolls under it, so the count and the "type to
+     * filter" hint stay readable however far down the roster you are. */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.125rem 0.75rem;
+    padding: 0.75rem 0.625rem 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    background: var(--popover);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The breathing room under the header lives on the first row, not on the
+   * header's margin: a margin is a gap the scrolled rows would show through. */
+  .agent-os-composer-slash-menu__header + .agent-os-composer-slash-menu__item {
+    margin-top: 0.25rem;
+  }
+
+  .agent-os-composer-slash-menu__title {
+    flex: 0 0 auto;
+  }
+
+  /* Right-hand note in the header — the roster count and the filter hint.
+   * Sentence case, unlike the title. On a narrow composer it wraps onto its
+   * own line rather than truncating, so the hint is always readable. */
+  .agent-os-composer-slash-menu__meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: right;
+  }
+
+  .agent-os-composer-slash-menu__item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    text-align: left;
+    background: transparent;
+    /* Rows read as plain menu entries, not links: the name is the content,
+     * and hover + the active highlight already carry the affordance. An
+     * accent color here made a list of agents look like a list of URLs. */
+    color: var(--popover-foreground);
+    cursor: pointer;
+    transition:
+      background-color 80ms ease,
+      color 80ms ease;
+  }
+
+  .agent-os-composer-slash-menu__item:hover,
+  .agent-os-composer-slash-menu__item[data-active="true"] {
+    background: var(--muted);
+  }
+
+  .agent-os-composer-slash-menu__icon {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .agent-os-composer-slash-menu__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Secondary column of a menu row — the agent's slug next to its name, so
+   * two similarly-named agents are still distinguishable. */
+  .agent-os-composer-slash-menu__hint {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Sent file pills use the composer's compact shape. The extension stays
+   * visible while long names truncate, and each pill opens the file preview. */
+  .agent-os-inline-file-ref {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-width: 0;
+    max-width: min(16.5rem, calc(100% - 0.25rem));
+    padding: 0.125rem 0.5rem;
+    margin: 0.125rem 0.25rem 0.125rem 0;
+    border: 1px solid var(--border);
+    border-radius: 0.4375rem;
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  .agent-os-inline-file-ref:hover:not(:disabled) { border-color: var(--ring); }
+  .agent-os-inline-file-ref:disabled { cursor: default; }
+  .agent-os-inline-file-ref:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  .agent-os-inline-file-ref__icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: 0 0 auto;
+    color: var(--muted-foreground);
+  }
+
+  .agent-os-inline-file-ref__thumb {
+    border-radius: 0.1875rem;
+    object-fit: cover;
+  }
+
+  .agent-os-inline-file-ref__name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .agent-os-inline-file-ref__extension {
+    flex: 0 0 auto;
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+  }
+
+  @media (pointer: coarse) {
+    .agent-os-inline-file-ref { min-height: 2.75rem; }
+  }
+
+  /* Rich cards for files the assistant references in its reply. Uploaded
+   * documents in user messages use the inline pills above.
+   *
+   * Structure: <span.card> wraps a <button.main> (icon + name + type
+   * label).
+   *
+   * The outer element is a <span> because the card frequently lives
+   * inside markdown <p> elements, where block-level <div>s would
+   * cause the browser to auto-close the paragraph. `inline-flex` +
+   * `width: 100%` gives it a card-on-its-own-row appearance while
+   * staying inline-legal HTML.
+   *
+   * Tint is hue-only; the kind-specific color is plumbed through the
+   * `--agent-os-file-card-tint` CSS custom property, which the card
+   * applies to the thumbnail background tint and icon foreground.
+   */
+  .agent-os-file-card {
+    display: inline-flex;
+    width: 100%;
+    max-width: 32rem;
+    margin: 0.25rem 0;
+    padding: 0.5rem;
+    align-items: stretch;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    background: oklch(0.985 0 0);
+    border: 1px solid oklch(0.92 0 0);
+    box-shadow: 0 1px 1px oklch(0 0 0 / 0.02);
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .agent-os-file-card:hover {
+    border-color: oklch(0.85 0.02 245);
+    box-shadow: 0 1px 2px oklch(0 0 0 / 0.04);
+  }
+
+  /* Dark surfaces come from the theme tokens, so the cards stay a step above
+     the page whatever its colour. */
+  .dark .agent-os-file-card {
+    background: var(--card);
+    border-color: color-mix(in oklab, var(--foreground) 12%, var(--card));
+    box-shadow: 0 1px 1px oklch(0 0 0 / 0.2);
+  }
+
+  .dark .agent-os-file-card:hover {
+    border-color: oklch(0.42 0.04 245);
+  }
+
+  .agent-os-file-card__main {
+    display: inline-flex;
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.375rem 0.25rem 0.25rem;
+    border-radius: 0.5rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    transition: background-color 0.12s ease;
+  }
+
+  .agent-os-file-card__main:hover {
+    background: oklch(0.95 0.005 240);
+  }
+
+  .dark .agent-os-file-card__main:hover {
+    background: var(--accent);
+  }
+
+  /* Non-interactive fallback (rendered as a <span>, not a <button>)
+   * shouldn't get the hover/cursor affordance — there's nothing to
+   * click. */
+  .agent-os-file-card__main--static,
+  .agent-os-file-card__main--static:hover {
+    cursor: default;
+    background: transparent;
+  }
+
+  .agent-os-file-card__main:focus-visible {
+    outline: 2px solid oklch(0.65 0.15 245);
+    outline-offset: 1px;
+  }
+
+  .agent-os-file-card__thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    /* Background = 14% mix of the kind tint into white, so it stays
+     * subtle next to the card's near-white shell. */
+    background: color-mix(in oklab, var(--agent-os-file-card-tint) 14%, white);
+    color: var(--agent-os-file-card-tint);
+  }
+
+  .dark .agent-os-file-card__thumb {
+    background: color-mix(in oklab, var(--agent-os-file-card-tint) 22%, var(--muted));
+    color: color-mix(in oklab, var(--agent-os-file-card-tint) 88%, white);
+  }
+
+  .agent-os-file-card__thumb-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .agent-os-file-card__text {
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.0625rem;
+  }
+
+  .agent-os-file-card__name {
+    color: var(--foreground);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    /* Hard truncate — long agent-emitted filenames otherwise blow out
+     * the card's height. The `title` attribute on the button still
+     * exposes the full path on hover. */
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .agent-os-file-card__meta {
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  /* "Inline" variant — used when the assistant mentions a workspace path
+   * alongside other text (mid-prose, or a labelled list item like the
+   * outputs roster). It now renders the SAME rich card as the standalone
+   * treatment — full-size thumb, name + type subtitle — and differs only
+   * in WIDTH: instead of the standalone card's `width: 100%`, it hugs its
+   * content (`max-content`,
+   * capped) so it sits as a neat compact card next to the surrounding text
+   * rather than stretching the whole bubble. All the per-element compacting
+   * the old code-token chip used (shrunken thumb, single-row text, hidden
+   * subtitle, suppressed button) is intentionally gone — the card just
+   * inherits the base `.agent-os-file-card` chrome. */
+  .agent-os-file-card.agent-os-file-card--inline {
+    width: max-content;
+    max-width: min(28rem, 100%);
+    /* Inline-flex inside prose: align the card to the text baseline-ish so a
+     * mid-line mention doesn't ride above the line. On its own line (the
+     * common list case) this has no visible effect. */
+    vertical-align: bottom;
+  }
+
+  /* Workspace-ref PILL — the assistant-emitted file reference renders as a
+   * quiet one-line pill matching the grey tool-row timeline, not the boxed
+   * attachment card (which stays for user-uploaded documents). One ~28px
+   * line: small tinted icon, name + "Text · TXT" meta on the same baseline.
+   * Placed AFTER the --inline rules so it wins the cascade for both variants. */
+  .agent-os-file-card.agent-os-file-card--workspace-ref {
+    width: fit-content;
+    max-width: min(32rem, 100%);
+    margin: 0.125rem 0;
+    padding: 0.125rem;
+    gap: 0.125rem;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0.5rem;
+  }
+  .dark .agent-os-file-card.agent-os-file-card--workspace-ref {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  /* Unified hover: one grey wash over the WHOLE pill. The inner __main hover
+   * wash is suppressed to avoid a double layer. */
+  .agent-os-file-card.agent-os-file-card--workspace-ref:hover {
+    border: 0;
+    box-shadow: none;
+    background: oklch(0.95 0.005 240);
+  }
+  .dark .agent-os-file-card.agent-os-file-card--workspace-ref:hover {
+    border: 0;
+    box-shadow: none;
+    background: var(--accent);
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__main,
+  .agent-os-file-card--workspace-ref .agent-os-file-card__main:hover,
+  .dark .agent-os-file-card--workspace-ref .agent-os-file-card__main:hover {
+    background: transparent;
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__main {
+    gap: 0.4375rem;
+    padding: 0.1875rem 0.4375rem 0.1875rem 0.25rem;
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__thumb {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 0.375rem;
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__thumb-icon {
+    width: 0.8125rem;
+    height: 0.8125rem;
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.4375rem;
+  }
+  .agent-os-file-card--workspace-ref .agent-os-file-card__meta {
+    white-space: nowrap;
+  }
+
+  /* AUDIO card (`audio-card.tsx`): a recording someone attached, or an audio
+   * file an agent named in its reply. The file card's chrome, with the tinted
+   * square as the play button and a seek bar + time under the name. One width
+   * in a message and in a reply, so two recordings sit side by side. */
+  .agent-os-file-card.agent-os-audio-card {
+    width: 20rem;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+    text-align: left;
+  }
+
+  .agent-os-audio-card__play {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .agent-os-audio-card__play:hover {
+    background: color-mix(in oklab, var(--agent-os-file-card-tint) 24%, white);
+  }
+
+  .dark .agent-os-audio-card__play:hover {
+    background: color-mix(in oklab, var(--agent-os-file-card-tint) 32%, var(--muted));
+  }
+
+  /* Playing: the square fills with the tint, so the card that is playing
+   * stands out among several. */
+  .agent-os-audio-card[data-state="playing"] .agent-os-audio-card__play,
+  .dark .agent-os-audio-card[data-state="playing"] .agent-os-audio-card__play {
+    background: var(--agent-os-file-card-tint);
+    color: white;
+  }
+
+  .agent-os-audio-card__play:focus-visible {
+    outline: 2px solid oklch(0.65 0.15 245);
+    outline-offset: 1px;
+  }
+
+  .agent-os-audio-card__play:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .agent-os-audio-card__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* The play triangle's visual center sits left of its box. */
+  .agent-os-audio-card__icon--play {
+    margin-left: 0.125rem;
+  }
+
+  .agent-os-audio-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.1875rem;
+  }
+
+  .agent-os-audio-card__track {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  /* Room for "0:00 / 0:00" up front, so the bar doesn't shrink when the
+   * length turns into elapsed / length on the first press. */
+  .agent-os-audio-card__time {
+    flex: 0 0 auto;
+    min-width: 3.75rem;
+    text-align: right;
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .agent-os-audio-card[data-state="error"] .agent-os-audio-card__time {
+    white-space: normal;
+  }
+
+  /* Seek bar: a 4px track filled with the tint up to the playhead
+   * (`--agent-os-audio-progress`), and a dot that shows on hover, focus and
+   * while playing. */
+  .agent-os-audio-card__seek {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 auto;
+    min-width: 2rem;
+    height: 0.875rem;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .agent-os-audio-card__seek:disabled {
+    cursor: default;
+  }
+
+  .agent-os-audio-card__seek:focus-visible {
+    outline: 2px solid oklch(0.65 0.15 245);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  .agent-os-audio-card__seek::-webkit-slider-runnable-track {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--agent-os-file-card-tint) var(--agent-os-audio-progress, 0%),
+      oklch(0.9 0.005 240) var(--agent-os-audio-progress, 0%)
+    );
+  }
+
+  .dark .agent-os-audio-card__seek::-webkit-slider-runnable-track {
+    background: linear-gradient(
+      to right,
+      var(--agent-os-file-card-tint) var(--agent-os-audio-progress, 0%),
+      color-mix(in oklab, var(--foreground) 18%, var(--card)) var(--agent-os-audio-progress, 0%)
+    );
+  }
+
+  .agent-os-audio-card__seek::-moz-range-track {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: oklch(0.9 0.005 240);
+  }
+
+  .dark .agent-os-audio-card__seek::-moz-range-track {
+    background: color-mix(in oklab, var(--foreground) 18%, var(--card));
+  }
+
+  .agent-os-audio-card__seek::-moz-range-progress {
+    height: 0.25rem;
+    border-radius: 999px;
+    background: var(--agent-os-file-card-tint);
+  }
+
+  .agent-os-audio-card__seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: -0.25rem;
+    border: 2px solid oklch(0.985 0 0);
+    border-radius: 999px;
+    background: var(--agent-os-file-card-tint);
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .agent-os-audio-card__seek::-moz-range-thumb {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 2px solid oklch(0.985 0 0);
+    border-radius: 999px;
+    background: var(--agent-os-file-card-tint);
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.08);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  /* Separate rules: a browser drops a whole selector list when it doesn't
+   * know one of its pseudo-elements. */
+  .dark .agent-os-audio-card__seek::-webkit-slider-thumb {
+    border-color: var(--card);
+  }
+
+  .dark .agent-os-audio-card__seek::-moz-range-thumb {
+    border-color: var(--card);
+  }
+
+  .agent-os-audio-card:hover .agent-os-audio-card__seek:enabled::-webkit-slider-thumb,
+  .agent-os-audio-card__seek:focus-visible::-webkit-slider-thumb,
+  .agent-os-audio-card[data-state="playing"] .agent-os-audio-card__seek::-webkit-slider-thumb,
+  .agent-os-audio-card[data-state="paused"] .agent-os-audio-card__seek::-webkit-slider-thumb {
+    opacity: 1;
+  }
+
+  .agent-os-audio-card:hover .agent-os-audio-card__seek:enabled::-moz-range-thumb,
+  .agent-os-audio-card__seek:focus-visible::-moz-range-thumb,
+  .agent-os-audio-card[data-state="playing"] .agent-os-audio-card__seek::-moz-range-thumb,
+  .agent-os-audio-card[data-state="paused"] .agent-os-audio-card__seek::-moz-range-thumb {
+    opacity: 1;
+  }
+
+  .agent-os-audio-card__download {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  .agent-os-audio-card__download:hover {
+    background: oklch(0.95 0.005 240);
+    color: var(--foreground);
+  }
+
+  .dark .agent-os-audio-card__download:hover {
+    background: var(--accent);
+  }
+
+  .agent-os-audio-card__download:focus-visible {
+    outline: 2px solid oklch(0.65 0.15 245);
+    outline-offset: 1px;
+  }
+
+  /* Highlight state for workspace-tree rows when the chat asks the
+   * tree to reveal a freshly-created file. We layer two cues:
+   *
+   *   1. A one-shot welcome pulse animation that flashes brightly the
+   *      instant the class is applied. This makes the file leap out
+   *      even if the preview modal opens on top of the tree.
+   *   2. A soft persistent background so once the user dismisses the
+   *      modal they can still see WHICH file they were just looking
+   *      at — `WorkspaceTreePanel` deliberately does NOT auto-clear
+   *      the highlight; it only moves when a new highlight event
+   *      arrives.
+   */
+  .agent-os-workspace-tree-highlight {
+    animation: agent-os-workspace-tree-highlight-pulse 1.4s ease-out 1;
+    background: oklch(0.95 0.05 245 / 0.6);
+    box-shadow: inset 0 0 0 1px oklch(0.65 0.15 245 / 0.45);
+  }
+
+  .dark .agent-os-workspace-tree-highlight {
+    background: oklch(0.32 0.05 245 / 0.55);
+    box-shadow: inset 0 0 0 1px oklch(0.65 0.15 245 / 0.55);
+  }
+
+  @keyframes agent-os-workspace-tree-highlight-pulse {
+    0% {
+      background: oklch(0.85 0.14 245 / 0.95);
+      box-shadow: inset 0 0 0 2px oklch(0.65 0.18 245 / 0.85);
+    }
+    50% {
+      background: oklch(0.9 0.1 245 / 0.85);
+      box-shadow: inset 0 0 0 1.5px oklch(0.65 0.18 245 / 0.7);
+    }
+    100% {
+      /* Match the static rule so the pulse settles smoothly into the
+       * persistent highlight without a visible jump. */
+      background: oklch(0.95 0.05 245 / 0.6);
+      box-shadow: inset 0 0 0 1px oklch(0.65 0.15 245 / 0.45);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-os-workspace-tree-highlight {
+      animation: none;
+    }
+  }
+
+  /* The message a notification pointed at, once the feed has scrolled to it.
+   * Unlike the tree highlight above this one CLEARS itself: the reader was
+   * brought here to read one message, and a wash that outlives that reading
+   * turns into a stain on the transcript. The colour holds through the first
+   * third of the fade so it survives the scroll settling. */
+  .agent-os-message-focus {
+    animation: agent-os-message-focus-fade 2.6s ease-out 1;
+    border-radius: 0.375rem;
+  }
+
+  @keyframes agent-os-message-focus-fade {
+    0%,
+    35% {
+      background: oklch(0.9 0.09 245 / 0.5);
+    }
+    100% {
+      background: transparent;
+    }
+  }
+
+  .dark .agent-os-message-focus {
+    animation-name: agent-os-message-focus-fade-dark;
+  }
+
+  @keyframes agent-os-message-focus-fade-dark {
+    0%,
+    35% {
+      background: oklch(0.42 0.07 245 / 0.6);
+    }
+    100% {
+      background: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No fade, but still a highlight — the JS clears the class on its own
+     * timer, so a plain background is the whole effect here. */
+    .agent-os-message-focus,
+    .dark .agent-os-message-focus {
+      animation: none;
+      background: oklch(0.9 0.09 245 / 0.4);
+    }
+    .dark .agent-os-message-focus {
+      background: oklch(0.42 0.07 245 / 0.5);
+    }
+  }
+
+  .agent-os-thread-selection {
+    --card-overlay: color-mix(in srgb, var(--card) 92%, transparent);
+    --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--card));
+    background: linear-gradient(var(--card-overlay), var(--card-overlay)), var(--button-primary-background);
+  }
+
+  .dark .agent-os-thread-selection {
+    --card-overlay: color-mix(in srgb, var(--card) 82%, transparent);
+  }
+
+  .agent-os-copilot-send-button {
+    background: var(--button-primary-background) !important;
+    color: var(--button-primary-foreground) !important;
+    transition: filter 150ms ease;
+  }
+
+  .agent-os-copilot-send-button svg {
+    width: 0.95rem !important;
+    height: 0.95rem !important;
+  }
+
+  .agent-os-copilot-send-button svg rect,
+  .agent-os-copilot-send-button svg path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .agent-os-copilot-send-button svg rect {
+    transform: scale(0.7);
+  }
+
+  .agent-os-copilot-send-button:disabled {
+    opacity: 0.5;
+  }
+
+  .agent-os-copilot-disclaimer {
+    display: none !important;
+  }
+
+  .agent-os-composer-scope [data-testid="copilot-slash-menu"] {
+    background: var(--popover) !important;
+    color: var(--popover-foreground) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0.875rem !important;
+    padding: 0.25rem !important;
+    margin-bottom: 0.5rem !important;
+    box-shadow:
+      0 18px 40px -12px color-mix(in oklch, var(--foreground) 24%, transparent),
+      0 2px 6px -2px color-mix(in oklch, var(--foreground) 10%, transparent) !important;
+  }
+
+  /* Two-line command rows. Each item's label is `<name>\n<description>` in
+   * ONE text node (CopilotKit renders labels as plain strings), split by
+   * `white-space: pre-line` and styled per-line with `::first-line`: the
+   * base row styles ARE the description line (small, muted), and
+   * `::first-line` promotes the command name (mono, foreground, larger).
+   * `::first-line` needs a block container, hence display: block — the
+   * leading `/` chip (::before) flows inline within the first line. */
+  .agent-os-composer-scope [data-testid="copilot-slash-menu"] [role="option"] {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    white-space: pre-line !important;
+    padding: 0.4375rem 0.625rem !important;
+    border-radius: 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    color: var(--muted-foreground) !important;
+    background: transparent !important;
+    transition: background-color 80ms ease !important;
+  }
+
+  .agent-os-composer-scope [data-testid="copilot-slash-menu"] [role="option"]::first-line {
+    font-family:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--popover-foreground);
+  }
+
+  .agent-os-composer-scope [data-testid="copilot-slash-menu"] [role="option"]::before {
+    content: "/";
+    width: 1.125rem;
+    height: 1.125rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.5rem;
+    border-radius: 0.3125rem;
+    background: color-mix(in oklch, var(--muted) 60%, transparent);
+    color: var(--muted-foreground);
+    font-family:
+      ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .agent-os-composer-scope
+    [data-testid="copilot-slash-menu"]
+    [role="option"]:hover,
+  .agent-os-composer-scope
+    [data-testid="copilot-slash-menu"]
+    [role="option"][data-active="true"] {
+    background: var(--muted) !important;
+  }
+
+  .agent-os-composer-scope
+    [data-testid="copilot-slash-menu"]
+    [role="option"]:hover::before,
+  .agent-os-composer-scope
+    [data-testid="copilot-slash-menu"]
+    [role="option"][data-active="true"]::before {
+    background: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  /* The agent's Markdown inside a card (`AgentOsMarkdown`), such as the
+     question on an `ask_user` card: the reply body's type at the card's
+     size. The card's padding sets the edges, so nothing sits above the
+     first block or below the last. In the utilities layer because the
+     `cpk:prose` box around it is a utility: a rule in `components` loses
+     to it whatever its selector. Here a tie goes to these rules, which load
+     after CopilotKit's stylesheet. */
+  .agent-os-card-markdown {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .agent-os-card-markdown :where(p, ul, ol, pre, blockquote, table) {
+    margin-block: 0.4rem;
+  }
+
+  .agent-os-card-markdown > :first-child {
+    margin-top: 0;
+  }
+
+  .agent-os-card-markdown > :last-child {
+    margin-bottom: 0;
+  }
+
+  .agent-os-card-markdown :where(ul, ol) {
+    padding-left: 1.15rem;
+  }
+
+  .agent-os-card-markdown :where(li) {
+    margin-block: 0.2rem;
+    padding-left: 0.15rem;
+  }
+
+  .agent-os-card-markdown :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: 600;
+    margin-block: 0.4rem;
+  }
+}

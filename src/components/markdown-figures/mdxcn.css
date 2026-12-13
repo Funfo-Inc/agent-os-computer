@@ -1,0 +1,55 @@
+@theme inline {
+  --color-graph-accent: var(--graph-accent);
+  --color-graph-accent-2: var(--graph-accent-2);
+  --color-graph-accent-3: var(--graph-accent-3);
+  --color-graph-frame: var(--graph-frame);
+  --color-graph-muted: var(--graph-muted);
+  --color-graph-faint: var(--graph-faint);
+}
+
+.mdxcn-figure {
+  --graph-accent: var(--graph-branch-5, var(--primary));
+  --graph-accent-2: var(--chart-2);
+  --graph-accent-3: var(--chart-3);
+  --graph-frame: var(--border);
+  --graph-muted: var(--muted-foreground);
+  --graph-faint: var(--muted);
+  --graph-surface: var(--background);
+  margin: 1.6em 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px;
+  overflow-x: auto;
+  color: var(--foreground);
+  font-family: var(--font-mono), monospace;
+  break-inside: avoid;
+}
+.mdxcn-figure > figure { margin: 0; }
+/* Restore the component utilities under unlayered paper/editor typography. */
+.mdxcn-figure.mdxcn-figure :where(p, ul, ol, li, h1, h2, h3, h4, table, th, td, code, pre, blockquote, hr) { all: revert-layer; }
+@layer components {
+  .mdxcn-figure.mdxcn-figure :where(p, ul, ol, li, h1, h2, h3, h4) { margin: 0; padding: 0; list-style: none; }
+}
+.mdxcn-notes { margin-top: 12px; font: 12px/1.7 var(--font-sans); color: var(--graph-muted); }
+.mdxcn-figure figcaption { max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+.mdxcn-figure :where(a) { color: var(--graph-accent); text-decoration: underline; }
+.mdxcn-figure :where(pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mdxcn-figure :where(input[type="checkbox"]) { pointer-events: none; }
+
+/* mdxcn's MIT-licensed frame utilities; kept local to the figure host. */
+@utility graph-frame {
+  background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-position: 0 0, 100% 0, 0 100%, 0 0;
+  background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+}
+@utility graph-rule { height: 1px; background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px); }
+@utility graph-rule-y { width: 1px; background-image: repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px); }
+
+.paper-document .mdxcn-figure, .page-editor-content .mdxcn-figure {
+  --foreground: #202124; --background: #fff; --graph-surface: #fff;
+  --graph-accent: #1f8055; --graph-frame: #dedee3; --graph-muted: #64616d; --graph-faint: #f4f4f5;
+}
+@media print {
+  .mdxcn-figure { --foreground: #202124; --graph-surface: #fff; --graph-accent: #1f8055; --graph-frame: #dedee3; --graph-muted: #64616d; overflow: visible; print-color-adjust: exact; }
+}

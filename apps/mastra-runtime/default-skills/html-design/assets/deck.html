@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FY26 Operations Review</title>
+<style>
+/* Agent OS slide deck. Every slide is drawn on a fixed 1920×1080 stage that is
+   scaled to the window, never reflowed. Print = one slide per 1920×1080 page. */
+@page{size:1920px 1080px;margin:0}
+:root{
+  --bg:#ffffff;--fg:#1d2127;--muted:#5f6670;--surface:#f2f3f5;--line:#e3e5e8;
+  --dark:#1d2127;--on-dark:#f5f6f7;--on-dark-muted:#aeb4bc;--accent:#e4572e;--accent-2:#9aa3ae;
+  --sans:"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"Noto Sans Mono CJK JP",monospace;
+  color-scheme:light;
+}
+:lang(zh){--sans:"Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0c0d10}
+body{font-family:var(--sans);color:var(--fg);-webkit-font-smoothing:antialiased}
+
+.deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:slide}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:104px 128px 96px;background:var(--bg);color:var(--fg);
+  visibility:hidden;opacity:0;transition:opacity .3s ease;counter-increment:slide;overflow:hidden}
+.slide.active{visibility:visible;opacity:1}
+.slide.dark{--bg:var(--dark);--fg:var(--on-dark);--muted:var(--on-dark-muted);--surface:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+
+/* Type: 1920 px wide ≈ 2 px per point on a 13.33 in slide. */
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-size:104px;line-height:1.05;letter-spacing:-.02em;font-weight:750}
+h2{font-size:64px;line-height:1.12;letter-spacing:-.015em;font-weight:720;max-width:1500px}
+p,li{font-size:36px;line-height:1.4}
+.muted{color:var(--muted)}
+.small{font-size:24px;line-height:1.4}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;margin-top:48px}
+.folio{position:absolute;left:128px;right:128px;bottom:40px;display:flex;justify-content:space-between;font-size:20px;color:var(--muted)}
+.folio::after{content:counter(slide)}
+.dark .folio,.cover .folio{display:none}
+
+/* Surfaces */
+.card{background:var(--surface);border-radius:28px;padding:48px}
+.grid{display:grid;gap:36px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+
+/* Cover, section, closing */
+.cover{justify-content:flex-end;padding-bottom:144px}
+.cover .sub{font-size:40px;color:var(--muted);margin-top:28px}
+.section{justify-content:center}
+.section .num{font-size:160px;line-height:1;font-weight:800;color:var(--accent);margin-bottom:24px;font-variant-numeric:tabular-nums}
+.closing{justify-content:center}
+.closing ul{list-style:none;margin-top:56px;display:grid;gap:24px}
+.closing li::before{content:"→";color:var(--accent);margin-right:24px}
+
+/* Statement and quote */
+.statement{justify-content:center}
+.statement p.big{font-size:80px;line-height:1.15;font-weight:720;letter-spacing:-.015em;max-width:1500px}
+.statement .note{margin-top:40px;font-size:28px;color:var(--muted)}
+.quote{justify-content:center;padding-left:200px;padding-right:200px}
+.quote blockquote{font-size:64px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.quote blockquote::before{content:"“";display:block;font-size:160px;line-height:.6;color:var(--accent);margin-bottom:24px}
+.quote cite{display:block;margin-top:40px;font-size:30px;font-style:normal;color:var(--muted)}
+
+/* Stats */
+.stat .value{font-size:144px;line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .value small{font-size:.45em;margin-left:6px;letter-spacing:0}
+.stat .label{font-size:34px;font-weight:700;margin-top:28px}
+.stat .detail{font-size:26px;color:var(--muted);margin-top:10px}
+
+/* Steps on a rail */
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:40px;position:relative;padding-top:96px}
+.steps ol::before{content:"";position:absolute;left:0;right:0;top:35px;height:4px;border-radius:2px;background:var(--line)}
+.steps li{position:relative}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;top:-96px;width:72px;height:72px;border-radius:50%;
+  display:grid;place-items:center;background:var(--accent);color:#fff;font-size:30px;font-weight:800}
+.steps ol{counter-reset:step}
+.steps li strong{display:block;font-size:38px;margin-bottom:12px}
+.steps li span{display:block;font-size:28px;color:var(--muted);line-height:1.4}
+
+/* Split: text beside a visual */
+.split .body{flex-direction:row;align-items:center;gap:72px}
+.split .text{flex:1 1 0}
+.split figure{flex:1.1 1 0;align-self:stretch;display:grid;place-items:center;background:var(--surface);border-radius:28px;overflow:hidden}
+.split figure img,.split figure svg{max-width:100%;max-height:100%;display:block}
+ul.points{list-style:none;display:grid;gap:28px}
+ul.points li{padding-left:44px;position:relative}
+ul.points li::before{content:"";position:absolute;left:0;top:.55em;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+
+/* Compare */
+.compare .grid{--cols:2;flex:1;min-height:0}
+.compare .card h3{font-size:44px;margin-bottom:32px}
+.compare .card.pick{background:var(--dark);color:var(--on-dark)}
+.compare .card.pick h3{color:var(--accent)}
+.compare .card ul{display:grid;gap:20px;padding-left:1.1em}
+
+/* Chart: inline SVG coloured from the tokens */
+.chart .body{flex-direction:row;gap:56px;align-items:stretch}
+.chart svg{flex:1;min-width:0;height:100%}
+.chart svg text{font-family:var(--sans);font-size:26px;fill:var(--muted)}
+.chart svg .bar{fill:var(--accent-2)}
+.chart svg .bar.now{fill:var(--accent)}
+.chart svg .grid-line{stroke:var(--line);stroke-width:2}
+.chart .takeaway{flex:0 0 440px;align-self:flex-start}
+.chart .takeaway .lead{font-size:38px;font-weight:700;line-height:1.3}
+
+/* Table */
+.table table{width:100%;border-collapse:collapse;font-size:30px}
+.table th{background:var(--dark);color:var(--on-dark);text-align:left;font-weight:700;padding:20px 24px}
+.table td{padding:20px 24px;border-bottom:2px solid var(--line)}
+.table tr:nth-child(even) td{background:var(--surface)}
+.table .num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Speaker notes: hidden; press N to read the current slide's notes. */
+.notes{display:none}
+.show-notes .slide.active .notes{display:block;position:absolute;left:0;right:0;bottom:0;padding:28px 128px;
+  background:rgba(12,13,16,.92);color:#f5f6f7;font-size:26px;line-height:1.45}
+.hud{position:fixed;right:18px;bottom:14px;font:13px/1 var(--sans);color:#9aa0a8;font-variant-numeric:tabular-nums;user-select:none}
+
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+@media print{
+  html,body{height:auto;overflow:visible;background:none}
+  .deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;inset:auto;width:1920px;height:1080px;visibility:visible;opacity:1;transition:none;break-after:page}
+  .slide:last-child{break-after:auto}
+  .notes,.hud{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <section class="slide dark cover">
+    <p class="eyebrow">Operations</p>
+    <h1>FY26 Operations Review</h1>
+    <p class="sub">Leadership offsite · October 24, 2026</p>
+    <aside class="notes">Open with the answer: costs fell while volume grew.</aside>
+  </section>
+
+  <section class="slide stats">
+    <header><h2>Costs fell while volume grew</h2></header>
+    <div class="body">
+      <div class="grid" style="--cols:3">
+        <div class="card stat"><div class="value">18<small>%</small></div><div class="label">lower unit cost</div><div class="detail">after the vendor switch in Q2</div></div>
+        <div class="card stat"><div class="value">2.4<small>x</small></div><div class="label">orders per hour</div><div class="detail">peak week, Osaka hub</div></div>
+        <div class="card stat"><div class="value">0</div><div class="label">missed SLAs</div><div class="detail">since July</div></div>
+      </div>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide dark section">
+    <div class="num">01</div>
+    <h2>How we got here</h2>
+  </section>
+
+  <section class="slide steps">
+    <header><h2>The rollout took four steps</h2></header>
+    <div class="body">
+      <ol style="--cols:4">
+        <li><strong>Pilot</strong><span>Two stores, four weeks</span></li>
+        <li><strong>Fix</strong><span>Label printer and returns flow</span></li>
+        <li><strong>Scale</strong><span>All 38 stores by August</span></li>
+        <li><strong>Review</strong><span>Quarterly cost check</span></li>
+      </ol>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide chart">
+    <header><h2>Revenue grew every quarter</h2></header>
+    <div class="body">
+      <svg viewBox="0 0 1040 600" role="img" aria-label="Revenue by quarter, FY25 and FY26">
+        <line class="grid-line" x1="80" x2="1040" y1="540" y2="540"/>
+        <line class="grid-line" x1="80" x2="1040" y1="360" y2="360"/>
+        <line class="grid-line" x1="80" x2="1040" y1="180" y2="180"/>
+        <text x="60" y="549" text-anchor="end">0</text><text x="60" y="369" text-anchor="end">10</text><text x="60" y="189" text-anchor="end">20</text>
+        <g>
+          <rect class="bar" x="120" y="322" width="90" height="218" rx="10"/><rect class="bar now" x="220" y="297" width="90" height="243" rx="10"/>
+          <rect class="bar" x="360" y="306" width="90" height="234" rx="10"/><rect class="bar now" x="460" y="266" width="90" height="274" rx="10"/>
+          <rect class="bar" x="600" y="299" width="90" height="241" rx="10"/><rect class="bar now" x="700" y="238" width="90" height="302" rx="10"/>
+          <rect class="bar" x="840" y="284" width="90" height="256" rx="10"/><rect class="bar now" x="940" y="214" width="90" height="326" rx="10"/>
+        </g>
+        <text x="215" y="586" text-anchor="middle">Q1</text><text x="455" y="586" text-anchor="middle">Q2</text>
+        <text x="695" y="586" text-anchor="middle">Q3</text><text x="935" y="586" text-anchor="middle">Q4</text>
+      </svg>
+      <div class="card takeaway">
+        <p class="lead">FY26 Q4 is 27% above FY25 Q4</p>
+        <p class="small muted" style="margin-top:20px">¥ hundred million · ■ FY26 in colour, FY25 in grey</p>
+      </div>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide compare">
+    <header><h2>Buying the scheduler is faster and cheaper</h2></header>
+    <div class="body">
+      <div class="grid">
+        <div class="card"><h3>Build</h3><ul><li>Six months of two engineers</li><li>Fits every edge case</li><li>We maintain it</li></ul></div>
+        <div class="card pick"><h3>Buy — recommended</h3><ul><li>Live in three weeks</li><li>¥1.2M per year</li><li>Vendor handles upgrades</li></ul></div>
+      </div>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide table">
+    <header><h2>Kyushu grew fastest</h2></header>
+    <div class="body">
+      <table>
+        <thead><tr><th>Region</th><th class="num">Stores</th><th class="num">Revenue</th><th class="num">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Kanto</td><td class="num">14</td><td class="num">¥82,400,000</td><td class="num">+12%</td></tr>
+          <tr><td>Kansai</td><td class="num">11</td><td class="num">¥61,900,000</td><td class="num">+9%</td></tr>
+          <tr><td>Kyushu</td><td class="num">8</td><td class="num">¥30,100,000</td><td class="num">+15%</td></tr>
+          <tr><td>Tohoku</td><td class="num">5</td><td class="num">¥18,700,000</td><td class="num">−2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide split">
+    <header><h2>Peak weeks are getting sharper</h2></header>
+    <div class="body">
+      <div class="text">
+        <ul class="points">
+          <li>Volume peaks moved from Friday to Sunday</li>
+          <li>Staffing still follows the old pattern</li>
+          <li>Move two people to weekend shifts</li>
+        </ul>
+      </div>
+      <figure>
+        <svg viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Orders by weekday">
+          <g fill="var(--accent-2)"><rect x="40" y="250" width="56" height="110" rx="8"/><rect x="116" y="232" width="56" height="128" rx="8"/><rect x="192" y="240" width="56" height="120" rx="8"/><rect x="268" y="220" width="56" height="140" rx="8"/><rect x="344" y="180" width="56" height="180" rx="8"/><rect x="420" y="120" width="56" height="240" rx="8"/></g>
+          <rect x="496" y="40" width="56" height="320" rx="8" fill="var(--accent)"/>
+        </svg>
+      </figure>
+    </div>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide statement">
+    <p class="big">We can cut another 10% by moving returns to the hubs.</p>
+    <p class="note">Estimate from the August pilot; confirm with finance.</p>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide quote">
+    <blockquote>The new flow saved my team an hour every morning.</blockquote>
+    <cite>Store manager, Sendai</cite>
+    <footer class="folio"><span>FY26 Operations Review</span></footer>
+  </section>
+
+  <section class="slide dark closing">
+    <h2>Decisions we need today</h2>
+    <ul>
+      <li>Approve the hub returns pilot</li>
+      <li>Fund two weekend shifts</li>
+      <li>Pick build or buy by November 15</li>
+    </ul>
+  </section>
+
+</main>
+<div class="hud" id="hud" aria-hidden="true"></div>
+<script>
+(() => {
+  const deck = document.getElementById("deck");
+  const hud = document.getElementById("hud");
+  const slides = [...deck.querySelectorAll(".slide")];
+  let current = 0;
+
+  // Scale the 1920×1080 stage to the window; letterbox, never reflow.
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    deck.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  };
+  const show = (n) => {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+    hud.textContent = `${current + 1} / ${slides.length}`;
+    try { history.replaceState(null, "", `#${current + 1}`); } catch {}
+  };
+
+  // Numbers of the slides whose content runs past the slide edge or is
+  // clipped, written to the html element's data-overflow attribute; it is
+  // empty when every slide fits.
+  const audit = () => {
+    const bad = [];
+    slides.forEach((slide, i) => {
+      const box = slide.getBoundingClientRect();
+      const tol = 2 * box.width / 1920;
+      for (const el of slide.querySelectorAll("*")) {
+        if (el.closest(".notes")) continue;
+        const r = el.getBoundingClientRect();
+        const outside = r.width > 0 && (r.right > box.right + tol || r.bottom > box.bottom + tol || r.left < box.left - tol || r.top < box.top - tol);
+        const clipped = el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflowY !== "visible" && el.tagName !== "svg";
+        if (outside || clipped) { bad.push(i + 1); break; }
+      }
+    });
+    document.documentElement.dataset.overflow = bad.join(",");
+  };
+
+  addEventListener("resize", fit);
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) show(current + 1);
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) show(current - 1);
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "n" || e.key === "N") document.body.classList.toggle("show-notes");
+    else if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.().catch(() => {});
+    else return;
+    e.preventDefault();
+  });
+  addEventListener("click", (e) => {
+    if (e.target.closest("a,button,details,summary")) return;
+    show(e.clientX < innerWidth / 3 ? current - 1 : current + 1);
+  });
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  document.fonts.ready.then(audit);
+})();
+</script>
+</body>
+</html>

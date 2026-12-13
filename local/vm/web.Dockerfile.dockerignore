@@ -1,0 +1,7 @@
+.git
+node_modules
+.next/cache
+.next/dev
+local/.state
+local/mac
+docs

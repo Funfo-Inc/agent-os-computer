@@ -1,0 +1,20 @@
+.hover-toolbar { position: relative; z-index: 10; flex-shrink: 0; }
+.hover-toolbar-edge { display: none; }
+.hover-toolbar-surface { position: relative; width: 100%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-toolbar { height: 0; pointer-events: none; }
+  .hover-toolbar-edge { display: block; position: absolute; inset: 0 0 auto; height: 12px; pointer-events: auto; }
+  /* Opacity (rather than visibility) keeps controls in the keyboard tab order. */
+  .hover-toolbar-surface { position: absolute; inset: 0 0 auto; opacity: 0; pointer-events: none; transition: opacity 140ms ease; }
+  .hover-toolbar:hover > .hover-toolbar-surface,
+  .hover-toolbar:has(:focus-visible) > .hover-toolbar-surface,
+  .hover-toolbar:has([aria-haspopup][aria-expanded="true"]) > .hover-toolbar-surface {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-toolbar-surface { transition: none; }
+}

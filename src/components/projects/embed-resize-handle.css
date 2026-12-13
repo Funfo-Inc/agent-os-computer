@@ -1,0 +1,22 @@
+@media (hover: hover) and (pointer: fine) {
+  /* Overlay the lower edge so hiding the handle leaves no empty footer. */
+  .embed-resize-handle {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease;
+  }
+
+  /* The invisible edge remains a pointer target and stays in the tab order. */
+  .embed-resize-handle:hover,
+  .embed-resize-handle:focus-visible,
+  .embed-resize-handle[data-resizing] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed-resize-handle { transition: none; }
+}

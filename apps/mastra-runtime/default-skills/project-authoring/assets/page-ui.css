@@ -1,0 +1,264 @@
+/* Page UI • shared tokens and primitives. One accent per project. */
+.pui {
+  --brand: #1f8055;
+  --on-brand: #fff;
+  --ink: #202f3d;
+  --sub: #5b6a79;
+  --line: #e1e6eb;
+  --quiet: #f1f4f6;
+  --sheet: #fff;
+  --tone: color-mix(in srgb, var(--brand) 83%, #061a28);
+  --tint: color-mix(in srgb, var(--brand) 9%, white);
+  --soft: color-mix(in srgb, var(--brand) 23%, white);
+  --mid: color-mix(in srgb, var(--brand) 57%, white);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.012em;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-page-accent="orange"] .pui { --brand:#f0862f; --tone:#994705; --on-brand:#1c2834 }
+html[data-page-accent="gold"] .pui { --brand:#f2b63b; --tone:#815700; --on-brand:#202f3d }
+html[data-page-accent="azure"] .pui { --brand:#3a8fe0; --tone:#195f9a; --on-brand:#071828 }
+.pui, .pui *, .pui *:before, .pui *:after { box-sizing:border-box }
+.pui [hidden] { display:none!important }
+.pui :is(h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote) { margin:0 }
+.pui :is(h1,h2,h3,h4,strong,b,th) { font-weight:600 }
+.pui h1 { font-size:2.2em; letter-spacing:-.046em; line-height:1.12 }
+.pui h2 { font-size:1.34em; letter-spacing:-.035em; line-height:1.2 }
+.pui h3 { font-size:1.09em; line-height:1.35; letter-spacing:-.023em }
+.pui :is(small,.small) { font-size:.875em }
+.pui :is(small,.sub) { color:var(--sub) }
+.pui .tone { color:var(--tone) }
+.pui .big { font-size:2.23em; line-height:1.1; letter-spacing:-.048em; font-weight:620 }
+.pui .icon { display:inline-block; width:1.2em; height:1.2em; flex:none; stroke:currentColor; fill:none; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle }
+.pui .row, .pui .between, .pui .stack { display:flex; gap:.65em; align-items:center }
+.pui .between { justify-content:space-between }
+.pui .stack { flex-direction:column; align-items:stretch }
+.pui .wrap { flex-wrap:wrap }
+.pui .tight { gap:.36em }
+.pui .grow { flex:1; min-width:0 }
+.pui .card, .pui .paper, .pui dialog {
+  color-scheme:light; color:var(--ink); background:var(--sheet);
+  border:1px solid var(--line); border-radius:1em; padding:1.28em;
+  box-shadow:0 1px 2px #1c354407; min-width:0;
+}
+.pui :is(button,select,input,textarea) { font:inherit; letter-spacing:inherit; color:inherit; margin:0 }
+.pui :is(button,select,input[type=checkbox],input[type=radio],input[type=range],label:has(input),summary) { cursor:pointer; touch-action:manipulation }
+.pui button {
+  display:inline-flex; justify-content:center; align-items:center; gap:.46em;
+  font-size:.93em; line-height:1.25; white-space:nowrap; font-weight:540;
+  background:transparent; border:1px solid transparent; min-height:2.52em;
+  padding:0 .88em; border-radius:.62em; transition:background .16s, box-shadow .16s, transform .16s;
+}
+.pui button:is(:hover,:focus-visible) { background:var(--quiet) }
+.pui button:active:not(:disabled) { transform:translateY(1px) }
+.pui button:disabled { cursor:default; opacity:.43 }
+.pui :focus-visible { outline:2px solid var(--tone); outline-offset:2px }
+.pui .primary, .pui .primary:hover { background:var(--brand); color:var(--on-brand) }
+.pui .primary:hover { box-shadow:inset 0 0 0 3em #18253211 }
+.pui .secondary { background:var(--quiet) }
+.pui .secondary:hover { background:var(--line) }
+.pui .outline, .pui .field {
+  border:1px solid #d8dfe6; background:white; box-shadow:0 1px 2px #18324708;
+}
+.pui .square { padding:0; width:2.52em; flex:none }
+.pui .compact { font-size:.88em; min-height:2.18em; padding:0 .62em }
+.pui .link { min-height:0; padding:0; color:var(--tone); font-weight:580 }
+.pui .link:hover { text-decoration:underline; text-underline-offset:.22em; background:transparent }
+.pui .seg { display:inline-flex; gap:.18em; align-items:center; padding:.22em; background:var(--quiet); border-radius:.71em }
+.pui .seg button { min-height:2.1em; font-size:.89em; color:var(--sub); border-radius:.52em; padding:0 .78em }
+.pui .seg button:has(>.icon:only-child) { padding:0 .54em }
+.pui .seg button[aria-pressed=true] { background:white; color:var(--ink); box-shadow:0 1px 3px #162b4321,0 0 0 1px #162b4306 }
+.pui .seg button:hover { color:var(--ink) }
+.pui .badge { display:inline-flex; align-items:center; justify-content:center; gap:.36em; font-size:.82em; line-height:1.75; padding:0 .62em; border-radius:.55em; font-weight:550; white-space:nowrap; color:var(--sub); background:var(--quiet) }
+.pui .badge.accent, .pui .tinted { background:var(--tint); color:var(--tone) }
+.pui .badge.outline { border:1px solid var(--line); background:white; box-shadow:none }
+.pui .dot { width:.63em; aspect-ratio:1; display:inline-block; border-radius:50%; background:var(--brand); flex:none }
+.pui .avatar { display:grid; place-items:center; width:2.5em; aspect-ratio:1; font-size:.78em; font-weight:600; letter-spacing:-.03em; background:var(--quiet); color:var(--ink); border:2px solid white; border-radius:50% }
+.pui .avatar:nth-child(2n) { background:var(--soft); color:var(--tone) }
+.pui .avatars { display:flex; padding-left:.4em }
+.pui .avatars .avatar { margin-left:-.54em }
+.pui .field { padding:0 .82em; border-radius:.62em; outline-offset:1px; height:2.55em; font-size:.93em; min-width:0; max-width:100% }
+.pui .search { position:relative; color:var(--sub) }
+.pui .search .field { width:100%; padding-left:2.5em; color:var(--ink) }
+.pui .search .icon { position:absolute; left:.78em; top:50%; transform:translateY(-50%); width:1.08em }
+.pui input { accent-color:var(--brand) }
+.pui input[type=range] { width:100%; display:block; height:1.4em; appearance:none; background:transparent; --track:var(--quiet) }
+.pui input[type=range]::-webkit-slider-runnable-track { background:var(--track); height:.38em; border-radius:1em }
+.pui input[type=range]::-webkit-slider-thumb { appearance:none; width:1.06em; height:1.06em; border:.19em solid var(--brand); background:#fff; border-radius:50%; margin-top:-.34em; box-shadow:0 1px 3px #142f4521 }
+.pui input[type=range]::-moz-range-track { height:.38em; background:var(--track); border-radius:1em }
+.pui input[type=range]::-moz-range-thumb { background:#fff; border:2px solid var(--brand); border-radius:50% }
+.pui .check, .pui .switch { position:relative; appearance:none; display:inline-grid; place-items:center; width:1.22em; height:1.22em; flex:none; border:1.5px solid #b5c1ca; border-radius:.34em; background:white; transition:.18s }
+.pui .check:checked, .pui .switch:checked { background:var(--brand); border-color:var(--brand) }
+.pui .check:checked:after { content:""; width:.38em; height:.69em; border:solid var(--on-brand); border-width:0 1.8px 1.8px 0; transform:translateY(-.065em) rotate(45deg) }
+.pui .switch { width:2.35em; height:1.35em; border-radius:1.4em; background:#c9d1d9; border:0 }
+.pui .switch:after { content:""; background:#fff; width:1.04em; height:1.04em; position:absolute; left:.15em; border-radius:50%; box-shadow:0 1px 3px #22314230; transition:transform .2s }
+.pui .switch:checked:after { transform:translateX(1em) }
+.pui .track { display:block; height:.49em; background:var(--quiet); border-radius:1em; overflow:hidden }
+.pui .track i { display:block; height:100%; border-radius:inherit; background:var(--brand); transition:width .32s ease }
+.pui .note { background:var(--tint); border-radius:.7em; color:var(--tone); display:flex; gap:.74em; align-items:flex-start; line-height:1.55; padding:.88em 1em; font-size:.93em }
+.pui .note>.icon { margin-top:.15em }
+.pui .stepper { display:inline-flex; align-items:center; justify-content:space-between; border:1px solid #d8dfe6; border-radius:.64em; padding:.1em; font-size:.93em; gap:.38em }
+.pui .stepper button { min-height:2em; width:2em; padding:0; font-size:.95em }
+.pui details { border-top:1px solid var(--line); font-size:.94em }
+.pui summary { padding:1em 0; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:.6em; font-weight:560 }
+.pui summary::-webkit-details-marker { display:none }
+.pui summary svg { transition:transform .18s }
+.pui details[open] summary svg { transform:rotate(180deg) }
+.pui details p { color:var(--sub); padding:0 1em 1em 0 }
+.pui .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.pui .updated { animation:pui-enter .23s ease-out }
+@keyframes pui-enter { from { opacity:.36; transform:translateY(3px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) {
+  .pui *, .pui *:before, .pui *:after { animation:none!important; transition:none!important }
+}
+
+.pui table { width:100%; border-collapse:collapse; text-align:right; font-size:.935em }
+.pui th, .pui td { border-bottom:1px solid var(--line); padding:.8em .6em }
+.pui th { background:#f6f8fa; padding-block:.37em; font-weight:500; font-size:.92em; color:var(--sub) }
+.pui :is(th,td):first-child { text-align:left; padding-left:.86em; border-top-left-radius:.54em }
+.pui :is(th,td):last-child { padding-right:.86em; border-top-right-radius:.54em }
+.pui th button { font-size:1em; font-weight:500; min-height:2em; padding:0; gap:.36em }
+.pui th[aria-sort] button { color:var(--tone); font-weight:600 }
+.pui th .icon { width:1em; height:1em }
+.pui tbody tr:hover { background:#f9fafb }
+.pui td:first-child { font-weight:540 }
+.pui td .track { width:4em; height:.45em; display:inline-block; margin-right:.9em; vertical-align:middle }
+
+/* Calendar */
+.pui [data-calendar] { container-type:inline-size; width:100% }
+.pui [data-calendar] .month button { font-size:.84em; border-radius:.68em }
+.pui [data-calendar] .month label { position:relative; display:flex; align-items:center }
+.pui [data-calendar] .month select {
+  font-weight:590; letter-spacing:-.02em; background:none; border:none; appearance:none;
+  padding:.32em 1.36em .32em .4em; border-radius:.42em; text-align:center;
+}
+.pui [data-calendar] .month select:hover { background:var(--quiet) }
+.pui [data-calendar] .month label svg { position:absolute; inset-inline-end:.27em; width:.94em; pointer-events:none; color:var(--sub) }
+.pui [data-calendar] .date-grid { table-layout:fixed; border-collapse:separate; border-spacing:0 .21em; margin:-.5em 0; font-size:1em }
+.pui [data-calendar] .date-grid tr, .pui [data-calendar] .date-grid th, .pui [data-calendar] .date-grid td { padding:0; text-align:center; background:none; border:none; border-radius:0; font-weight:450 }
+.pui [data-calendar] .date-grid th { height:2.32em; font-size:.84em }
+.pui [data-calendar] .date-grid button {
+  position:relative; padding:0; min-height:0; height:var(--cell-size); width:100%;
+  font-weight:475; border:0; border-radius:.6em;
+}
+.pui [data-calendar] .date-grid button:focus-visible { z-index:1; outline-offset:-2px; box-shadow:inset 0 0 0 3px var(--sheet) }
+.pui [data-calendar] .date-grid button.outside { color:#8895a1 }
+.pui [data-calendar] .date-grid button[aria-current=date]:after { content:""; width:.32em; height:.32em; position:absolute; bottom:.3em; background:currentColor; border-radius:50% }
+.pui [data-calendar] .date-grid .range { background:var(--tint) }
+.pui [data-calendar] .date-grid .range:first-child, .pui [data-calendar] .date-grid .start { border-start-start-radius:.6em; border-end-start-radius:.6em }
+.pui [data-calendar] .date-grid .range:last-child, .pui [data-calendar] .date-grid .end { border-start-end-radius:.6em; border-end-end-radius:.6em }
+.pui [data-calendar] .date-grid .range button { color:var(--tone) }
+.pui [data-calendar] .date-grid .range button:hover { background:var(--soft) }
+.pui [data-calendar] .date-grid button.selected { font-weight:600; color:var(--on-brand); background:var(--brand) }
+.pui [data-calendar] .presets { flex-wrap:wrap; gap:.5em; margin-top:auto }
+.pui [data-calendar] .presets button { min-height:2.32em; font-size:.87em }
+.pui .local-time { margin-left:auto; color:var(--sub) }
+.pui .local-time .field { font-size:1em; color:var(--ink); height:2.36em; padding-inline:.5em }
+.pui [data-calendar] .date-result { border-top:1px solid var(--line); padding-top:1em; font-size:.94em; font-weight:560 }
+.pui [data-calendar] .date-result .icon { color:var(--tone) }
+.pui .duration { font-size:.91em }
+@container (max-width:260px) {
+  .pui [data-calendar] .presets { gap:.32em }
+  .pui [data-calendar] .presets button { font-size:.8em }
+  .pui [data-calendar] .date-result { font-size:.86em }
+  .pui [data-calendar] .month select { font-size:.92em }
+}
+
+/* Copy examples remain selectable when the host blocks clipboard writes. */
+.pui .snippet { padding:0; overflow:hidden }
+.pui .snippet-tools { padding:.82em 1em; gap:.7em; flex-wrap:wrap; border-bottom:1px solid var(--line) }
+.pui .snippet-actions { margin-left:auto; gap:.4em }
+.pui .snippet .field { max-width:100%; font-weight:530 }
+.pui .snippet .primary { min-width:6.8em }
+.pui .snippet .primary[data-copied] { color:var(--tone); background:var(--tint) }
+.pui .snippet .square[aria-pressed=true] { color:var(--tone); background:var(--tint) }
+.pui .snippet pre {
+  color:var(--ink); background:#fafbfc; font:13px/1.72 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  margin:0; padding:1.14em 1.2em; overflow:auto; max-height:26em; tab-size:2;
+  letter-spacing:0; counter-reset:line; white-space:pre; border:0;
+}
+.pui .snippet pre:focus-visible { outline-offset:-3px }
+.pui .snippet pre.wrapped { white-space:pre-wrap; overflow-wrap:anywhere }
+.pui .snippet code { display:block; font:inherit; color:inherit; background:none; padding:0 0 0 3.25em; white-space:inherit; user-select:text }
+.pui .snippet .line-number { display:inline-block; user-select:none; width:0; vertical-align:top }
+.pui .snippet .line-number:before { counter-increment:line; content:counter(line); display:block; margin-left:-3.45em; width:2em; text-align:right; color:#738292; font-size:.93em }
+.pui .snippet .literal { color:var(--tone) }
+.pui .snippet .keyword { font-weight:650 }
+.pui .snippet .manual { padding:.75em 1.18em; margin:0; font-size:.9em; color:var(--tone); background:var(--tint) }
+.pui .snippet .manual:empty { display:none }
+@media (max-width:520px) {
+  .pui .snippet pre { font-size:12px; padding-inline:.7em }
+  .pui .snippet-tools { padding:.7em }
+  .pui .snippet .seg button { padding-inline:.64em }
+  .pui .snippet-actions { font-size:.95em }
+}
+
+
+section.pui[data-sheet] {
+  font-size:18px; line-height:1.43; color:var(--ink); padding:10mm;
+  display:flex; flex-direction:column; gap:1em; color-scheme:light;
+}
+section.pui[data-sheet][hidden]{display:none}
+.pui > * { flex-shrink:0; min-width:0 }
+.pui > header, .pui > footer { display:flex; align-items:center; justify-content:space-between; gap:1em; font-size:.94em; color:var(--sub) }
+.pui > header { padding-bottom:1em; border-bottom:1px solid var(--line) }
+.pui > header strong { font-size:1.25em; letter-spacing:-.032em; color:var(--ink) }
+.pui > footer { padding-top:1em; margin-top:auto; border-top:1px solid var(--line) }
+.pui a { color:var(--tone); text-underline-offset:.16em }
+.pui .pair, .pui .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em }
+.pui .metrics { grid-template-columns:repeat(auto-fit,minmax(8em,1fr)); padding-block:.45em }
+.pui .metrics>*+* { border-inline-start:1px solid var(--line); padding-inline-start:1.3em }
+.pui .metrics strong { display:block; font-size:2em; line-height:1.2; letter-spacing:-.044em }
+.pui .card:not(.snippet) { padding:1em }
+.pui [data-calendar] { gap:.75em; --cell-size:2.26em }
+.pui [data-calendar] .seg button { flex:1 }
+.pui [data-calendar] .month select { appearance:auto; padding-inline:.4em }
+.pui [data-calendar] .month button { font-size:.95em }
+.pui [data-calendar] .date-grid button { font-size:.95em }
+.pui [data-chart] output { font-size:1.15em; font-weight:600; letter-spacing:-.03em }
+.pui [data-checklist] label { display:flex; align-items:center; gap:.8em; padding:.65em 0; border-bottom:1px solid var(--line) }
+.pui [data-checklist] input:checked + span { color:var(--sub); text-decoration:line-through }
+.pui .trace details { border:none; position:relative }
+.pui .trace summary { padding-block:.77em; gap:.85em; justify-content:flex-start }
+.pui .trace summary:before { content:"✓"; display:grid; place-items:center; width:1.45em; height:1.45em; border:1px solid currentColor; border-radius:50%; color:var(--tone); background:var(--tint); flex:none; font-weight:600; font-size:.9em; z-index:1 }
+.pui .trace details:not(:last-child):before { content:""; position:absolute; inset-inline-start:.64em; top:1.55em; bottom:-1.55em; width:1px; background:var(--line) }
+.pui .trace summary:after { content:""; border-inline-end:1.5px solid; border-bottom:1.5px solid; width:.45em; height:.45em; transform:rotate(-45deg); margin-inline-start:auto; color:var(--sub) }
+.pui .trace details[open] summary:after { transform:rotate(45deg) }
+.pui .trace [data-state=pending] summary { color:var(--sub) }
+.pui .trace [data-state=pending] summary:before { content:""; border-style:dashed; color:var(--sub); background:white }
+.pui .trace [data-state=error] summary:before { content:"!"; color:var(--ink) }
+.pui .trace [data-state=running] summary:before { content:""; border-bottom-color:transparent; animation:pui-turn 1s linear infinite }
+@keyframes pui-turn { to { transform:rotate(360deg) } }
+.pui .trace details>div { margin-inline-start:2.2em; border-radius:.65em; padding:.75em; background:var(--quiet); font-size:.94em; line-height:1.55; overflow-wrap:anywhere }
+.pui .trace [data-state=error]>div { background:var(--tint) }
+.pui [data-plot] { display:flex; align-items:end; gap:0; position:relative; margin-block:.6em }
+.pui [data-plot] button { border:0; flex:1; min-width:0; flex-direction:column; padding:0 0 .32em; font-size:.84em }
+.pui [data-plot] button[aria-pressed=true] { background:var(--tint); color:var(--tone) }
+.pui [data-plot] button span { overflow:hidden; max-width:100%; text-overflow:ellipsis }
+.pui [data-plot] i { width:55%; height:var(--h); background:var(--brand); border-radius:.3em .3em 0 0; transition:height .26s }
+.pui [data-plot] svg { position:absolute; top:0; left:0; width:100%; height:8.4em; pointer-events:none; overflow:visible }
+.pui [data-plot].line i { height:10em; background:none; position:relative }
+.pui [data-plot].line i:after { content:""; position:absolute; left:50%; top:var(--point); transform:translate(-50%,-50%); width:.58em; height:.58em; border-radius:50%; background:white; border:2px solid var(--brand) }
+.pui [data-plot].line button[aria-pressed=true] i:after { background:var(--brand); box-shadow:0 0 0 .24em var(--soft) }
+.pui [data-plot].line { align-items:start }
+.pui [data-chart] output { overflow-wrap:anywhere; min-width:0; font-weight:550 }
+.pui [data-chart] [data-donut] { flex:none; width:8em }
+.pui [data-chart] [data-donut] strong { text-align:center; max-width:5em; overflow-wrap:anywhere }
+.pui [data-chart] button.row { justify-content:flex-start; padding:.24em; white-space:normal; overflow-wrap:anywhere; text-align:left }
+.pui [data-chart] button.row strong { margin-inline-start:auto }
+.pui [data-chart] button.row[aria-pressed=true] { background:var(--tint) }
+.pui [data-chart] ul:has(>li[hidden]) { display:none }
+.pui [data-donut] { display:grid; place-items:center; width:10em; margin-inline:auto }
+.pui [data-donut]>* { grid-area:1/1 }
+.pui [data-donut] svg { transform:rotate(-90deg); width:100% }
+.pui [data-table-tools] th[aria-sort=ascending] button:after { content:"↑" }
+.pui [data-table-tools] th[aria-sort=descending] button:after { content:"↓" }
+.pui .snippet pre { font-size:.88em }
+.pui .snippet .snippet-tools { padding:.56em .85em }
+.pui dialog::backdrop { background:#15253555 }
+@media print {
+  .pui * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .pui .snippet-actions, .pui [data-screen] { display:none }
+  .pui .snippet pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:none }
+}

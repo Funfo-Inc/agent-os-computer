@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" fill="none">
+  <defs>
+    <linearGradient id="base" x1="180" y1="83" x2="180" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9b9fa5"/>
+      <stop offset=".3" stop-color="#c5c8cc"/>
+      <stop offset=".82" stop-color="#e3e5e7"/>
+      <stop offset="1" stop-color="#f4f5f6"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="18" y1="116" x2="342" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#898e95"/>
+      <stop offset=".12" stop-color="#c3c7cb"/>
+      <stop offset=".46" stop-color="#e3e5e8"/>
+      <stop offset=".8" stop-color="#b7bcc2"/>
+      <stop offset="1" stop-color="#777d85"/>
+    </linearGradient>
+    <linearGradient id="support" x1="109" y1="50" x2="251" y2="50" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b9098"/>
+      <stop offset=".025" stop-color="#e8eaed"/>
+      <stop offset=".08" stop-color="#c4c8ce"/>
+      <stop offset=".48" stop-color="#d6d9de"/>
+      <stop offset=".84" stop-color="#bbc0c7"/>
+      <stop offset=".97" stop-color="#949aa3"/>
+      <stop offset="1" stop-color="#e4e7eb"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="180" y1="0" x2="180" y2="111" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171b22" stop-opacity=".7"/>
+      <stop offset=".25" stop-color="#353a43" stop-opacity=".32"/>
+      <stop offset=".58" stop-color="#5f6670" stop-opacity="0"/>
+      <stop offset=".77" stop-color="#fff" stop-opacity=".14"/>
+      <stop offset=".91" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#232832" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#232832" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="contact">
+      <stop stop-color="#252a33" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#252a33" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Broad cast shadow and a tight contact shadow anchor the foot. -->
+  <ellipse cx="180" cy="124" rx="180" ry="16" fill="url(#shadow)"/>
+  <ellipse cx="180" cy="121" rx="157" ry="4" fill="url(#contact)"/>
+  <!-- The shallow plate has a visible top plane and a separate front edge. -->
+  <path d="M77 85H283Q288 85 292 88L339 110Q342 112 342 115V117Q342 121 336 121H24Q18 121 18 117V115Q18 112 21 110L68 88Q72 85 77 85Z" fill="url(#edge)"/>
+  <path d="M77 83H283Q288 83 292 86L339 109Q345 114 336 116H24Q15 114 21 109L68 86Q72 83 77 83Z" fill="url(#base)"/>
+  <path d="M24 116H336" stroke="#fff" stroke-opacity=".75"/>
+  <!-- The upright rolls forward into the plate instead of ending at a seam. -->
+  <path d="M126 0H234L239 66C240 80 243 88 249 96C252 101 253 105 251 108C231 112 129 112 109 108C107 105 108 101 111 96C117 88 120 80 121 66Z" fill="url(#support)"/>
+  <path d="M126 0H234L239 66C240 80 243 88 249 96C252 101 253 105 251 108C231 112 129 112 109 108C107 105 108 101 111 96C117 88 120 80 121 66Z" fill="url(#curve)"/>
+  <path d="M126 1L121 66C120 80 117 88 111 96C108 101 107 105 109 108" stroke="#f5f6f8" stroke-opacity=".5"/>
+  <path d="M234 1L239 66C240 80 243 88 249 96C252 101 253 105 251 108" stroke="#6e7682" stroke-opacity=".3"/>
+</svg>

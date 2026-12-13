@@ -1,0 +1,138 @@
+<!-- Source layouts for scripts/create_deck.py. Edit the generated deck for each brief. -->
+<style>
+.slide{border-radius:4px}
+.slide{position:relative;width:100%;height:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;font-family:Manrope,var(--cjk-sans,Arial),sans-serif;font-weight:500;isolation:isolate}
+.slide *{margin:0}
+.slide h1,.slide h2,.slide h3{font-weight:500}
+.slide .meta{font-size:1.2cqw;letter-spacing:.13em;text-transform:uppercase;line-height:1.5}
+.slide .folio{position:absolute;bottom:4.3%;right:4.5%;font-size:1.25cqw}
+.slide p{font-size:2cqw;line-height:1.45}
+.slide .fine{font-size:1.25cqw;line-height:1.5}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide strong{font-weight:750}
+.slide .top{position:absolute;top:6.8%;left:5%;right:5%}
+.slide .bottom{position:absolute;left:5%;bottom:6.8%}
+.slide .rule{border-top:1px solid currentColor;opacity:.3}
+.slide svg{width:100%;height:100%;overflow:visible;font-family:Manrope,var(--cjk-sans,Arial),sans-serif}
+.slide .chart-wrap{position:absolute}
+.slide em{font-weight:400}
+.slide .decision-list{list-style:none}
+.slide .decision-list li{display:grid;align-items:baseline;border-top:1px solid;grid-template-columns:10% 1fr;gap:3%;padding:3% 0}
+.slide .decision-list span{font-size:1.4cqw}
+.slide .decision-list h3{font-size:2.8cqw;line-height:1.2}
+.slide .decision-list p{font-size:1.5cqw;margin-top:2%}
+.editorial{background:#f2eee6;color:#252720;--accent:#a4422b}
+.editorial h1,.editorial h2,.editorial .number,.editorial .decision-list h3{font-family:"Instrument Serif",var(--cjk-serif,Georgia),serif;font-weight:400}
+.editorial .meta{color:#5e6256}
+.editorial .cover-photo{position:absolute;top:14%;right:5%;width:33%;height:72%;object-position:55% 60%}
+.editorial.cover h1{position:absolute;top:25%;left:5%;font-size:9.5cqw;line-height:.9;letter-spacing:-.025em;width:58%}
+.editorial.cover em{color:var(--accent)}
+.editorial.cover .bottom{bottom:12%;width:53%}
+.editorial.cover .photo-label{position:absolute;right:5%;bottom:7.5%;width:33%;font-size:1.1cqw}
+.editorial.results{background:#a4422b;color:#fcf4e8}
+.editorial.results .meta{color:#fcf4e8}
+.editorial.results h2{position:absolute;left:5%;top:18%;font-size:5.5cqw;line-height:1.05}
+.editorial.results .hero-number{position:absolute;left:4.3%;top:37%;font-family:"Instrument Serif",var(--cjk-serif,Georgia),serif;font-size:24cqw;line-height:.9;letter-spacing:-.055em}
+.editorial.results .hero-number small{font-size:11cqw;letter-spacing:-.02em}
+.editorial.results .hero-caption{position:absolute;left:5%;bottom:9%;font-size:1.7cqw}
+.editorial.results .side-stats{position:absolute;left:64%;right:6%;top:29%}
+.editorial.results .side-stats>div{border-top:1px solid #f5e8d866;padding:5% 0 10%}
+.editorial.results .side-stats b{display:block;font-family:"Instrument Serif",var(--cjk-serif,Georgia),serif;font-size:8cqw;font-weight:400;line-height:1.1}
+.editorial.results .side-stats p{font-size:1.7cqw}
+.editorial.data h2{position:absolute;top:18%;left:5%;font-size:5cqw;line-height:1.02;width:36%}
+.editorial.data .annotation{position:absolute;left:5%;top:51%;width:28%}
+.editorial.data .annotation b{font-family:"Instrument Serif",var(--cjk-serif,Georgia),serif;font-size:9cqw;font-weight:400;color:var(--accent);line-height:1}
+.editorial.data .annotation p{font-size:1.7cqw;margin-top:8%}
+.editorial.data .chart-wrap{left:41%;right:5%;top:22%;bottom:13%}
+.editorial.decisions{background:#283c33;color:#f2eee6}
+.editorial.decisions .meta{color:#c4cdbf}
+.editorial.decisions h2{position:absolute;left:5%;top:24%;width:37%;font-size:7.4cqw;line-height:.94}
+.editorial.decisions em{color:#c4d6a4}
+.editorial.decisions .decision-list{position:absolute;left:50%;right:5%;top:24%}
+.editorial.decisions .decision-list li{border-color:#bdc6b44d;padding:7% 0}
+.editorial.decisions .decision-list h3{font-size:3.7cqw}
+.editorial.decisions .decision-list p{color:#d6dfd2;font-size:1.5cqw}
+
+.signal{background:#e8ff79;color:#151714;--accent:#244ce5}
+.signal h1,.signal h2,.signal .big,.signal .decision-list h3{font-family:"Barlow Condensed",var(--cjk-sans,'Arial Narrow'),Impact,sans-serif;font-weight:700;letter-spacing:-.035em}
+.signal .meta{font-weight:750}
+.signal.cover h1{position:absolute;top:17%;left:4.5%;font-size:15.7cqw;line-height:.83;letter-spacing:-.035em;z-index:2}
+.signal.cover .year{position:absolute;right:5%;bottom:18%;font-family:"Barlow Condensed",var(--cjk-sans,Impact),sans-serif;font-size:31cqw;color:#244ce5;line-height:.7;letter-spacing:-.06em}
+.signal.cover .bottom{font-size:1.6cqw;width:48%;bottom:7%}
+.signal.cover .top{display:flex;justify-content:space-between}
+.signal.results{background:#244ce5;color:#f2f0e7}
+.signal.results h2{position:absolute;left:5%;top:16%;font-size:7.5cqw;line-height:.95;width:75%;text-transform:uppercase}
+.signal.results .metrics{position:absolute;left:5%;right:5%;top:43%;display:grid;grid-template-columns:1.1fr 1.1fr .75fr;gap:5%}
+.signal.results .metrics>div{border-top:2px solid #f1f5df88;padding-top:5%}
+.signal.results .big{font-size:15cqw;line-height:1.2;color:#e8ff79;white-space:nowrap}
+.signal.results .big small{font-size:6cqw}
+.signal.results .metrics p{font-size:1.8cqw;line-height:1.4}
+.signal.data{background:#f2f0e7}
+.signal.data h2{position:absolute;left:5%;top:16%;font-size:7.4cqw;line-height:.9;width:38%;text-transform:uppercase}
+.signal.data .growth{position:absolute;left:5%;bottom:15%;color:#244ce5;font-family:"Barlow Condensed",var(--cjk-sans,Impact),sans-serif;font-size:14cqw;line-height:.9;letter-spacing:-.045em}
+.signal.data .growth small{display:block;font-size:1.5cqw;font-family:Manrope,var(--cjk-sans,Arial),sans-serif;letter-spacing:0;margin-top:8%}
+.signal.data .chart-wrap{left:42%;right:5%;top:20%;bottom:12%}
+.signal.decisions{background:#141714;color:#f2f0e7}
+.signal.decisions h2{position:absolute;left:5%;top:21%;font-size:11cqw;line-height:.9;text-transform:uppercase;width:35%;color:#e8ff79}
+.signal.decisions .decision-list{position:absolute;left:48%;right:5%;top:21%}
+.signal.decisions .decision-list li{border-color:#e8ff7966;padding:6% 0}
+.signal.decisions .decision-list h3{font-size:4cqw}
+.signal.decisions .decision-list span{color:#e8ff79}
+.signal.decisions .decision-list p{color:#d5d6cf}
+
+.documentary{background:#101e26;color:#f3f1e8;--accent:#a9d9d3}
+.documentary h1,.documentary h2{font-weight:600;letter-spacing:-.055em}
+.documentary .meta{color:#d5e0df}
+.documentary.cover .photo{position:absolute;inset:0;z-index:-2}
+.documentary.cover .photo img{object-position:center 66%}
+.documentary.cover:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081820c9 0%,#08182099 44%,#08182008 100%)}
+.documentary.cover h1{position:absolute;left:5%;top:28%;font-size:8.3cqw;line-height:1.06;width:75%}
+.documentary.cover .bottom{font-size:1.6cqw;bottom:9%}
+.documentary.cover .top{display:flex;justify-content:space-between}
+.documentary.results h2{position:absolute;left:5%;top:19%;font-size:4.2cqw;line-height:1.1;max-width:60%}
+.documentary.results .primary-stat{position:absolute;left:5%;top:37%}
+.documentary.results .primary-stat b{display:block;font-size:19cqw;letter-spacing:-.08em;line-height:1.2;font-weight:500;color:#a9d9d3}
+.documentary.results .primary-stat small{font-size:8cqw;letter-spacing:-.05em}
+.documentary.results .primary-stat p{font-size:1.7cqw}
+.documentary.results .secondary-stats{position:absolute;left:65%;right:6%;top:34%}
+.documentary.results .secondary-stats>div{border-bottom:1px solid #a9d9d355;padding:8% 0 12%}
+.documentary.results .secondary-stats b{display:block;font-size:6cqw;font-weight:500;letter-spacing:-.04em}
+.documentary.results .secondary-stats p{font-size:1.6cqw}
+.documentary.data{background:#e7eeeb;color:#15262b}
+.documentary.data .meta{color:#425751}
+.documentary.data h2{position:absolute;top:17%;left:5%;font-size:4.8cqw;line-height:1.1;max-width:60%}
+.documentary.data .growth{position:absolute;top:20%;right:5%;font-size:6.9cqw;line-height:.9;color:#235f55;letter-spacing:-.05em}
+.documentary.data .growth small{font-size:1.25cqw;display:block;letter-spacing:0;text-align:right;margin-top:10%}
+.documentary.data .chart-wrap{left:5%;right:5%;top:39%;bottom:12%}
+.documentary.decisions .photo{position:absolute;top:0;bottom:0;left:0;width:38%}
+.documentary.decisions .photo img{object-position:52% 60%}
+.documentary.decisions .top{left:44%}
+.documentary.decisions h2{position:absolute;left:44%;top:18%;font-size:4.7cqw;line-height:1.1}
+.documentary.decisions .decision-list{position:absolute;left:44%;right:5%;top:36%}
+.documentary.decisions .decision-list li{border-color:#a9d9d355;padding:5% 0}
+.documentary.decisions .decision-list h3{font-size:2.5cqw;font-weight:600;letter-spacing:-.03em}
+.documentary.decisions .decision-list p{font-size:1.4cqw;color:#c2d2d2}
+</style>
+<template id="editorial-0"><article class="slide editorial cover" aria-label="Editorial cover: Operations at scale"><div class="top meta">FY26 / Operations review</div><div class="cover-photo"><img src="__IMAGE__" alt="Cover photograph"></div><h1>Operations<br><em>at scale</em></h1><div class="bottom"><p>Lower unit cost.<br>Higher throughput.</p></div><p class="photo-label">Leadership offsite / October 2026</p></article></template>
+
+<template id="editorial-1"><article class="slide editorial results" aria-label="Editorial results: 18 percent lower unit cost"><div class="top meta">The year in three numbers</div><h2>Costs fell.<br>Volume grew.</h2><div class="hero-number">18<small>%</small></div><p class="hero-caption">Lower unit cost after the Q2 vendor switch</p><div class="side-stats"><div><b>2.4×</b><p>Orders per hour<br>during the Osaka peak week</p></div><div><b>0</b><p>Missed SLAs since July</p></div></div><span class="folio">02</span></article></template>
+
+<template id="editorial-2"><article class="slide editorial data" aria-label="Editorial revenue chart"><div class="top meta">Revenue performance</div><h2>Growth in<br>every quarter</h2><div class="annotation"><b>+27%</b><p>FY26 Q4 revenue<br>compared with FY25 Q4</p></div><div class="chart-wrap" data-chart="editorial"></div><p class="bottom fine">Illustrative revenue, ¥ million</p><span class="folio">03</span></article></template>
+
+<template id="editorial-3"><article class="slide editorial decisions" aria-label="Editorial decisions slide"><div class="top meta">The next quarter</div><h2>Three<br><em>decisions</em></h2><ol class="decision-list"><li><span>01</span><div><h3>Hub returns pilot</h3><p>Approve the next test.</p></div></li><li><span>02</span><div><h3>Weekend coverage</h3><p>Fund two additional shifts.</p></div></li><li><span>03</span><div><h3>Scheduler</h3><p>Choose build or buy by November 15.</p></div></li></ol><span class="folio">04</span></article></template>
+
+<template id="signal-0"><article class="slide signal cover" aria-label="Signal cover: Operations at scale"><div class="top meta"><span>FY26 / Operations review</span><span>October 2026</span></div><h1>OPERATIONS<br>AT SCALE</h1><div class="year" aria-hidden="true">26</div><p class="bottom">Lower unit cost. Higher throughput.<br>Leadership offsite</p></article></template>
+
+<template id="signal-1"><article class="slide signal results" aria-label="Signal results slide"><div class="top meta">The year in three numbers</div><h2>Costs fell.<br>Volume grew.</h2><div class="metrics"><div><b class="big">18<small>%</small></b><p>Lower unit cost<br>after the Q2 vendor switch</p></div><div><b class="big">2.4<small>×</small></b><p>Orders per hour<br>Osaka peak week</p></div><div><b class="big">0</b><p>Missed SLAs<br>since July</p></div></div><span class="folio">02</span></article></template>
+
+<template id="signal-2"><article class="slide signal data" aria-label="Signal revenue chart"><div class="top meta">Revenue performance</div><h2>Growth in<br>every<br>quarter</h2><div class="growth">+27%<small>FY26 Q4 vs FY25 Q4</small></div><div class="chart-wrap" data-chart="signal"></div><p class="bottom fine">Illustrative revenue, ¥ million</p><span class="folio">03</span></article></template>
+
+<template id="signal-3"><article class="slide signal decisions" aria-label="Signal decisions slide"><div class="top meta">The next quarter</div><h2>Three<br>decisions</h2><ol class="decision-list"><li><span>01</span><div><h3>HUB RETURNS PILOT</h3><p>Approve the next test.</p></div></li><li><span>02</span><div><h3>WEEKEND COVERAGE</h3><p>Fund two additional shifts.</p></div></li><li><span>03</span><div><h3>SCHEDULER</h3><p>Choose build or buy by November 15.</p></div></li></ol><span class="folio">04</span></article></template>
+
+<template id="documentary-0"><article class="slide documentary cover" aria-label="Documentary cover: Operations at scale"><div class="photo"><img src="__IMAGE__" alt="Cover photograph"></div><div class="top meta"><span>FY26 / Operations review</span><span>October 2026</span></div><h1>Operations<br>at scale</h1><p class="bottom">Lower unit cost. Higher throughput.<br>Leadership offsite</p></article></template>
+
+<template id="documentary-1"><article class="slide documentary results" aria-label="Documentary results slide"><div class="top meta">The year in three numbers</div><h2>Costs fell.<br>Volume grew.</h2><div class="primary-stat"><b>18<small>%</small></b><p>Lower unit cost after the Q2 vendor switch</p></div><div class="secondary-stats"><div><b>2.4×</b><p>Orders per hour, Osaka peak week</p></div><div><b>0</b><p>Missed SLAs since July</p></div></div><span class="folio">02</span></article></template>
+
+<template id="documentary-2"><article class="slide documentary data" aria-label="Documentary revenue chart"><div class="top meta">Revenue performance</div><h2>Growth in every quarter</h2><div class="growth">+27%<small>FY26 Q4 vs FY25 Q4</small></div><div class="chart-wrap" data-chart="documentary"></div><p class="bottom fine">Illustrative revenue, ¥ million</p><span class="folio">03</span></article></template>
+
+<template id="documentary-3"><article class="slide documentary decisions" aria-label="Documentary decisions slide"><div class="photo"><img src="__IMAGE__" alt="Cover photograph"></div><div class="top meta">The next quarter</div><h2>Three decisions</h2><ol class="decision-list"><li><span>01</span><div><h3>Hub returns pilot</h3><p>Approve the next test.</p></div></li><li><span>02</span><div><h3>Weekend coverage</h3><p>Fund two additional shifts.</p></div></li><li><span>03</span><div><h3>Scheduler</h3><p>Choose build or buy by November 15.</p></div></li></ol><span class="folio">04</span></article></template>

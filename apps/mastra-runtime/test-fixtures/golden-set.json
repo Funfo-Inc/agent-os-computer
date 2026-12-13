@@ -1,0 +1,281 @@
+[
+  {
+    "id": "ja-id-01",
+    "query": "税",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["pages/billing.md"],
+    "lane_expectation": "lexical",
+    "notes": "1-char CJK business term. Intl.Segmenter must keep it as a token; raw trigram returns nothing for it. Several invoices also mention 税 — billing.md must still make top-k."
+  },
+  {
+    "id": "ja-id-02",
+    "query": "顧客",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["customers/_schema.md", "pages/onboarding.md"],
+    "lane_expectation": "lexical",
+    "notes": "2-char CJK term. Title of the customers collection — field-weighted BM25 should rank _schema.md (title hit) above body mentions."
+  },
+  {
+    "id": "ja-id-03",
+    "query": "売上",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["pages/meeting-notes-2026-06-12.md"],
+    "lane_expectation": "lexical",
+    "notes": "2-char CJK term; appears only in the meeting-notes body (billing.md says 売掛金, not 売上)."
+  },
+  {
+    "id": "ja-id-04",
+    "query": "残高",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["pages/billing.md", "invoices/inv-2026-0121.md"],
+    "lane_expectation": "lexical",
+    "notes": "2-char CJK term in exactly two docs; both must appear."
+  },
+  {
+    "id": "ja-id-05",
+    "query": "ＡＢＣ商事",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["customers/abc-trading.md", "pages/meeting-notes-2026-06-12.md"],
+    "lane_expectation": "lexical",
+    "notes": "Full-width query. The customer row spells the name half-width (ABC商事); only NFKC normalization at index+query time makes it match. meeting-notes contains the full-width spelling."
+  },
+  {
+    "id": "ja-id-06",
+    "query": "解約",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["pages/refund-policy.md"],
+    "lane_expectation": "lexical",
+    "notes": "2-char CJK term. refund-policy.md uses 解約 throughout; the katakana synonym キャンセル lives in customers/hoshino-ryokan.md (see ja-con-07)."
+  },
+  {
+    "id": "ja-id-07",
+    "query": "さくら食品",
+    "locale": "ja",
+    "quadrant": "identifier",
+    "expect": ["customers/sakura-foods.md", "invoices/inv-2026-0113.md"],
+    "lane_expectation": "lexical",
+    "notes": "Japanese proper noun (company name); the row and its unpaid invoice must both surface."
+  },
+  {
+    "id": "en-id-01",
+    "query": "CUST-0042",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["customers/sakura-foods.md"],
+    "lane_expectation": "lexical",
+    "notes": "Exact customer_id lookup; the value lives only in row frontmatter, so frontmatter values must be an indexed FTS column."
+  },
+  {
+    "id": "en-id-02",
+    "query": "INV-2026-0113",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["invoices/inv-2026-0113.md"],
+    "lane_expectation": "lexical",
+    "notes": "Exact invoice-number lookup. Embeddings are actively bad here (an id one digit off embeds almost identically) — this is the lexical lane's reason to exist."
+  },
+  {
+    "id": "en-id-03",
+    "query": "tanaka@sakura-foods.example.jp",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["customers/sakura-foods.md"],
+    "lane_expectation": "lexical",
+    "notes": "Exact email lookup; appears in frontmatter (contact_email) and body."
+  },
+  {
+    "id": "en-id-04",
+    "query": "suzuki@abc-trading.example.com",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["customers/abc-trading.md"],
+    "lane_expectation": "lexical",
+    "notes": "Exact email lookup; tokenizer must not shred the address beyond recovery."
+  },
+  {
+    "id": "en-id-05",
+    "query": "INV-2026-0128",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["invoices/inv-2026-0128.md"],
+    "lane_expectation": "lexical",
+    "notes": "Draft invoice referenced almost nowhere else (only log.md); the row itself must rank."
+  },
+  {
+    "id": "en-id-06",
+    "query": "42000",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["customers/sakura-foods.md"],
+    "lane_expectation": "lexical",
+    "notes": "Numeric cell value: mrr: 42000 exists only in frontmatter (the invoice body writes 42,000 with a comma) — tests that frontmatter values are indexed verbatim."
+  },
+  {
+    "id": "en-id-07",
+    "query": "sato",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": ["customers/sakura-foods.md"],
+    "lane_expectation": "lexical",
+    "notes": "Select-cell value (owner: sato). The body says 佐藤, not 'sato' — a hit proves frontmatter-column indexing; field weights should put the owning row above customers/_schema.md's options list."
+  },
+  {
+    "id": "ja-con-01",
+    "query": "払い戻しの条件を知りたい",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/refund-policy.md"],
+    "lane_expectation": "semantic",
+    "notes": "JA→JA paraphrase: 払い戻し never appears in the corpus (the doc says 返金). Lexical alone should miss."
+  },
+  {
+    "id": "ja-con-02",
+    "query": "会議の記録",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/meeting-notes-2026-06-12.md"],
+    "lane_expectation": "semantic",
+    "notes": "Kanji↔katakana synonymy: the target doc says ミーティングメモ and never 会議 or 議事録 (会議 appears only in onboarding.md)."
+  },
+  {
+    "id": "ja-con-03",
+    "query": "パスワードの規則",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/security-policy.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale JA query → EN doc. No lexical path can reach this; pure embedding territory."
+  },
+  {
+    "id": "ja-con-04",
+    "query": "二段階認証は必須ですか",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/security-policy.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale JA query → EN doc (two-factor authentication is mandatory)."
+  },
+  {
+    "id": "ja-con-05",
+    "query": "新しい取引先を迎え入れる流れ",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/onboarding.md"],
+    "lane_expectation": "either",
+    "notes": "Paraphrase (取引先≈顧客, 流れ≈手順) but 迎え入れる also appears verbatim in the doc, so a good lexical lane can land it too."
+  },
+  {
+    "id": "ja-con-06",
+    "query": "支払いが遅れている請求書はどれ",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["invoices/inv-2026-0121.md"],
+    "lane_expectation": "either",
+    "notes": "Conceptual filter over rows: the overdue invoice says 支払期日を1か月超過 / 未入金, status: overdue — wording differs from the query."
+  },
+  {
+    "id": "ja-con-07",
+    "query": "解約したいと言っている顧客",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["customers/hoshino-ryokan.md"],
+    "lane_expectation": "semantic",
+    "notes": "Orthographic-variant synonymy: the row says キャンセルを検討したい, never 解約. Lexical hits refund-policy.md instead (acceptable co-retrieval); only semantics finds the customer."
+  },
+  {
+    "id": "ja-con-08",
+    "query": "消費税の計算はどうする",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": ["pages/billing.md"],
+    "lane_expectation": "either",
+    "notes": "消費税 matches lexically; the rest of the phrasing is conceptual. Sanity check that hybrid doesn't drown a good lexical hit."
+  },
+  {
+    "id": "en-con-01",
+    "query": "refund policy for cancellations",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["pages/refund-policy.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale EN query → JA doc (返金ポリシー / 解約). No English tokens in the target."
+  },
+  {
+    "id": "en-con-02",
+    "query": "what are the support desk opening hours",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["pages/support-hours.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale EN query → JA doc (サポート窓口と営業時間). サポート is katakana, invisible to ASCII lexical matching."
+  },
+  {
+    "id": "en-con-03",
+    "query": "password requirements",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["pages/security-policy.md"],
+    "lane_expectation": "either",
+    "notes": "Same-locale conceptual: 'password' matches lexically, 'requirements' does not appear (doc says 'must be at least 12 characters')."
+  },
+  {
+    "id": "en-con-04",
+    "query": "how do we onboard a new client",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["pages/onboarding.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale EN query → JA doc; オンボーディング is the loanword but not an ASCII token. Filename 'onboarding.md' may give a lexical assist if paths are indexed — note which lane actually scores it."
+  },
+  {
+    "id": "en-con-05",
+    "query": "unpaid invoice from Sakura Foods",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["invoices/inv-2026-0113.md"],
+    "lane_expectation": "either",
+    "notes": "Mixed: 'unpaid' matches the status cell; 'Sakura Foods' only exists as romaji inside path/email tokens (sakura-foods). Tests tokenizer treatment of hyphenated identifiers plus cross-locale body."
+  },
+  {
+    "id": "en-con-06",
+    "query": "consumption tax rate",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": ["pages/billing.md"],
+    "lane_expectation": "semantic",
+    "notes": "Cross-locale EN query → JA doc (消費税 / 税率). The '10%'/'8%' select values are lexically reachable but the concept is not."
+  },
+  {
+    "id": "neg-01",
+    "query": "employee stock option plan",
+    "locale": "en",
+    "quadrant": "conceptual",
+    "expect": [],
+    "lane_expectation": "either",
+    "notes": "Negative control: no equity/HR content exists anywhere in the bundle. A lane that returns confident hits here is over-eager."
+  },
+  {
+    "id": "neg-02",
+    "query": "有給休暇の繰越ルール",
+    "locale": "ja",
+    "quadrant": "conceptual",
+    "expect": [],
+    "lane_expectation": "either",
+    "notes": "Negative control (JA): no vacation/HR policy exists. Embedding lanes love to return the nearest policy page — record what surfaces and at what score."
+  },
+  {
+    "id": "neg-03",
+    "query": "CUST-9999",
+    "locale": "en",
+    "quadrant": "identifier",
+    "expect": [],
+    "lane_expectation": "either",
+    "notes": "Negative control: nonexistent id one edit away from real ones. Catches fuzzy/trigram rescue lanes and embedding near-matches (CUST-0042 etc.) firing as false positives."
+  }
+]

@@ -1,0 +1,83 @@
+/* Page images (page-image-layout.ts): a width written on the src, and a line of
+   images laid out as a row. One set of rules for the Page view, its paper/PDF
+   form, slides, a public link and the editor's image row, so a row looks the
+   same wherever it is read. `--page-image-width` comes from the `#width=`. */
+
+.page-image[data-page-image-width] {
+  width: var(--page-image-width);
+  max-width: 100%;
+  height: auto;
+}
+
+.page-image-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* Unsized images share the line equally; a sized one asks for its width and
+   gives way (never grows) when the line is full. */
+.page-image-row > .page-image,
+.page-image-row > .page-image-row-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.page-image-row > .page-image[data-page-image-width],
+.page-image-row > .page-image-row-item[data-page-image-width] {
+  flex: 0 1 var(--page-image-width);
+}
+
+.page-image-row > .page-image {
+  width: auto;
+  height: auto;
+}
+
+.paper-document .page-image-row {
+  margin: 16px 0;
+}
+
+/* ---- The editor's row block ---- */
+
+.page-image-row-item {
+  position: relative;
+}
+
+.page-image-row-item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.page-image-row[data-dropping] {
+  outline: 2px dashed var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Same look as BlockNote's own image resize handles. */
+.page-image-row-handle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 8px;
+  height: 30px;
+  translate: 0 -50%;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 4px;
+  background: black;
+  cursor: ew-resize;
+  touch-action: none;
+  opacity: 0;
+}
+
+.page-image-row-item:hover > .page-image-row-handle,
+.page-image-row-handle:focus-visible,
+.page-image-row-handle[data-active] {
+  opacity: 1;
+}

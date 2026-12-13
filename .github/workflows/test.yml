@@ -1,0 +1,84 @@
+# PR gate for main. Three jobs, all meant to be required by branch protection:
+#   test — unit suite (node:test via tsx); guards the localized default-agent
+#     seed prompts (see AGENTS.md → "Localized default-agent seed prompts").
+#     New `src/**/*.test.ts` files are picked up automatically by the glob.
+#   typecheck — app + runtime tsc, so runtime-only breakage can't merge.
+#   migrations — replays the full supabase/migrations chain + seed on a local
+#     Postgres. The preview→prod pipeline applies these automatically on merge
+#     (docs/plans/ci-preview-prod.md), so a migration that doesn't apply
+#     cleanly must never reach the Supabase GitHub integration.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run tests
+        run: pnpm test
+
+  typecheck:
+    runs-on: ubuntu-latest
+    env:
+      # The full app type graph exceeds Node's default ~2 GB CI heap.
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install runtime dependencies
+        run: npm ci
+        working-directory: apps/mastra-runtime
+      - name: Typecheck app
+        run: npx tsc --noEmit
+      - name: Typecheck runtime
+        run: npx tsc --noEmit -p apps/mastra-runtime/tsconfig.json
+
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # Pinned, not `latest`, for two reasons. `latest` is resolved through the
+      # GitHub releases API on every run, unauthenticated — which rate-limits
+      # and fails the job in seconds, on a PR that touches no migrations. An
+      # explicit version skips that call entirely (setup-cli only queries the
+      # API for the literal string "latest"). It also stops CI silently moving
+      # to a new CLI whose lint or replay behaviour differs from the one
+      # developers run. Keep in lockstep with the `supabase` devDependency in
+      # package.json — `supabase-cli-pin.test.ts` fails if they drift.
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.95.4
+      - name: Start local Postgres
+        run: supabase db start
+      - name: Replay all migrations + seed
+        run: supabase db reset --local
+      - name: Lint schema
+        run: supabase db lint --local
+
+      - name: Test database behavior
+        run: supabase test db

@@ -1,0 +1,64 @@
+.roster {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.agentCard {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 14px;
+  align-content: start;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--background);
+  text-align: left;
+  box-shadow: 0 8px 24px -20px rgb(0 0 0 / .18);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  grid-row: span 2;
+  width: 56px;
+  height: 56px;
+}
+.avatar > svg { display: block; width: 64px; height: 64px; }
+.adminMark { display: block; width: 44px; height: 44px; }
+.scope {
+  align-self: end;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.agentCard h3 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+.agentCard p {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1120px) {
+  .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; }
+  .agentCard { grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .avatar { grid-row: auto; width: 64px; height: 64px; margin-bottom: 14px; }
+  .scope { align-self: start; }
+  .agentCard p { margin-top: 10px; }
+}
+@media (max-width: 420px) {
+  .agentCard { padding: 16px; column-gap: 10px; }
+  .agentCard h3 { font-size: 14px; }
+}

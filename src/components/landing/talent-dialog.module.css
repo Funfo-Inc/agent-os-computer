@@ -1,0 +1,62 @@
+.dialog {
+  width: min(560px, calc(100% - 32px));
+  max-width: 560px;
+  border-radius: 24px;
+  background: var(--background);
+}
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.close:hover { color: var(--foreground); background: var(--muted); }
+.close:focus-visible, .footer a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 60px 28px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.identity > div { min-width: 0; }
+.avatar { display: block; width: 56px; height: 56px; flex: 0 0 56px; }
+.category { display: block; color: var(--muted-foreground); font-size: 12px; margin-bottom: 5px; }
+.identity .name { font-size: 23px; font-weight: 650; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.body { padding: 26px 28px; }
+.body h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+.body .description, .setup p { color: var(--muted-foreground); font-size: 14px; line-height: 1.85; margin: 0; }
+.areas { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 20px 0 0; }
+.areas li { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--foreground); background: var(--muted); font-size: 12px; }
+.setup { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.setup p { font-size: 13px; }
+.footer { padding: 0 28px 28px; }
+.footer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 18px;
+  background: linear-gradient(110deg, #469eaa, #4b97d9);
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 480px) {
+  .identity { padding: 28px 50px 22px 20px; gap: 14px; }
+  .identity .name { font-size: 20px; }
+  .body { padding: 22px 20px; }
+  .footer { padding: 0 20px 22px; }
+}

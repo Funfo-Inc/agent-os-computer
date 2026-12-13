@@ -1,0 +1,24 @@
+# gitleaks config for the secret scan (.github/workflows/secret-scan.yml).
+#
+# Extends the stock ruleset: every default rule still applies. The one
+# carve-out below exists because two of gitleaks' rules are heuristics rather
+# than provider signatures, and test files are where heuristics misfire.
+
+[extend]
+useDefault = true
+
+# `generic-api-key` fires on any high-entropy string near a key-ish name, and
+# `curl-auth-header` on anything shaped like an auth header in a command line.
+# Both describe what a credential looks like, not what any issuer emits, so a
+# test of "this is how people paste a key" or "reject a pasted curl command"
+# trips them by construction: a key normalizer can't be tested without
+# key-shaped literals.
+#
+# Scoped narrowly, on two axes: only in test files, and only for these two
+# heuristic rules. Every signature-based rule (AWS, GitHub tokens, Stripe,
+# Slack, private keys, …) still applies there, because a string in a real
+# issuer's format is a genuine leak even in a test file.
+[[allowlists]]
+description = "Key-shaped fixtures in unit tests are not credentials"
+targetRules = ["generic-api-key", "curl-auth-header"]
+paths = ['''\.test\.(ts|tsx|js|mts)$''']

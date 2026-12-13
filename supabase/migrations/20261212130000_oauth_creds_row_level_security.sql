@@ -1,0 +1,13 @@
+-- `tenant_llm_oauth_creds` holds every stored sign-in (encrypted tokens, the
+-- account's email, pairing codes). The migration that made it never turned
+-- row level security on, and `anon` and `authenticated` hold SELECT on tables
+-- in `public`, so on a database built from these files the browser's key
+-- could read the whole table.
+--
+-- Agent OS Cloud was never open this way: its project turns row level
+-- security on for every new table by itself, so there this changes nothing.
+-- The Mac app, a local stack and any other database made from the files had
+-- the gap. The app reads the table with the service role only, which row
+-- level security does not apply to, and no policy is added: nothing else may
+-- read it.
+alter table public.tenant_llm_oauth_creds enable row level security;

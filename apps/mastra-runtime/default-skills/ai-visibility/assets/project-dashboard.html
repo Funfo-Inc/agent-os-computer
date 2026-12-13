@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="__LOCALE__">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Visibility Ivy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 12px;
+      color: CanvasText;
+      background: Canvas;
+    }
+    header,
+    #cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header {
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    select {
+      font: inherit;
+      padding: 5px;
+      max-width: 100%;
+    }
+    article {
+      flex: 1 1 140px;
+      padding: 13px;
+      border: 1px solid #8886;
+      border-radius: 10px;
+    }
+    strong {
+      display: block;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+    small,
+    #status {
+      color: GrayText;
+    }
+    .scroll {
+      width: 100%;
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      text-align: start;
+      vertical-align: top;
+      padding: 7px;
+      border-bottom: 1px solid #8884;
+    }
+    th {
+      font-size: 0.88rem;
+    }
+    td:first-child {
+      min-width: 12em;
+    }
+    h2 {
+      font-size: 1rem;
+      margin: 1.2rem 0 0.4rem;
+    }
+    svg {
+      width: 100%;
+      height: 76px;
+    }
+  </style>
+  <header>
+    <select id="plan"></select
+    ><select id="period"></select>
+  </header>
+  <section id="cards"></section>
+  <p id="status" role="status"></p>
+  <select id="benchmark-scope" hidden></select>
+  <section class="scroll" id="benchmark"></section>
+  <section class="scroll" id="opportunities"></section>
+  <section id="trend"></section>
+  <section class="scroll" id="breakdown"></section>
+  <script>
+    "use strict";
+    const words = {
+      en: [
+        "Tracking plan",
+        "Last 7 days",
+        "Last 28 days",
+        "All time",
+        "Brand mention rate",
+        "Domain citation rate",
+        "First mention rate",
+        "Average mention position",
+        "reviewed answers",
+        "awaiting review",
+        "unavailable or pending",
+        "Prompt",
+        "Engine",
+        "Answers",
+        "Mentions",
+        "Citations",
+        "First",
+        "Avg. position",
+        "Mentions by day",
+        "By prompt and engine",
+        "No measurements in this period.",
+        "ranked mentions",
+        "Could not read Project data",
+      ],
+      ja: [
+        "計測プラン",
+        "直近7日",
+        "直近28日",
+        "全期間",
+        "ブランド言及率",
+        "ドメイン引用率",
+        "最初に言及された割合",
+        "平均言及順位",
+        "確認済みの回答",
+        "確認待ち",
+        "取得失敗または保留",
+        "質問",
+        "エンジン",
+        "回答",
+        "言及",
+        "引用",
+        "1位",
+        "平均順位",
+        "日ごとの言及率",
+        "質問・エンジン別",
+        "この期間の計測はありません。",
+        "順位を確認した言及",
+        "プロジェクトのデータを読み込めませんでした",
+      ],
+      "zh-CN": [
+        "跟踪方案",
+        "近 7 天",
+        "近 28 天",
+        "全部时间",
+        "品牌提及率",
+        "域名引用率",
+        "首位提及率",
+        "平均提及排名",
+        "已审核回答",
+        "待审核",
+        "未取得或待处理",
+        "问题",
+        "引擎",
+        "回答",
+        "提及",
+        "引用",
+        "首位",
+        "平均排名",
+        "每日提及率",
+        "按问题与引擎",
+        "该时段没有采集记录。",
+        "有排名的提及",
+        "无法读取项目数据",
+      ],
+    };
+    const [
+      planLabel,
+      week,
+      month,
+      allTime,
+      mentionLabel,
+      citationLabel,
+      firstLabel,
+      rankLabel,
+      reviewedLabel,
+      awaitingLabel,
+      missingLabel,
+      promptLabel,
+      engineLabel,
+      answersLabel,
+      mentionsLabel,
+      citationsLabel,
+      firstColumn,
+      rankColumn,
+      trendTitle,
+      breakdownTitle,
+      emptyMessage,
+      rankedLabel,
+      errorMessage,
+    ] = words[document.documentElement.lang] || words.en;
+    const labels =
+      {
+        en: {
+          all: "All tracked questions and engines",
+          compare: "Your brand and competitors",
+          brand: "Brand",
+          gaps: "Content priorities",
+          priority: "Priority",
+          affected: "Affected answers",
+          reason: "Evidence",
+          sample: "Read answer and sources",
+          high: "High",
+          medium: "Medium",
+          low: "Low",
+          verify: "Verify",
+          absent: "Brand absent",
+          uncited: "Other sites cited, yours absent",
+          outranked: "Competitor mentioned earlier",
+          rival_cited: "Competitor site cited, yours absent",
+          clear: "No gaps observed in reviewed answers.",
+        },
+        ja: {
+          all: "すべての質問・エンジン",
+          compare: "自社と競合の比較",
+          brand: "ブランド",
+          gaps: "コンテンツ改善の優先順位",
+          priority: "優先度",
+          affected: "該当回答",
+          reason: "根拠",
+          sample: "回答と引用元を読む",
+          high: "高",
+          medium: "中",
+          low: "低",
+          verify: "要再計測",
+          absent: "自社への言及なし",
+          uncited: "他サイトのみ引用",
+          outranked: "競合を先に紹介",
+          rival_cited: "競合サイトを引用し自社サイトは未引用",
+          clear: "確認済みの回答に該当する差はありません。",
+        },
+        "zh-CN": {
+          all: "全部问题和引擎",
+          compare: "自家与竞对对比",
+          brand: "品牌",
+          gaps: "优先补哪些内容",
+          priority: "优先级",
+          affected: "受影响的回答",
+          reason: "依据",
+          sample: "查看回答原文和引用来源",
+          high: "高",
+          medium: "中",
+          low: "低",
+          verify: "待复测",
+          absent: "未提及自家品牌",
+          uncited: "引用了其他网站，未引用自家官网",
+          outranked: "竞对排在前面",
+          rival_cited: "引用了竞对官网，未引用自家官网",
+          clear: "已审核回答中未发现上述差距。",
+        },
+      }[document.documentElement.lang] || {};
+    const gapTemplate = "__GAP_QUERY__";
+    const metricLabels = [mentionLabel, citationLabel, firstLabel, rankLabel];
+    const el = (id) => document.getElementById(id);
+    const node = (tag, text) => {
+      const e = document.createElement(tag);
+      e.textContent = text;
+      return e;
+    };
+    const ns = "__NAMESPACE__",
+      pending = new Map();
+    let seq = 0,
+      loading = false,
+      refreshAgain = false,
+      userSelection = false;
+    function query(sql) {
+      return new Promise((resolve, reject) => {
+        const id = "ivy-" + ++seq;
+        const timeout = setTimeout(() => {
+          pending.delete(id);
+          reject(new Error("Query timed out"));
+        }, 20_000);
+        pending.set(id, { resolve, reject, timeout });
+        parent.postMessage({ type: "funfo:embed-query", id, sql }, "*");
+      });
+    }
+    const plan = el("plan"),
+      period = el("period");
+    plan.setAttribute("aria-label", planLabel);
+    period.setAttribute("aria-label", [week, month, allTime].join(" / "));
+    for (const [i, n] of [7, 28, 0].entries()) period.add(new Option([week, month, allTime][i], String(n)));
+    plan.onchange = () => {
+      userSelection = true;
+      refresh();
+    };
+    period.onchange = refresh;
+    function pct(n, d) {
+      return d ? ((100 * n) / d).toFixed(1) + "%" : "—";
+    }
+    function counts(r) {
+      const [attempts, ok, wait, mentions, citations, first, ranked, average] = r.map(Number);
+      return {
+        attempts,
+        ok,
+        wait,
+        mentions,
+        citations,
+        first,
+        ranked,
+        average,
+        rates: [
+          pct(mentions, ok),
+          pct(citations, ok),
+          mentions > ranked ? "—" : pct(first, ok),
+          ranked ? average.toFixed(1) : "—",
+        ],
+      };
+    }
+    const cell = (name) => "json_extract(cells,'$." + name + "')";
+    const done = cell("status") + "='answered'";
+    const aggregates = [
+      "count(*)",
+      "count(*) filter(where " + done + ")",
+      "count(*) filter(where " + cell("status") + "='needs_review')",
+      ...["mentioned", "domain_cited", "position"].map(
+        (k) => "count(*) filter(where " + done + " and " + cell(k) + "=1)",
+      ),
+      "count(" + cell("position") + ") filter(where " + done + ")",
+      "avg(" + cell("position") + ") filter(where " + done + ")",
+    ].join(",");
+    function engineTitle(engine) {
+      return (
+        {
+          "chatgpt-search": "ChatGPT Search",
+          "google-ai-mode": "Google AI Mode",
+          "claude-web-search": "Claude web-search API",
+        }[engine] || engine
+      );
+    }
+    function settingsLabel(settings) {
+      try {
+        const s = JSON.parse(settings);
+        return [
+          s.language_code,
+          s.location_code,
+          s.client?.device,
+          s.client?.os,
+          s.model_name,
+          s.web_search_country_iso_code,
+          s.force_web_search === true ? "force_web_search" : null,
+        ]
+          .filter(Boolean)
+          .join(" · ");
+      } catch {
+        return settings;
+      }
+    }
+    function display(sum, groups, days) {
+      const c = counts(sum),
+        cards = el("cards");
+      cards.replaceChildren();
+      c.rates.forEach((rate, i) => {
+        const card = node("article", metricLabels[i]);
+        card.append(
+          node("strong", rate),
+          node(
+            "small",
+            i === 3 ? c.ranked + " " + rankedLabel : [c.mentions, c.citations, c.first][i] + " / " + c.ok,
+          ),
+        );
+        cards.append(card);
+      });
+      el("status").textContent = c.attempts
+        ? [
+            c.ok + " " + reviewedLabel,
+            c.wait + " " + awaitingLabel,
+            c.attempts - c.ok - c.wait + " " + missingLabel,
+          ].join(" · ")
+        : emptyMessage;
+      const area = el("breakdown");
+      area.replaceChildren();
+      const trend = el("trend");
+      trend.replaceChildren();
+      if (days.length > 1) {
+        const svgNS = "http://www.w3.org/2000/svg",
+          svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 600 76");
+        svg.setAttribute("preserveAspectRatio", "none");
+        const line = document.createElementNS(svgNS, "polyline");
+        const date = (d) => Date.parse(d + "T00:00:00Z"),
+          first = date(days[0][0]),
+          last = date(days.at(-1)[0]);
+        line.setAttribute(
+          "points",
+          days
+            .map(([d, rate]) => 2 + (596 * (date(d) - first)) / (last - first) + "," + (73 - 70 * rate))
+            .join(" "),
+        );
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", "#5579eb");
+        line.setAttribute("stroke-width", "2");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", days.map(([d, r]) => d + " " + pct(r, 1)).join(", "));
+        svg.append(line);
+        trend.append(
+          node("h2", trendTitle),
+          svg,
+          node("small", days[0][0] + " — " + days.at(-1)[0] + " (UTC)"),
+        );
+      }
+      if (!groups.length) return;
+      const table = node("table", ""),
+        head = table.createTHead().insertRow();
+      for (const label of [
+        promptLabel,
+        engineLabel,
+        answersLabel,
+        mentionsLabel,
+        citationsLabel,
+        firstColumn,
+        rankColumn,
+      ])
+        head.append(node("th", label));
+      const body = table.createTBody();
+      for (const [prompt, engine, settings, ...r] of groups) {
+        const m = counts(r),
+          row = body.insertRow();
+        [prompt, engineTitle(engine), m.ok, ...m.rates].forEach((v) => row.append(node("td", v)));
+        const detail = settingsLabel(settings);
+        row.children[1].append(document.createElement("br"), node("small", detail));
+      }
+      area.append(node("h2", breakdownTitle), table);
+    }
+    function makeTable(section, title, columns) {
+      section.replaceChildren(node("h2", title));
+      const table = node("table", ""),
+        head = table.createTHead().insertRow();
+      for (const label of columns) head.append(node("th", label));
+      section.append(table);
+      return table.createTBody();
+    }
+    const comparisonScope = el("benchmark-scope");
+    comparisonScope.setAttribute("aria-label", breakdownTitle);
+    comparisonScope.onchange = refresh;
+    function comparisonFilter(groups) {
+      const selected = comparisonScope.value;
+      comparisonScope.replaceChildren(new Option(labels.all, ""));
+      for (const group of groups) {
+        const [prompt, engine, settings] = group,
+          id = group.at(-1);
+        if (/^[a-f0-9]{24}$/.test(id)) {
+          comparisonScope.add(
+            new Option(
+              [prompt, engineTitle(engine), settingsLabel(settings)].filter(Boolean).join(" · "),
+              id,
+            ),
+          );
+        }
+      }
+      if ([...comparisonScope.options].some((option) => option.value === selected))
+        comparisonScope.value = selected;
+      return comparisonScope.value ? " AND " + cell("prompt_id") + "='" + comparisonScope.value + "'" : "";
+    }
+    function renderBenchmark(rows) {
+      comparisonScope.hidden = !rows.length && !comparisonScope.value;
+      const section = el("benchmark");
+      section.replaceChildren();
+      if (!rows.length) return;
+      const body = makeTable(section, labels.compare, [
+        labels.brand,
+        answersLabel,
+        mentionLabel,
+        citationLabel,
+        firstLabel,
+        rankLabel,
+      ]);
+      for (const [name, own, n, mentions, cited, knownDomains, first, ranked, average] of rows) {
+        const row = body.insertRow();
+        for (const value of [
+          name,
+          n,
+          pct(mentions, n),
+          pct(cited, knownDomains),
+          mentions > ranked ? "—" : pct(first, n),
+          ranked ? Number(average).toFixed(1) : "—",
+        ])
+          row.append(node("td", value));
+        if (own) row.firstElementChild.style.fontWeight = "bold";
+      }
+    }
+    function showEvidence(id) {
+      const details = node("details", "");
+      details.append(node("summary", labels.sample));
+      let loaded = false;
+      details.ontoggle = async () => {
+        if (!details.open || loaded || !/^[a-f0-9]{24}$/.test(id)) return;
+        loaded = true;
+        try {
+          const { rows } = await query(
+            "SELECT " +
+              cell("original_answer") +
+              "," +
+              cell("citations") +
+              " FROM rows WHERE table_id='" +
+              ns +
+              "-runs' AND id='" +
+              id +
+              "'",
+          );
+          if (rows.length) {
+            const [answer, citations] = rows[0];
+            const text = node("p", answer);
+            text.style.whiteSpace = "pre-wrap";
+            details.append(text);
+            for (const url of JSON.parse(citations || "[]")) details.append(node("div", url));
+          }
+        } catch {
+          loaded = false;
+        }
+      };
+      return details;
+    }
+    function renderGaps(result, reviewed) {
+      const section = el("opportunities");
+      section.replaceChildren();
+      if (!result.rows.length) {
+        if (reviewed) section.append(node("h2", labels.gaps), node("p", labels.clear));
+        return;
+      }
+      const body = makeTable(section, labels.gaps, [
+        labels.priority,
+        promptLabel,
+        engineLabel,
+        labels.affected,
+        labels.reason,
+      ]);
+      for (const values of result.rows) {
+        const gap = Object.fromEntries(result.columns.map((key, i) => [key, values[i]])),
+          row = body.insertRow();
+        for (const value of [
+          labels[gap.priority],
+          gap.prompt,
+          engineTitle(gap.engine),
+          gap.affected + " / " + gap.reviewed,
+        ])
+          row.append(node("td", value));
+        const reason = row.insertCell();
+        for (const key of ["absent", "uncited", "outranked", "rival_cited"])
+          if (gap[key]) reason.append(node("div", labels[key] + " · " + gap[key]));
+        reason.append(showEvidence(gap.evidence_run_id));
+      }
+    }
+    async function refresh() {
+      if (loading) {
+        refreshAgain = true;
+        return;
+      }
+      loading = true;
+      try {
+        const result = await query(
+          "SELECT " +
+            cell("revision") +
+            "," +
+            cell("brand") +
+            ",coalesce(max(" +
+            cell("selected_at") +
+            "),max(created_at)) FROM rows WHERE table_id='" +
+            ns +
+            "-prompts' GROUP BY 1,2 ORDER BY 3 DESC LIMIT 200",
+        );
+        const prior = plan.value;
+        plan.replaceChildren();
+        for (const [rev, brand, at] of result.rows)
+          if (/^[a-f0-9]{24}$/.test(rev))
+            plan.add(new Option(brand + " · " + at.slice(0, 10) + " · " + rev.slice(0, 6), rev));
+        if (userSelection && [...plan.options].some((o) => o.value === prior)) plan.value = prior;
+        const filter =
+          " FROM rows WHERE table_id='" +
+          ns +
+          "-runs' AND " +
+          cell("revision") +
+          "='" +
+          plan.value +
+          "'" +
+          (Number(period.value)
+            ? " AND date(" +
+              cell("started_at") +
+              ") >= date('now','-" +
+              (Number(period.value) - 1) +
+              " days')"
+            : "");
+        const [summary, groups, days] = await Promise.all([
+          query("SELECT " + aggregates + filter),
+          query(
+            "SELECT " +
+              [
+                cell("prompt"),
+                cell("engine"),
+                cell("settings"),
+                aggregates,
+                "max(" + cell("prompt_id") + ")",
+              ].join(",") +
+              filter +
+              " GROUP BY 1,2,3 ORDER BY 1,2,3 LIMIT 100",
+          ),
+          query(
+            "SELECT date(" +
+              cell("started_at") +
+              "),avg(" +
+              cell("mentioned") +
+              ")" +
+              filter +
+              " AND " +
+              done +
+              " GROUP BY 1 ORDER BY 1 DESC LIMIT 200",
+          ),
+        ]);
+        const scores = "json_extract(b.value,'$.";
+        const field = (key) => scores + key + "')";
+        const selectedCohort = comparisonFilter(groups.rows);
+        const [benchmark, gaps] = await Promise.all([
+          query(
+            "WITH cohort AS (SELECT cells" +
+              filter +
+              selectedCohort +
+              " AND " +
+              done +
+              " AND json_array_length(" +
+              cell("brand_scores") +
+              ") > 1) SELECT " +
+              [
+                field("name"),
+                field("own"),
+                "count(*)",
+                "sum(" + field("mentioned") + ")",
+                "sum(" + field("domain_cited") + ")",
+                "count(" + field("domain_cited") + ")",
+                "count(*) filter(where " + field("position") + "=1)",
+                "count(" + field("position") + ")",
+                "avg(" + field("position") + ")",
+              ].join(",") +
+              " FROM cohort,json_each(" +
+              cell("brand_scores") +
+              ") b GROUP BY 1,2 ORDER BY 2 DESC,4 DESC,1",
+          ),
+          query(
+            gapTemplate
+              .replaceAll("__NAMESPACE__", ns)
+              .replaceAll("__REVISION__", plan.value)
+              .replaceAll("__DAYS__", String(Number(period.value))),
+          ),
+        ]);
+        display(summary.rows[0], groups.rows, days.rows.reverse());
+        renderBenchmark(benchmark.rows);
+        renderGaps(gaps, Number(summary.rows[0][1]));
+      } catch {
+        el("status").textContent = errorMessage;
+      } finally {
+        loading = false;
+        if (refreshAgain) {
+          refreshAgain = false;
+          void refresh();
+        }
+      }
+    }
+    addEventListener("message", (event) => {
+      if (event.source !== parent || !event.data) return;
+      const m = event.data;
+      if (m.type === "funfo:embed-result" && pending.has(m.id)) {
+        const p = pending.get(m.id);
+        clearTimeout(p.timeout);
+        pending.delete(m.id);
+        if (m.error) p.reject(m.error);
+        else p.resolve(m);
+      } else if (m.type === "funfo:embed-data") {
+        void refresh();
+      }
+    });
+    setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, 60_000);
+    void refresh();
+  </script>
+</html>

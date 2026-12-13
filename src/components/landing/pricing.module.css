@@ -1,0 +1,161 @@
+.plans {
+  display: grid;
+  align-items: stretch;
+  gap: 20px 16px;
+  max-width: 460px;
+  margin: 20px auto 0;
+}
+.currency { max-width: 460px; margin: 32px auto 0; font-size: 12px; text-align: right; color: var(--muted-foreground); }
+.plan {
+  position: relative;
+  min-width: 0;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
+.featured {
+  border-color: color-mix(in oklab, var(--emerald) 45%, var(--border));
+  box-shadow: 0 20px 44px -30px color-mix(in oklab, var(--emerald) 60%, transparent);
+}
+.planHeader h3 { font-size: 15px; font-weight: 600; }
+.planHeader p {
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.planPrice { padding: 24px 0; }
+.alwaysOnPrice {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.alwaysOnPrice strong { color: var(--foreground); font-weight: 600; }
+.planFeatures {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.planNotes {
+  display: grid;
+  gap: 14px 32px;
+  max-width: 460px;
+  margin: 20px auto 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.planNotes > div { display: flex; align-items: flex-start; gap: 10px; }
+.planNotes svg { margin-top: 3px; }
+.planNotes strong { font-weight: 600; margin-inline-end: .65em; color: var(--foreground); }
+.availability, .addOns {
+  max-width: 460px;
+  margin: 24px auto 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
+.availabilityHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.availabilityHeader h3 { font-size: 15px; font-weight: 600; }
+.availabilityHeader p { color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.channelNames { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; font-size: 13px; line-height: 1.9; color: var(--muted-foreground); }
+.channelNames li { white-space: nowrap; }
+.availabilityColumns { display: grid; gap: 24px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.availabilityColumns h4 { font-size: 13px; font-weight: 600; }
+.availabilityColumns p { margin-top: 8px; font-size: 12px; line-height: 1.8; color: var(--muted-foreground); }
+.addOnGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; margin-top: 24px; }
+.addOnGrid > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.addOnGrid dt { font-size: 13px; font-weight: 500; }
+.addOnGrid dd { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.addOnGrid strong { font-size: 24px; line-height: 1.3; letter-spacing: -.03em; }
+.addOnGrid span { font-size: 11px; line-height: 1.6; color: var(--muted-foreground); }
+.storageNote { margin-top: 20px; color: var(--muted-foreground); font-size: 12px; line-height: 1.7; }
+.upgrades { margin-top: 20px; border-top: 1px solid var(--border); }
+.upgrades summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 0; list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; }
+.upgrades summary::-webkit-details-marker { display: none; }
+.upgrades summary:focus-visible { outline: 2px solid var(--azure); outline-offset: 6px; border-radius: 2px; }
+.upgrades[open] summary svg { transform: rotate(180deg); }
+.upgrades > p { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--muted-foreground); }
+.upgradeTable { margin-top: 16px; }
+.upgradeTable table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; text-align: right; }
+.upgradeTable th, .upgradeTable td { padding: 12px 4px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.upgradeTable th { font-weight: 500; }
+.upgradeTable thead { color: var(--muted-foreground); font-size: 11px; }
+.upgradeTable thead th { padding-inline: 0; white-space: nowrap; }
+.upgradeTable th:first-child { text-align: left; }
+.upgradeTable tbody th span { display: block; color: var(--muted-foreground); font-size: 11px; }
+.details {
+  display: grid;
+  gap: 16px;
+  max-width: 460px;
+  margin: 24px auto 0;
+}
+.modelBilling, .openSource {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
+.modelBilling > h3, .openSource h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.modelOptions { display: grid; gap: 24px; margin-top: 24px; }
+.modelOption + .modelOption { padding-top: 24px; border-top: 1px solid var(--border); }
+.detailIcon {
+  display: flex;
+  align-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--foreground);
+}
+.detailIcon > svg { display: block; width: 28px; height: 28px; }
+.optionStatus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.modelOption h4 { margin-top: 14px; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.modelOption p, .openSource p { margin-top: 8px; font-size: 13px; line-height: 1.8; color: var(--muted-foreground); }
+.sourceBody { margin-top: 24px; }
+.openSource p { margin-top: 14px; }
+@media (max-width: 360px) {
+  .addOnGrid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .addOnGrid dd { flex-direction: row; align-items: baseline; gap: 10px; }
+}
+@media (min-width: 1024px) {
+  .currency { max-width: none; }
+  .plans { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  /* Shared content rows keep prices, buttons and dividers aligned in every locale. */
+  .plan { display: grid; grid-row: span 9; grid-template-rows: subgrid; }
+  .planFeatures { grid-row: span 6; grid-template-rows: subgrid; }
+  .planNotes { max-width: none; padding-inline: 8px; }
+  .availability, .addOns { max-width: none; }
+  .availabilityColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .availabilityColumns > div + div { padding-left: 32px; border-left: 1px solid var(--border); }
+  .addOnGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .addOnGrid > div + div { padding-left: 24px; border-left: 1px solid var(--border); }
+  .upgradeTable table { font-size: 13px; }
+  .upgradeTable tbody th span { display: inline; margin-left: 12px; font-size: inherit; }
+  .details { max-width: none; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); row-gap: 0; }
+  .modelBilling, .openSource { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .modelOptions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .modelOption + .modelOption { padding-top: 0; padding-left: 24px; border-top: 0; border-left: 1px solid var(--border); }
+}

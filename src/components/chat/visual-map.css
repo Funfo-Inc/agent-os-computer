@@ -1,0 +1,10 @@
+.agent-os-visual-map .maplibregl-map { font-family: inherit; background: var(--muted); }
+.agent-os-visual-map .maplibregl-canvas:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.agent-os-map-marker { display: block; width: 40px; height: 44px; padding: 4px; border: 0; background: transparent; cursor: pointer; }
+.agent-os-map-pin { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--card); color: var(--foreground); border: 1.5px solid var(--border); box-shadow: 0 2px 6px #0002; font: 600 12px/1 var(--font-sans), sans-serif; opacity: var(--marker-opacity, 1); }
+.agent-os-map-pin::after { content: ""; position: absolute; bottom: 3px; left: 16px; width: 8px; height: 8px; background: inherit; transform: rotate(45deg); border-right: 1.5px solid var(--border); border-bottom: 1.5px solid var(--border); }
+.is-selected .agent-os-map-pin { background: var(--button-primary-background); color: var(--button-primary-foreground); border-color: var(--button-primary-end); }
+.is-selected .agent-os-map-pin::after { border-color: var(--button-primary-end); }
+.agent-os-map-stop[aria-pressed="true"] { border-color: color-mix(in srgb, var(--button-primary-end) 45%, var(--border)); background: color-mix(in srgb, var(--button-primary-start) 10%, var(--card)); }
+.agent-os-map-stop[aria-pressed="true"] > span { background: var(--button-primary-background); color: var(--button-primary-foreground); }
+.agent-os-map-marker:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 50%; }

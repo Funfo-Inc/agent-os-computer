@@ -1,0 +1,70 @@
+/* An image mid-upload in the Page editor. BlockNote swaps the block for a bare
+   "Loading..." (English, unstyled) while `uploadFile` runs; this turns it into
+   the picture itself, blurred, under a shimmer and a localized label.
+
+   Two custom properties come from `blocknote-body-editor.tsx`:
+   - `--page-upload-preview` — `url(blob:…)` of the dropped file, set per block
+     by a generated rule, so the reader sees WHAT is uploading at once;
+   - `--page-upload-label` — the quoted, translated "Uploading…". */
+
+.page-body-editor .bn-file-loading-preview {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--muted);
+  /* Hides BlockNote's hardcoded "Loading..." text; the label is drawn below. */
+  font-size: 0;
+  color: transparent;
+  user-select: none;
+}
+
+.page-body-editor .bn-file-loading-preview::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background-image:
+    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%),
+    var(--page-upload-preview, none);
+  background-size: 250% 100%, cover;
+  background-position: 150% 0, center;
+  background-repeat: no-repeat;
+  filter: blur(6px) saturate(0.85);
+  opacity: 0.9;
+  animation: page-upload-shimmer 1.6s ease-in-out infinite;
+}
+
+.page-body-editor .bn-file-loading-preview::after {
+  content: var(--page-upload-label, "…");
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  animation: agent-os-upload-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes page-upload-shimmer {
+  from {
+    background-position: 150% 0, center;
+  }
+  to {
+    background-position: -50% 0, center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-body-editor .bn-file-loading-preview::before,
+  .page-body-editor .bn-file-loading-preview::after {
+    animation: none;
+  }
+}

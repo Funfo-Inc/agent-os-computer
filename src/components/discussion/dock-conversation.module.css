@@ -1,0 +1,27 @@
+/* The panel's quieter reading rhythm is scoped away from Feed and tickets. */
+.panel {
+  color-scheme: light;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:global(.dark) .panel {
+  color-scheme: dark;
+}
+
+.panel [data-discussion-message-body],
+.panel [data-discussion-message-body] > div,
+.panel [data-discussion-message-body] p,
+.panel [data-discussion-message-body] li {
+  font-size: 0.8125rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.panel [data-discussion-message-body] [data-discussion-mention],
+.panel [data-discussion-message-body] [data-mention-kind] {
+  color: inherit;
+  background: transparent;
+  padding-inline: 0;
+  font-size: inherit;
+  font-weight: 600;
+}

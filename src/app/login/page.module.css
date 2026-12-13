@@ -1,0 +1,28 @@
+/* Paint the document canvas, including Safari's exposed safe areas. Keeping
+   this on <main> leaves the body's white background behind the browser chrome.
+   :has() also removes the treatment when client navigation leaves login. */
+:global(body):has(.page) {
+  --login-surface: color-mix(in oklab, var(--muted) 30%, var(--background));
+  --login-edge: color-mix(in srgb, var(--login-surface) 94%, black);
+
+  /* Safari can use this solid edge color when it cannot extend the pattern. */
+  background-color: var(--login-edge);
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--muted-foreground) 18%, transparent) 1px,
+      transparent 0
+    ),
+    radial-gradient(ellipse at center, var(--login-surface) 40%, transparent 100%);
+  background-size: 16px 16px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+.page {
+  /* A stable height keeps the card in place as Safari's toolbar expands. */
+  min-height: 100svh;
+  padding-top: max(3rem, env(safe-area-inset-top));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+}

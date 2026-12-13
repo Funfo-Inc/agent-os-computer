@@ -1,0 +1,41 @@
+/*
+  The legal pages (/privacy, /terms). Layout and type are Tailwind in
+  legal-document.tsx; this sheet holds the font chain, which utilities can't
+  express: the app's `font-sans` resolves through a theme variable nothing
+  defines (see landing.css), so name Geist directly, with the locale's Noto
+  family behind it for the CJK glyphs.
+*/
+.root {
+  --legal-cjk: ui-sans-serif;
+  font-family: var(--font-geist-sans), var(--legal-cjk), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.root[data-locale="ja"] {
+  --legal-cjk: var(--font-jp);
+}
+.root[data-locale="zh-CN"] {
+  --legal-cjk: var(--font-sc);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 24px;
+  }
+}
+
+/* An anchor link (#data-deletion) lands with the heading in view, not under the edge. */
+.section {
+  scroll-margin-top: 24px;
+}
+
+/* Long URLs and addresses wrap instead of widening the page on a phone. */
+.prose {
+  overflow-wrap: anywhere;
+}
